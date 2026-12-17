@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local documents
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed documents
+data/processed/*
+!data/processed/.gitkeep
+
+# Vector indexes
+data/indexes/*
+!data/indexes/.gitkeep
+
+# Model weights and generated artifacts
+models/
+*.faiss
+*.gguf
+*.safetensors
+*.pt
+*.pth
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
