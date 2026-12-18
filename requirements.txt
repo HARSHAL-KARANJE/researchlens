@@ -3,3 +3,6 @@ sentence-transformers==5.1.2  #turns chunks into embeddings
 transformers==4.57.6          #runs the bge model underneath
 scikit-learn==1.7.2           #used internally by sentence-transformers
 faiss-cpu==1.12.0             # vector search
+fastapi==0.168.3              # REST API framework
+uvicorn==0.58.0               # runs the FastAPI server
+python-multipart==0.0.36      # needed by FastAPI for PDF uploads
