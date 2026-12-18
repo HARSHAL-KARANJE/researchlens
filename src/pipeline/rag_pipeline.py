@@ -1,0 +1,153 @@
+# For finding citations in the answer
+import re
+
+# Ingestion: PDF -> clean chunks
+from src.ingestion.chunking import chunk_pages
+from src.ingestion.pdf_loader import load_pdf
+from src.ingestion.preprocessing import clean_text
+
+# Embeddings and retrieval: chunks -> searchable vectors
+from src.embeddings.embedding_model import embed_chunks
+from src.retrieval.retriever import Retriever
+from src.retrieval.vector_store import VectorStore
+
+# Generation: chunks + question -> answer
+from src.generation.llm import generate
+from src.generation.prompt_builder import build_prompt
+
+
+# Chunks scoring below this are treated as not relevant (tuned on sample.pdf)
+MIN_SCORE = 0.55
+
+# Matches citations like [sample.pdf, page 4]
+CITATION = re.compile(r"\[([^\[\]]+?),\s*page\s*(\d+)\]", re.IGNORECASE)
+
+
+# Keeps only citations that point to a page we really retrieved
+# Returns the cleaned answer and the list of real (file, page) pairs
+def check_citations(answer: str, chunks: list[dict]) -> tuple[str, list[tuple]]:
+    # Pages the LLM was really given
+    valid = {(c["source"], c["page"]) for c in chunks}
+    cited = []
+
+    def check(match):
+        pair = (match.group(1).strip(), int(match.group(2)))
+        if pair not in valid:
+            # Fake citation: remove it from the answer
+            return ""
+        if pair not in cited:
+            cited.append(pair)
+        return match.group(0)
+
+    cleaned = CITATION.sub(check, answer)
+    # Tidy the space a removed citation leaves behind
+    cleaned = re.sub(r"[ \t]+([.,;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+    return cleaned, cited
+
+
+# Splits text into sentences at . ! ? followed by a capital letter or digit
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
+
+
+# The one sentence in the chunks that is closest in meaning to the answer
+def best_sentence(answer: str, chunk_texts: list[str]) -> str:
+    sentences = []
+    for text in chunk_texts:
+        sentences.extend(s.strip() for s in SENTENCE_END.split(text) if len(s.strip()) > 20)
+    if not sentences:
+        return chunk_texts[0][:200]
+
+    # No usable answer to compare with: use the first sentence
+    if not answer.strip():
+        return sentences[0]
+
+    # Normalized vectors, so dot product = cosine similarity
+    vectors = embed_chunks(sentences + [answer])
+    scores = vectors[:-1] @ vectors[-1]
+    return sentences[int(scores.argmax())]
+
+
+# One entry per page, with the best sentence from that page as proof
+def build_sources(pairs: list[tuple], chunks: list[dict], answer: str = "") -> list[dict]:
+    sources = []
+    for source, page in pairs:
+        # All retrieved chunks from this page, best first
+        on_page = [c for c in chunks if (c["source"], c["page"]) == (source, page)]
+        sources.append({
+            "source": source,
+            "page": page,
+            "quote": best_sentence(answer, [c["text"] for c in on_page]),
+            "score": on_page[0]["score"],
+        })
+    return sources
+
+
+class RAGPipeline:
+    def __init__(self):
+        self.store = VectorStore()
+        self.retriever = Retriever(self.store)
+
+    # Run once per PDF. Returns how many chunks were added
+    def add_pdf(self, path: str) -> int:
+        # 1. Read
+        pages = load_pdf(path)
+
+        # 2. Clean
+        for page in pages:
+            page["text"] = clean_text(page["text"])
+
+        # 3. Chunk
+        chunks = chunk_pages(pages)
+        if not chunks:
+            raise ValueError(f"No text found in {path}. Is it a scanned PDF?")
+
+        # 4. Embed and store
+        vectors = embed_chunks([chunk["text"] for chunk in chunks])
+        self.store.add(vectors, chunks)
+        return len(chunks)
+
+    # Run for every question
+    def ask(self, question: str, k: int = 3) -> dict:
+        # 1. Retrieve
+        chunks = self.retriever.retrieve(question, k)
+
+        # Keep only chunks that are similar enough
+        chunks = [c for c in chunks if c["score"] >= MIN_SCORE]
+
+        # Nothing useful found, so don't call the LLM
+        if not chunks:
+            return {
+                "answer": "I don't know based on the given documents.",
+                "sources": [],
+                "retrieved": [],
+                "cited": False,
+            }
+
+        # 2. Augment
+        prompt = build_prompt(question, chunks)
+
+        # 3. Generate
+        answer = generate(prompt)
+
+        # 4. Verify: remove citations that don't match a retrieved page
+        answer, cited = check_citations(answer, chunks)
+
+        # Every retrieved page once, best first
+        pages = list(dict.fromkeys((c["source"], c["page"]) for c in chunks))
+
+        if cited:
+            # The answer cites real pages: show those, with quotes
+            sources = build_sources(cited, chunks, answer)
+            retrieved = build_sources([p for p in pages if p not in cited], chunks, answer)
+        else:
+            # The model cited nothing valid, so our code attaches the pages it was given
+            sources = build_sources(pages, chunks, answer)
+            retrieved = []
+
+        return {
+            "answer": answer,
+            "sources": sources,
+            "retrieved": retrieved,
+            "cited": bool(cited),
+        }
