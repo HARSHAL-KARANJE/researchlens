@@ -1,8 +1,9 @@
 # Turns a question into a vector
 from src.embeddings.embedding_model import embed_query
 
-# Keyword search and vector search
+# Keyword search, vector search and the cross-encoder
 from src.retrieval.bm25_store import BM25Store
+from src.retrieval.reranker import Reranker
 from src.retrieval.vector_store import VectorStore
 
 # RRF constant: bigger = lower ranks matter more (60 is the usual value)
@@ -23,22 +24,30 @@ def rrf(rankings: list[list[int]], k: int = RRF_K) -> list[tuple[int, float]]:
 
 
 class Retriever:
-    # Give a BM25Store to get hybrid search; leave it out for vector search only
-    def __init__(self, store: VectorStore, bm25: BM25Store | None = None):
+    # bm25: add keyword search (hybrid). reranker: re-score the top candidates.
+    # Leave both out for vector search only
+    def __init__(
+        self,
+        store: VectorStore,
+        bm25: BM25Store | None = None,
+        reranker: Reranker | None = None,
+    ):
         self.store = store
         self.bm25 = bm25
+        self.reranker = reranker
 
     # Question in, top k matching chunks out
-    # min_score is checked against the VECTOR score, because RRF scores
-    # only say "how high in the list", not "how relevant"
-    # rescue_score (hybrid only): a chunk that shares words with the question
-    # (BM25 found it) is also accepted if its vector score is at least this
+    #
+    # Without a reranker, relevance is judged by the VECTOR score:
+    #   min_score:  keep chunks at least this similar
+    # With a reranker, its score decides instead:
+    #   min_rerank: keep chunks the cross-encoder scores at least this high
     def retrieve(
         self,
         question: str,
         k: int = 3,
         min_score: float = 0.0,
-        rescue_score: float | None = None,
+        min_rerank: float | None = None,
     ) -> list[dict]:
         # 1. Vector search: every chunk with its similarity score, best first
         vector = embed_query(question)
@@ -47,34 +56,42 @@ class Retriever:
 
         # 2. Decide the order of the chunks
         rrf_scores = {}
-        keyword_hits = set()
         if self.bm25 is None:
             order = [position for position, _ in ranked]
         else:
             vector_list = [position for position, _ in ranked[:POOL]]
             keyword_list = self.bm25.search(question, POOL)
-            keyword_hits = set(keyword_list)
             fused = rrf([vector_list, keyword_list])
             order = [position for position, _ in fused]
             rrf_scores = dict(fused)
 
-        # 3. Take the first k chunks that are relevant enough
+        # 3. Rerank: the cross-encoder reads the question with each of the
+        #    top candidates and puts them in a new order
+        rerank_scores = {}
+        if self.reranker is not None:
+            candidates = order[:POOL]
+            texts = [self.store.chunks[position]["text"] for position in candidates]
+            rerank_scores = dict(zip(candidates, self.reranker.score(question, texts)))
+            order = sorted(candidates, key=lambda position: rerank_scores[position], reverse=True)
+
+        # 4. Take the first k chunks that are relevant enough
         results = []
         for position in order:
             score = vector_scores[position]
-            # Relevant if similar enough, or if it shares words with the question
-            # and is at least somewhat similar (the "keyword rescue")
-            rescued = (
-                rescue_score is not None
-                and position in keyword_hits
-                and score >= rescue_score
-            )
-            if score < min_score and not rescued:
+
+            if self.reranker is not None:
+                # The cross-encoder decides
+                if min_rerank is not None and rerank_scores[position] < min_rerank:
+                    continue
+            elif score < min_score:
+                # No reranker: the vector score decides
                 continue
 
-            chunk = {**self.store.chunks[position], "score": vector_scores[position]}
+            chunk = {**self.store.chunks[position], "score": score}
             if position in rrf_scores:
                 chunk["rrf"] = rrf_scores[position]
+            if position in rerank_scores:
+                chunk["rerank"] = rerank_scores[position]
             results.append(chunk)
 
             if len(results) == k:
