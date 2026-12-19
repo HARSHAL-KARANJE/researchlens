@@ -1,0 +1,44 @@
+[
+  {"id": "att-1", "type": "exact", "file": "attention.pdf", "question": "How many parallel attention heads does the Transformer use?", "evidence": "h = 8 parallel attention layers, or heads"},
+  {"id": "att-2", "type": "exact", "file": "attention.pdf", "question": "What BLEU score does the Transformer reach on WMT 2014 English-to-German?", "evidence": "28.4 BLEU on the WMT 2014 English-to-German translation task"},
+  {"id": "att-3", "type": "semantic", "file": "attention.pdf", "question": "Why are the attention scores divided by the square root of the key size?", "evidence": "the dot products grow large in magnitude"},
+  {"id": "att-4", "type": "semantic", "file": "attention.pdf", "question": "How does the model know the order of the words without recurrence?", "evidence": "sine and cosine functions of different frequencies"},
+  {"id": "att-5", "type": "exact", "file": "attention.pdf", "question": "Which optimizer was used to train the Transformer?", "evidence": "We used the Adam optimizer"},
+  {"id": "att-6", "type": "semantic", "file": "attention.pdf", "question": "How long did training the large model take?", "evidence": "The big models were trained for 300,000 steps"},
+
+  {"id": "bert-1", "type": "exact", "file": "bert.pdf", "question": "What percentage of tokens does BERT mask during pre-training?", "evidence": "mask 15% of all WordPiece tokens"},
+  {"id": "bert-2", "type": "semantic", "file": "bert.pdf", "question": "What fill-in-the-blank style task is BERT trained on?", "evidence": "Task #1: Masked LM"},
+  {"id": "bert-3", "type": "exact", "file": "bert.pdf", "question": "How many parameters does BERT-Large have?", "evidence": "Total Parameters=340M"},
+  {"id": "bert-4", "type": "exact", "file": "bert.pdf", "question": "Which corpora was BERT pre-trained on?", "evidence": "BooksCorpus (800M words)"},
+  {"id": "bert-5", "type": "semantic", "file": "bert.pdf", "question": "Why are the selected words not always swapped for the mask symbol?", "evidence": "mismatch between pre-training and fine-tuning"},
+  {"id": "bert-6", "type": "exact", "file": "bert.pdf", "question": "What GLUE score does BERT achieve?", "evidence": "GLUE score to 80.5%"},
+
+  {"id": "rag-1", "type": "semantic", "file": "rag.pdf", "question": "In what two ways can the model use the fetched passages while writing its output?", "evidence": "We compare two RAG formulations"},
+  {"id": "rag-2", "type": "exact", "file": "rag.pdf", "question": "Which pre-trained seq2seq model is used as the RAG generator?", "evidence": "We use BART-large"},
+  {"id": "rag-3", "type": "semantic", "file": "rag.pdf", "question": "What does the model use as its external, non-parametric knowledge?", "evidence": "dense vector index of Wikipedia"},
+  {"id": "rag-4", "type": "exact", "file": "rag.pdf", "question": "How many documents are in RAG's Wikipedia index?", "evidence": "to make a total of 21M documents"},
+  {"id": "rag-5", "type": "semantic", "file": "rag.pdf", "question": "How can the model's world knowledge be updated without retraining it?", "evidence": "hot-swapping"},
+
+  {"id": "dpr-1", "type": "exact", "file": "dpr.pdf", "question": "Into how many passages is Wikipedia split for DPR?", "evidence": "21,015,324 passages"},
+  {"id": "dpr-2", "type": "semantic", "file": "dpr.pdf", "question": "How is the closeness between a question and a passage computed?", "evidence": "dot product of their vectors"},
+  {"id": "dpr-3", "type": "exact", "file": "dpr.pdf", "question": "Which library does DPR use to index the passage embeddings?", "evidence": "index them using FAISS"},
+  {"id": "dpr-4", "type": "semantic", "file": "dpr.pdf", "question": "How does training reuse the other examples in a batch as wrong answers?", "evidence": "in-batch negatives"},
+  {"id": "dpr-5", "type": "exact", "file": "dpr.pdf", "question": "By how much does DPR beat Lucene-BM25 in top-20 accuracy?", "evidence": "outperforms a strong Lucene-BM25 system"},
+
+  {"id": "sbert-1", "type": "exact", "file": "sbert.pdf", "question": "How many hours does BERT need to find the most similar pair among 10,000 sentences?", "evidence": "65 hours"},
+  {"id": "sbert-2", "type": "semantic", "file": "sbert.pdf", "question": "Why can't the original model be used to cluster a large set of sentences efficiently?", "evidence": "unsuitable for semantic similarity search"},
+  {"id": "sbert-3", "type": "exact", "file": "sbert.pdf", "question": "What is SBERT's default pooling strategy?", "evidence": "default configuration is MEAN"},
+  {"id": "sbert-4", "type": "exact", "file": "sbert.pdf", "question": "Which NLI datasets is SBERT trained on?", "evidence": "combination of the SNLI"},
+  {"id": "sbert-5", "type": "semantic", "file": "sbert.pdf", "question": "What network setup lets the model produce comparable sentence vectors?", "evidence": "siamese and triplet network structures"},
+
+  {"id": "none-1", "type": "unanswerable", "question": "How do I make biryani?"},
+  {"id": "none-2", "type": "unanswerable", "question": "Who won the 2011 cricket world cup?"},
+  {"id": "none-3", "type": "unanswerable", "question": "What is the capital of Japan?"},
+  {"id": "none-4", "type": "unanswerable", "question": "How do I repair a bike tyre?"},
+  {"id": "none-5", "type": "unanswerable", "question": "How many parameters does GPT-4 have?"},
+  {"id": "none-6", "type": "unanswerable", "question": "How does LoRA reduce the cost of fine-tuning?"},
+  {"id": "none-7", "type": "unanswerable", "question": "What context length does Llama 3 support?"},
+  {"id": "none-8", "type": "unanswerable", "question": "How does Qdrant store vectors on disk?"},
+  {"id": "none-9", "type": "unanswerable", "question": "What is the page count of Harry Potter?"},
+  {"id": "none-10", "type": "unanswerable", "question": "How do I run a marathon?"}
+]

@@ -9,6 +9,7 @@ from src.ingestion.preprocessing import clean_text
 # Embeddings and retrieval: chunks -> searchable vectors
 from src.embeddings.embedding_model import embed_chunks
 from src.retrieval.bm25_store import BM25Store
+from src.retrieval.reranker import Reranker
 from src.retrieval.retriever import Retriever
 from src.retrieval.vector_store import VectorStore
 
@@ -17,12 +18,13 @@ from src.generation.llm import generate
 from src.generation.prompt_builder import build_prompt
 
 
-# Chunks scoring below this are treated as not relevant (tuned on sample.pdf)
+# Reranker off: chunks with a vector similarity below this are dropped (tuned on sample.pdf)
 MIN_SCORE = 0.55
 
-# Hybrid only: a chunk that shares words with the question is kept from this score
-# (lets exact terms like "NDCG" through even when the vector score is low)
-RESCUE_SCORE = 0.40
+# Reranker on (the default): chunks the cross-encoder scores below this are dropped.
+# Chosen from evaluation/results.md, where the best threshold was 0.058;
+# this model gives low scores on academic text, so 0.5 was far too strict
+RERANK_MIN = 0.05
 
 # Matches citations like [sample.pdf, page 4]
 CITATION = re.compile(r"\[([^\[\]]+?),\s*page\s*(\d+)\]", re.IGNORECASE)
@@ -90,10 +92,12 @@ def build_sources(pairs: list[tuple], chunks: list[dict], answer: str = "") -> l
 
 class RAGPipeline:
     # hybrid=True: keyword + vector search merged with RRF. False: vector search only
-    def __init__(self, hybrid: bool = True):
+    # rerank=True: a cross-encoder re-orders the top candidates and decides relevance
+    def __init__(self, hybrid: bool = True, rerank: bool = True):
         self.store = VectorStore()
         self.bm25 = BM25Store() if hybrid else None
-        self.retriever = Retriever(self.store, self.bm25)
+        self.reranker = Reranker() if rerank else None
+        self.retriever = Retriever(self.store, self.bm25, self.reranker)
 
     # Run once per PDF. Returns how many chunks were added
     def add_pdf(self, path: str) -> int:
@@ -121,8 +125,8 @@ class RAGPipeline:
     # Run for every question
     def ask(self, question: str, k: int = 3) -> dict:
         # 1. Retrieve
-        # Chunks below MIN_SCORE (vector similarity) are dropped
-        chunks = self.retriever.retrieve(question, k, MIN_SCORE, RESCUE_SCORE)
+        # Weak chunks are dropped: by RERANK_MIN, or MIN_SCORE if the reranker is off
+        chunks = self.retriever.retrieve(question, k, MIN_SCORE, RERANK_MIN)
 
         # Nothing useful found, so don't call the LLM
         if not chunks:
