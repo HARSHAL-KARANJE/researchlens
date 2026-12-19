@@ -8,6 +8,7 @@ from src.ingestion.preprocessing import clean_text
 
 # Embeddings and retrieval: chunks -> searchable vectors
 from src.embeddings.embedding_model import embed_chunks
+from src.retrieval.bm25_store import BM25Store
 from src.retrieval.retriever import Retriever
 from src.retrieval.vector_store import VectorStore
 
@@ -18,6 +19,10 @@ from src.generation.prompt_builder import build_prompt
 
 # Chunks scoring below this are treated as not relevant (tuned on sample.pdf)
 MIN_SCORE = 0.55
+
+# Hybrid only: a chunk that shares words with the question is kept from this score
+# (lets exact terms like "NDCG" through even when the vector score is low)
+RESCUE_SCORE = 0.40
 
 # Matches citations like [sample.pdf, page 4]
 CITATION = re.compile(r"\[([^\[\]]+?),\s*page\s*(\d+)\]", re.IGNORECASE)
@@ -84,9 +89,11 @@ def build_sources(pairs: list[tuple], chunks: list[dict], answer: str = "") -> l
 
 
 class RAGPipeline:
-    def __init__(self):
+    # hybrid=True: keyword + vector search merged with RRF. False: vector search only
+    def __init__(self, hybrid: bool = True):
         self.store = VectorStore()
-        self.retriever = Retriever(self.store)
+        self.bm25 = BM25Store() if hybrid else None
+        self.retriever = Retriever(self.store, self.bm25)
 
     # Run once per PDF. Returns how many chunks were added
     def add_pdf(self, path: str) -> int:
@@ -105,15 +112,17 @@ class RAGPipeline:
         # 4. Embed and store
         vectors = embed_chunks([chunk["text"] for chunk in chunks])
         self.store.add(vectors, chunks)
+
+        # Same chunks, same order, so positions match in both stores
+        if self.bm25 is not None:
+            self.bm25.add(chunks)
         return len(chunks)
 
     # Run for every question
     def ask(self, question: str, k: int = 3) -> dict:
         # 1. Retrieve
-        chunks = self.retriever.retrieve(question, k)
-
-        # Keep only chunks that are similar enough
-        chunks = [c for c in chunks if c["score"] >= MIN_SCORE]
+        # Chunks below MIN_SCORE (vector similarity) are dropped
+        chunks = self.retriever.retrieve(question, k, MIN_SCORE, RESCUE_SCORE)
 
         # Nothing useful found, so don't call the LLM
         if not chunks:

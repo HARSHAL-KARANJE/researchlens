@@ -61,6 +61,17 @@ class VectorStore:
             for score, i in zip(scores[0], positions[0])
         ]
 
+    # Positions and scores of chunks for this query, best first (k=None: all of them)
+    def rank(self, query_vector, k: int | None = None) -> list[tuple[int, float]]:
+        total = len(self.chunks)
+        k = total if k is None else min(k, total)
+        if k <= 0:
+            return []
+
+        query = np.asarray(query_vector, dtype="float32").reshape(1, -1)
+        scores, positions = self.index.search(query, k)
+        return [(int(i), float(s)) for s, i in zip(scores[0], positions[0])]
+
     # Keep the index and chunks on disk
     def save(self, folder: str = "data/indexes") -> None:
         path = Path(folder)
