@@ -5,11 +5,14 @@ Cite the source after each fact, like this: [file.pdf, page 3].
 If the answer is not in the context, say: I don't know based on the given documents."""
 
 
-# Turns the chunks into one block of text, each labelled with its source
+# Turns the chunks into one block of text, each labelled with its source (and section)
 def build_context(chunks: list[dict]) -> str:
     parts = []
     for chunk in chunks:
-        parts.append(f"[{chunk['source']}, page {chunk['page']}]\n{chunk['text']}")
+        label = f"[{chunk['source']}, page {chunk['page']}]"
+        if chunk.get("section"):
+            label += f" (section {chunk['section']})"
+        parts.append(f"{label}\n{chunk['text']}")
 
     # Blank line between chunks
     return "\n\n".join(parts)

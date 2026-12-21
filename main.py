@@ -37,7 +37,8 @@ def main():
             else:
                 print("\nSources (pages the answer was based on; the model didn't cite one):")
             for i, s in enumerate(result["sources"], 1):
-                print(f"  [{i}] {s['source']}, page {s['page']}  (score {s['score']:.2f})")
+                section = f", section {s['section']}" if s.get("section") else ""
+                print(f"  [{i}] {s['source']}, page {s['page']}{section}  (score {s['score']:.2f})")
                 print(f'      "{s["quote"]}"')
 
         # Pages we found but the answer didn't cite

@@ -10,6 +10,7 @@ from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 
 from api.schemas import AskRequest, AskResponse, HealthResponse, UploadResponse
 from src.generation.llm import MODEL_NAME, OLLAMA_URL
+from src.pipeline.rag_pipeline import INDEX_DIR
 
 router = APIRouter()
 
@@ -84,6 +85,9 @@ def upload(request: Request, file: UploadFile = File(...)):
             path.unlink(missing_ok=True)
             raise HTTPException(422, f"Could not read this PDF: {e}")
 
+        # Save the index, so a restart doesn't embed this file again
+        pipeline.save(INDEX_DIR)
+
         total = len(pipeline.store.chunks)
 
     return UploadResponse(filename=name, chunks_added=added, total_chunks=total)
@@ -94,9 +98,15 @@ def upload(request: Request, file: UploadFile = File(...)):
 def ask(request: Request, body: AskRequest):
     pipeline = request.app.state.pipeline
 
+    # Metadata filter: every requested file must be in the store
+    if body.sources:
+        unknown = set(body.sources) - set(documents(pipeline))
+        if unknown:
+            raise HTTPException(404, f"Not added yet: {', '.join(sorted(unknown))}")
+
     try:
         with lock:
-            return pipeline.ask(body.question, body.k)
+            return pipeline.ask(body.question, body.k, body.sources)
     except RuntimeError as e:
         # Ollama isn't running or the model is missing
         raise HTTPException(503, str(e))

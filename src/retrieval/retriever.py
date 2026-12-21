@@ -1,6 +1,9 @@
 # Turn questions (and passages, for HyDE) into vectors
 from src.embeddings.embedding_model import embed_chunks, embed_query
 
+# Section title + chunk text, what the searches and the reranker read
+from src.ingestion.chunking import search_text
+
 # Keyword search, vector search and the cross-encoder
 from src.retrieval.bm25_store import BM25Store
 from src.retrieval.reranker import Reranker
@@ -50,6 +53,8 @@ class Retriever:
     # against the original question):
     #   extra_queries:  rephrasings of the question (multi-query)
     #   extra_passages: hypothetical answer passages (HyDE)
+    # Metadata filter:
+    #   sources: only search these files, e.g. {"bert.pdf"}
     def retrieve(
         self,
         question: str,
@@ -58,26 +63,50 @@ class Retriever:
         min_rerank: float | None = None,
         extra_queries: list[str] | None = None,
         extra_passages: list[str] | None = None,
+        sources: set[str] | None = None,
     ) -> list[dict]:
+        # 0. Metadata filter: the chunk positions we may return (None = all)
+        allowed = None
+        if sources:
+            allowed = {i for i, c in enumerate(self.store.chunks) if c["source"] in sources}
+            if not allowed:
+                return []
+
+        # Top POOL positions of a ranked list that pass the filter
+        def top(positions: list[int]) -> list[int]:
+            if allowed is not None:
+                positions = [p for p in positions if p in allowed]
+            return positions[:POOL]
+
+        # With a filter, search everything first, so POOL allowed chunks are left after filtering
+        depth = None if allowed is not None else POOL
+
+        def vector_list(vector) -> list[int]:
+            return top([position for position, _ in self.store.rank(vector, depth)])
+
+        def keyword_list(text: str) -> list[int]:
+            return top(self.bm25.search(text, depth or len(self.store.chunks)))
+
         # 1. Vector search with the original question: every chunk's similarity, best first
         ranked = self.store.rank(embed_query(question))
         vector_scores = dict(ranked)
+        ranked = [(p, s) for p, s in ranked if allowed is None or p in allowed]
 
         # 2. Collect ranked lists: one per search (vector / keyword) per text
         lists = [[position for position, _ in ranked[:POOL]]]
         if self.bm25 is not None:
-            lists.append(self.bm25.search(question, POOL))
+            lists.append(keyword_list(question))
 
         for text in extra_queries or []:
-            lists.append([position for position, _ in self.store.rank(embed_query(text), POOL)])
+            lists.append(vector_list(embed_query(text)))
             if self.bm25 is not None:
-                lists.append(self.bm25.search(text, POOL))
+                lists.append(keyword_list(text))
 
         for text in extra_passages or []:
             # A passage is embedded like a document, not like a question
-            lists.append([position for position, _ in self.store.rank(embed_chunks([text])[0], POOL)])
+            lists.append(vector_list(embed_chunks([text])[0]))
             if self.bm25 is not None:
-                lists.append(self.bm25.search(text, POOL))
+                lists.append(keyword_list(text))
 
         # 3. One list: use it as it is. Several: merge them with RRF
         rrf_scores = {}
@@ -93,7 +122,7 @@ class Retriever:
         rerank_scores = {}
         if self.reranker is not None:
             candidates = order[:POOL]
-            texts = [self.store.chunks[position]["text"] for position in candidates]
+            texts = [search_text(self.store.chunks[position]) for position in candidates]
             rerank_scores = dict(zip(candidates, self.reranker.score(question, texts)))
             order = sorted(candidates, key=lambda position: rerank_scores[position], reverse=True)
 

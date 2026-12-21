@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     k: int = Field(default=3, ge=1, le=10)  # how many chunks to retrieve
+    # Only search these files, e.g. ["bert.pdf"] (leave out to search all)
+    sources: list[str] | None = Field(default=None, max_length=50)
 
 
 # One supporting page, with the sentence as proof
@@ -14,6 +16,7 @@ class Source(BaseModel):
     page: int
     quote: str
     score: float
+    section: str | None = None  # e.g. "3.2 Attention", if the PDF has headings
 
 
 # What /ask sends back
