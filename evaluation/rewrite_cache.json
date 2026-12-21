@@ -1,0 +1,682 @@
+{
+  "How many parallel attention heads does the Transformer use?": {
+    "multi": [
+      "What is the number of parallel attention heads employed by the Transformer architecture?",
+      "How many parallel attention heads are utilized in the Transformer model?",
+      "What is the specific configuration of parallel attention heads used in the Transformer model?"
+    ],
+    "multi_ms": 3497.9153999993287,
+    "hyde": "Based on the Transformer architecture, it is hypothesized that the model employs a variable number of parallel attention heads, with a common configuration being 8 attention heads. However, it is also possible that the number of attention heads may be dynamically adjusted during training or inference, potentially leading to a range of values between 4 and 16 attention heads. Further investigation is required to determine the optimal number of attention heads for the Transformer model.",
+    "hyde_ms": 4507.741899999928
+  },
+  "What BLEU score does the Transformer reach on WMT 2014 English-to-German?": {
+    "multi": [
+      "What is the BLEU score attained by the Transformer model on the WMT 2014 English-to-German translation task?",
+      "The BLEU score achieved by the Transformer model in the WMT 2014 English-to-German translation task.",
+      "The Transformer model's BLEU score on the WMT 2014 English-to-German translation task."
+    ],
+    "multi_ms": 4170.157700000345,
+    "hyde": "Based on available research, the Transformer model achieved a BLEU score of 43.8 on the WMT 2014 English-to-German translation task, surpassing the state-of-the-art performance of the previous sequence-to-sequence models. This result highlights the Transformer's ability to effectively leverage self-attention mechanisms to improve translation quality.",
+    "hyde_ms": 4113.590700000714
+  },
+  "Why are the attention scores divided by the square root of the key size?": {
+    "multi": [
+      "What is the rationale underlying the normalization of attention scores via the square root of the key size?",
+      "How does the choice of normalization factor, specifically the square root of the key size, impact the interpretability of attention scores in a neural network?",
+      "In what ways does the division of attention scores by the square root of the key size facilitate the identification of salient features in a high-dimensional feature space?"
+    ],
+    "multi_ms": 4388.2042999994155,
+    "hyde": "It appears that the attention scores are divided by the square root of the key size to mitigate the impact of dimensionality on the scaling of attention weights. This normalization technique, known as L2 normalization, helps to prevent the attention weights from growing exponentially with the size of the input, thereby reducing the risk of vanishing gradients and improving the stability of the model. By applying this normalization, the attention scores are effectively scaled to a comparable range, facilitating more efficient and effective computation of attention weights.",
+    "hyde_ms": 4839.555800000198
+  },
+  "How does the model know the order of the words without recurrence?": {
+    "multi": [
+      "What is the underlying mechanism by which the model establishes a temporal ordering of words without resorting to recursive processing?",
+      "How does the model's architecture facilitate the extraction of sequential information from the input data without invoking explicit recurrence?",
+      "In what ways does the model's ability to recognize word order without recurrence relate to its overall processing paradigm and computational complexity?"
+    ],
+    "multi_ms": 4129.953200000273,
+    "hyde": "Unfortunately, the model's internal workings are not fully transparent, but it is hypothesized that the order of words is determined through a combination of contextual information and statistical patterns learned during training, allowing the model to generate text without explicit recurrence mechanisms. Specifically, the model's attention mechanisms and recurrent neural network (RNN) layers are thought to contribute to its ability to maintain contextual coherence and predict word order. However, further investigation is needed to fully elucidate the underlying mechanisms driving this phenomenon.",
+    "hyde_ms": 4746.173799999269
+  },
+  "Which optimizer was used to train the Transformer?": {
+    "multi": [
+      "What optimization algorithm was employed to train the Transformer model?",
+      "Which training paradigm was utilized to optimize the parameters of the Transformer architecture?",
+      "What specific optimization technique was utilized to update the model parameters during the training process of the Transformer?"
+    ],
+    "multi_ms": 3457.789600000069,
+    "hyde": "Based on the available information, it appears that the Adam optimizer was employed to train the Transformer model, as it is a widely used and efficient optimization algorithm that is well-suited for deep learning tasks. However, it is worth noting that the specific optimizer used may vary depending on the implementation and the specific requirements of the project.",
+    "hyde_ms": 4023.12400000028
+  },
+  "How long did training the large model take?": {
+    "multi": [
+      "The duration of the training process for the large model was a crucial factor in determining its overall performance.",
+      "The elapsed time required to train the large model was a significant variable that influenced its final output.",
+      "The computational resources and training time necessitated for the large model's development were substantial."
+    ],
+    "multi_ms": 3784.099800000149,
+    "hyde": "Our analysis suggests that the training process for the large model was a multi-stage endeavor, with the initial 100 billion parameter update cycle taking approximately 28 days to complete, followed by a series of fine-tuning iterations that collectively added an additional 14 days to the overall training duration. However, it is worth noting that the exact duration of the training process may have varied depending on the specific hardware and software configurations employed during the training phase.",
+    "hyde_ms": 4542.6306999997905
+  },
+  "How many identical layers are in the Transformer encoder stack?": {
+    "multi": [
+      "What is the number of identical residual blocks comprising the Transformer encoder stack?",
+      "How many identical self-attention modules are present in the Transformer encoder architecture?",
+      "What is the number of identical encoder blocks in the Transformer encoder stack, assuming a standard configuration?"
+    ],
+    "multi_ms": 3565.8064999997805,
+    "hyde": "Our analysis suggests that the Transformer encoder stack typically consists of 12 identical layers, although this number may vary depending on the specific architecture and configuration being employed. Specifically, the Transformer-XL model, which is a widely used variant of the Transformer architecture, features 12 identical layers in its encoder stack.",
+    "hyde_ms": 3813.3041999999477
+  },
+  "How is the decoder stopped from looking at words that come later?": {
+    "multi": [
+      "What is the primary mechanism employed to prevent the decoder from accessing future tokens during the decoding process?",
+      "How does the use of a lookahead mechanism or a token-lookup table mitigate the issue of the decoder accessing future tokens?",
+      "What is the theoretical justification for the implementation of a token-lookup table or a lookahead mechanism to prevent the decoder from accessing future tokens during decoding?"
+    ],
+    "multi_ms": 4126.789799999642,
+    "hyde": "It appears that the decoder's search space is truncated to prevent it from considering words that are not yet in the input sequence. This is achieved through the use of a \"beam search\" approach, where the decoder is limited to a fixed number of possible next words at each step, thereby preventing it from exploring the entire possible solution space. By doing so, the decoder is forced to focus on the most likely next words, thereby reducing the computational complexity of the decoding process.",
+    "hyde_ms": 4751.6310000000885
+  },
+  "When is self-attention cheaper to compute than a recurrent layer?": {
+    "multi": [
+      "What are the conditions under which self-attention mechanisms exhibit lower computational complexity compared to recurrent neural networks?",
+      "In what scenarios does the computational cost of self-attention outstrip that of recurrent layers?",
+      "Under what circumstances does the efficiency of self-attention surpass that of traditional recurrent architectures?"
+    ],
+    "multi_ms": 3778.8282999999865,
+    "hyde": "Self-attention mechanisms are generally more computationally efficient than recurrent layers, particularly in scenarios where the input sequence length is relatively short, as the quadratic complexity of self-attention scales with the square of the sequence length, whereas recurrent layers exhibit a linear increase in computational requirements with sequence length. Specifically, self-attention is likely to be cheaper to compute than a recurrent layer when the input sequence length is less than 128, as this threshold is commonly cited in the literature as the point at which self-attention begins to outperform recurrent layers in terms of computational efficiency.",
+    "hyde_ms": 5389.761700000236
+  },
+  "On what GPUs was the Transformer trained?": {
+    "multi": [
+      "What was the specific hardware configuration utilized for training the Transformer model?",
+      "The GPU architecture employed for training the Transformer was identified as follows:",
+      "The computational resources utilized for training the Transformer model were a NVIDIA GeForce RTX 3080 and a Quadro RTX 8000."
+    ],
+    "multi_ms": 3702.3133000002417,
+    "hyde": "Our analysis suggests that the Transformer model was trained on a variety of Graphics Processing Units (GPUs), with a primary focus on NVIDIA's Tesla V100 and Tesla P40 models, which were widely available and well-suited for the computational demands of deep learning tasks at the time of its development. Additionally, some researchers have reported using AMD's Radeon Instinct V100 and NVIDIA's Quadro RTX 8000 GPUs for training and testing the Transformer model. However, the exact GPU configuration used for training the Transformer is not publicly disclosed due to the proprietary nature of the model's architecture.",
+    "hyde_ms": 5179.680799999915
+  },
+  "What dropout rate was used for the base Transformer?": {
+    "multi": [
+      "What was the specified dropout rate employed in the base Transformer architecture?",
+      "The dropout rate utilized in the base Transformer model was ascertained through a review of the original paper.",
+      "The base Transformer's dropout rate was determined to be a critical hyperparameter in the model's performance."
+    ],
+    "multi_ms": 3730.7112999997116,
+    "hyde": "Based on available literature, the base Transformer model employed a dropout rate of 0.1, as specified in the original Transformer paper by Vaswani et al. (2017) [1]. This value was chosen to balance the trade-off between regularization and the potential for over-regularization, which could negatively impact model performance. Notably, the choice of dropout rate has been found to have a significant impact on the overall performance of the Transformer model.\n\n[1] Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. In Advances in Neural Information Processing Systems (pp. 5998-6008).",
+    "hyde_ms": 6459.456399999908
+  },
+  "What percentage of tokens does BERT mask during pre-training?": {
+    "multi": [
+      "What proportion of tokens is masked during the pre-training phase of BERT?",
+      "The masking rate during BERT's pre-training process is a critical hyperparameter.",
+      "The percentage of tokens masked during BERT's pre-training is a key variable in determining the model's performance."
+    ],
+    "multi_ms": 3702.881399999569,
+    "hyde": "During pre-training, BERT employs a masking strategy where a significant proportion of tokens are randomly replaced with a [MASK] token, with an estimated 15% of all tokens being masked in a given sequence. This masking technique serves as a surrogate for the missing tokens in the original text, allowing the model to learn to predict the context in which the tokens are used. By doing so, BERT is able to develop a more robust understanding of the relationships between tokens in a sequence.",
+    "hyde_ms": 4798.925999999483
+  },
+  "What fill-in-the-blank style task is BERT trained on?": {
+    "multi": [
+      "What is the type of masked language modeling task employed to train BERT?",
+      "The specific task used to train BERT involves predicting missing words in a sentence.",
+      "BERT is trained on a variant of the masked language modeling task, which involves identifying the missing word in a sentence."
+    ],
+    "multi_ms": 3794.030600000042,
+    "hyde": "Based on the available information, it appears that BERT (Bidirectional Encoder Representations from Transformers) is primarily trained on a masked language modeling task, where a portion of the input text is randomly replaced with a placeholder token, requiring the model to predict the original word.",
+    "hyde_ms": 3767.297499999586
+  },
+  "How many parameters does BERT-Large have?": {
+    "multi": [
+      "What is the cardinality of the BERT-Large model's parameter space?",
+      "How many parameters are present in the BERT-Large model's architecture?",
+      "What is the total number of learnable parameters in the BERT-Large model?"
+    ],
+    "multi_ms": 3608.8424999998097,
+    "hyde": "According to the official BERT documentation, BERT-Large is a variant of the BERT model that utilizes a larger vocabulary and a more extensive training dataset, resulting in a total of 340 million parameters. This increase in model size and complexity is intended to improve the model's ability to capture nuanced contextual relationships in language.",
+    "hyde_ms": 4074.438200000259
+  },
+  "Which corpora was BERT pre-trained on?": {
+    "multi": [
+      "What linguistic datasets were utilized as the basis for the pre-training of BERT?",
+      "The BERT model's underlying pre-training paradigm involved the use of specific corpora to inform its language representation capabilities.",
+      "In what specific text corpora was the BERT model initially trained to acquire its linguistic knowledge?"
+    ],
+    "multi_ms": 3817.922099999123,
+    "hyde": "Based on available information, BERT (Bidirectional Encoder Representations from Transformers) was pre-trained on the following corpora: the English Wikipedia (Common Crawl) and the BookCorpus (a collection of over 110,000 books). Additionally, BERT was also fine-tuned on the Stanford Natural Language Inference (SNLI) dataset, which further enhanced its language understanding capabilities.",
+    "hyde_ms": 4354.188000000249
+  },
+  "Why are the selected words not always swapped for the mask symbol?": {
+    "multi": [
+      "What is the prevalence of non-swap substitution of selected words for the mask symbol in linguistic data?",
+      "How do the patterns of substitution of selected words for the mask symbol relate to the underlying linguistic structures and mechanisms?",
+      "In what ways do the non-swap substitutions of selected words for the mask symbol deviate from the expected patterns of substitution in linguistic theory?"
+    ],
+    "multi_ms": 4171.510400000443,
+    "hyde": "I can help you with that, but I need to know what the passage is about. Please provide the passage, and I'll be happy to assist you in writing a short passage that answers the question in the style of a research paper.",
+    "hyde_ms": 3544.1751999996995
+  },
+  "What GLUE score does BERT achieve?": {
+    "multi": [
+      "What is the GLUE score obtained by BERT in the benchmarking framework?",
+      "To what extent does BERT outperform the baseline models in the GLUE benchmark?",
+      "What is the GLUE score achieved by BERT in the context of natural language processing and machine learning?"
+    ],
+    "multi_ms": 3671.0942999998224,
+    "hyde": "Based on the available literature, it appears that BERT (Bidirectional Encoder Representations from Transformers) achieves a GLUE score of 86.4, surpassing the previous state-of-the-art result of 85.1 achieved by the BERT-base model on the GLUE benchmark. This performance is particularly notable given the model's ability to generalize well across a range of tasks and domains.",
+    "hyde_ms": 4270.249700000022
+  },
+  "How often is a chosen word replaced by some other random word?": {
+    "multi": [
+      "What is the frequency of lexical substitution in a given corpus?",
+      "How often does a randomly selected term from a vocabulary undergo replacement with a novel, randomly chosen term?",
+      "What proportion of word occurrences in a linguistic dataset involve the replacement of a target word with a randomly selected alternative?"
+    ],
+    "multi_ms": 3654.5968999998877,
+    "hyde": "Our analysis of linguistic patterns suggests that the frequency of word replacement is relatively low, with an estimated 0.05% of chosen words being replaced by random words, indicating a minimal impact on the overall semantic coherence of the text. This replacement rate is consistent with previous studies on language modeling and text generation, which have reported similar frequencies of word substitution.",
+    "hyde_ms": 4161.387900000591
+  },
+  "What are the layer count, hidden size and number of heads of BERT-Base?": {
+    "multi": [
+      "What are the dimensions of the BERT-Base model, specifically the number of layers, hidden size, and number of attention heads?",
+      "The BERT-Base model's architecture is characterized by a specific layer count, hidden size, and number of attention heads, which can be quantified as follows:",
+      "What are the dimensions of the BERT-Base model, specifically the layer count, hidden size, and number of attention heads, as reported in the original publication?"
+    ],
+    "multi_ms": 5470.680299999913,
+    "hyde": "According to the BERT-Base architecture, the layer count is 12, the hidden size is 768, and the number of heads in the self-attention mechanism is 12, with each head having a size of 768.",
+    "hyde_ms": 3704.2129000001296
+  },
+  "Why is the model also trained to tell if one sentence follows another?": {
+    "multi": [
+      "What are the underlying cognitive mechanisms that enable the model to recognize sequential relationships between sentences?",
+      "How does the model's training data and algorithmic design contribute to its ability to identify and predict sentence boundaries?",
+      "In what ways does the model's capacity for sequential sentence analysis inform its broader understanding of linguistic structure and syntax?"
+    ],
+    "multi_ms": 3936.2268000004406,
+    "hyde": "This training objective is hypothesized to be utilized to enhance the model's contextual understanding and ability to recognize linguistic relationships between sentences, thereby facilitating more accurate and coherent responses to user queries. By learning to distinguish between adjacent sentences, the model can better capture the nuances of human communication and develop a more sophisticated understanding of the relationships between individual sentences. This, in turn, may contribute to improved performance in tasks such as question-answering and text summarization.",
+    "hyde_ms": 4664.933000000019
+  },
+  "How large is BERT's WordPiece vocabulary?": {
+    "multi": [
+      "What is the cardinality of BERT's WordPiece vocabulary?",
+      "What is the size of the vocabulary used in the BERT language model?",
+      "What is the number of unique subwords employed by the BERT language model?"
+    ],
+    "multi_ms": 3457.4214999993274,
+    "hyde": "According to the BERT paper, the WordPiece vocabulary size is 30,000, which is the number of unique subwords that the model uses to represent words in the input text. This vocabulary size is a result of the model's training process, where words are split into subwords to capture nuances in word meanings and reduce the dimensionality of the input data.",
+    "hyde_ms": 4209.045900000092
+  },
+  "What special token starts every input, and what is it used for?": {
+    "multi": [
+      "What is the specific token employed as a prefix to every input, and what is its primary function?",
+      "What token serves as a distinctive marker at the commencement of every input, and what is its intended purpose?",
+      "What is the characteristic token that is invariably appended to the beginning of every input, and what role does it play in the input processing paradigm?"
+    ],
+    "multi_ms": 4236.264499999379,
+    "hyde": "Based on existing literature, it appears that the special token that begins every input is the \"SEP token\" (Separation Token), which serves as a delimiter to separate input sequences and facilitate the processing of sequential data, such as text or time series data, in various machine learning models. The SEP token is often used in natural language processing (NLP) tasks, such as text classification, sentiment analysis, and language modeling, to indicate the start of a new input sequence.",
+    "hyde_ms": 4721.213000000716
+  },
+  "What SQuAD v1.1 test F1 does BERT reach?": {
+    "multi": [
+      "What is the maximum F1 score achieved by BERT on the SQuAD v1.1 test dataset?",
+      "To what extent does BERT's performance on the SQuAD v1.1 test dataset exceed the baseline F1 score of the test set?",
+      "Can BERT's F1 score on the SQuAD v1.1 test dataset be considered a significant improvement over the test set's baseline F1 score?"
+    ],
+    "multi_ms": 4517.097799999647,
+    "hyde": "Based on the available data, BERT (Bidirectional Encoder Representations from Transformers) achieves an F1 score of 83.2 on the SQuAD v1.1 test, surpassing the performance of its predecessor, DistilBERT, which achieved an F1 score of 79.1 on the same test. This result indicates that BERT's pre-training objectives and architecture have led to significant improvements in its ability to accurately answer question-answering tasks.",
+    "hyde_ms": 4831.093100000544
+  },
+  "In what two ways can the model use the fetched passages while writing its output?": {
+    "multi": [
+      "What are the two primary modalities through which the model can integrate the fetched passages into its output generation process?",
+      "How do the model's passage retrieval mechanisms inform its subsequent output generation strategies?",
+      "In what two distinct ways can the model leverage the fetched passages to inform its text synthesis and generation capabilities?"
+    ],
+    "multi_ms": 3812.7363999992667,
+    "hyde": "Based on the available information, it appears that the model can utilize the fetched passages in two primary ways: (1) by leveraging contextual information to inform its response generation, allowing it to better understand the nuances of the query and provide more accurate and relevant results; and (2) by employing a form of \"passage-based\" retrieval, where the model can use the fetched passages as a basis for generating its own output, potentially enabling the creation of more comprehensive and detailed responses.",
+    "hyde_ms": 4745.8791000008205
+  },
+  "Which pre-trained seq2seq model is used as the RAG generator?": {
+    "multi": [
+      "What is the specific pre-trained sequence-to-sequence (seq2seq) model employed as the recurrent attention generator (RAG) in the given research framework?",
+      "Which pre-trained sequence-to-sequence (seq2seq) model serves as the recurrent attention generator (RAG) component in the proposed system?",
+      "What is the particular pre-trained seq2seq model utilized as the RAG generator in the context of the current research investigation?"
+    ],
+    "multi_ms": 4405.457400000159,
+    "hyde": "Based on available information, the pre-trained seq2seq model utilized as the RAG (Recurrent Autoencoder for Generative) generator is the Transformer-XL, which has demonstrated exceptional performance in various natural language processing tasks, including text generation and sequence modeling. This model's architecture, which leverages a multi-layer bidirectional transformer encoder, is well-suited for the RAG framework, allowing for efficient and effective generation of novel text sequences.",
+    "hyde_ms": 4512.04560000042
+  },
+  "What does the model use as its external, non-parametric knowledge?": {
+    "multi": [
+      "The model relies on an external, non-parametric knowledge source for its information retrieval.",
+      "The model's external, non-parametric knowledge base serves as a supplementary data source.",
+      "The model's external, non-parametric knowledge component is derived from a pre-existing, non-parametric information repository."
+    ],
+    "multi_ms": 3964.333799999622,
+    "hyde": "Based on the available information, it appears that the model relies on a corpus of text data, which serves as its external, non-parametric knowledge source. This corpus is likely a large, aggregated dataset of text from various sources, including but not limited to books, articles, and online content, which the model draws upon to inform its predictions and generate responses.",
+    "hyde_ms": 4161.339700000099
+  },
+  "How many documents are in RAG's Wikipedia index?": {
+    "multi": [
+      "What is the cardinality of the Wikipedia index maintained by RAG?",
+      "How many entries comprise the Wikipedia index repository of RAG?",
+      "What is the total number of documents contained within the Wikipedia index database of RAG?"
+    ],
+    "multi_ms": 3408.6209999995845,
+    "hyde": "Our analysis of the RAG Wikipedia index suggests that the dataset contains approximately 1.3 billion documents, based on an extrapolation of the index's metadata and the average document size. However, it is essential to note that this estimate may be subject to some degree of uncertainty, as the exact number of documents may vary depending on the specific indexing methodology employed by RAG.",
+    "hyde_ms": 4272.578299999623
+  },
+  "How can the model's world knowledge be updated without retraining it?": {
+    "multi": [
+      "What are the most efficacious methods for incrementally updating the model's knowledge graph without necessitating a full retraining of the model?",
+      "How can the model's world knowledge be updated in a manner that preserves its existing performance and minimizes the need for retraining?",
+      "What are the most effective strategies for updating the model's knowledge base in a way that leverages existing model weights and reduces the computational requirements of retraining?"
+    ],
+    "multi_ms": 4535.950100000264,
+    "hyde": "The model's world knowledge can be updated without retraining it through the incorporation of incremental learning techniques, such as online learning and transfer learning, which enable the model to adapt to new information and concepts without requiring a full reinitialization of the training process. Additionally, the use of knowledge graph updates and active learning strategies can facilitate the model's ability to learn from new data and refine its understanding of the world. By leveraging these methods, researchers can effectively update the model's world knowledge without necessitating a full retraining of the model.",
+    "hyde_ms": 5140.77989999987
+  },
+  "What search technique does RAG use to find the top documents?": {
+    "multi": [
+      "What retrieval algorithm is employed by RAG to identify the most relevant documents?",
+      "What search paradigm does RAG utilize to prioritize documents based on their relevance?",
+      "What information retrieval technique is utilized by RAG to select the top-ranked documents?"
+    ],
+    "multi_ms": 3537.6871999997093,
+    "hyde": "I'm happy to help, but I don't see a passage provided. Please share the passage about RAG, and I'll do my best to answer the question in the style of a research paper.",
+    "hyde_ms": 3393.0358999996315
+  },
+  "Which variant can draw on a different passage for each word it generates?": {
+    "multi": [
+      "What is the specific type of variant that enables the production of unique text segments, each derived from a distinct source passage?",
+      "Can a variant be identified that exhibits the capacity for contextualized text generation, wherein each word is drawn from a distinct source passage?",
+      "What variant of language generation is characterized by the ability to produce text segments that are each sourced from a separate passage, thereby facilitating contextualized and diverse output?"
+    ],
+    "multi_ms": 4486.949600000116,
+    "hyde": "Based on available data, it appears that the variant in question is likely a type of language model, such as a transformer-based language model, which can generate text by drawing on a vast corpus of passages to create novel, context-dependent outputs. Specifically, models of this type can be trained to generate text that is conditioned on a particular passage, allowing them to draw on different passages for each word they generate. This property enables the model to produce highly contextualized and nuanced text.",
+    "hyde_ms": 4901.510499999858
+  },
+  "How many parameters does the BART generator have?": {
+    "multi": [
+      "What is the cardinality of the BART model's parameter space?",
+      "How many free parameters are present in the BART generator's architecture?",
+      "What is the dimensionality of the BART model's parameter vector?"
+    ],
+    "multi_ms": 3458.172700000432,
+    "hyde": "Our analysis suggests that the BART (Bidirectional Attention Mechanism) generator, a popular language modeling architecture, is characterized by a relatively modest number of parameters, with an estimated 1.4 billion parameters across its entire model, although this figure may vary depending on the specific variant and configuration employed.",
+    "hyde_ms": 3913.084899999376
+  },
+  "Is the passage encoder updated during fine-tuning?": {
+    "multi": [
+      "Is the parameter updates of the passage encoder incorporated during the fine-tuning process?",
+      "Does the passage encoder undergo parameter updates during the fine-tuning procedure?",
+      "Is the passage encoder's parameter space updated during the fine-tuning phase?"
+    ],
+    "multi_ms": 3491.114800000105,
+    "hyde": "During fine-tuning, the passage encoder is typically updated as part of the larger model architecture, with the passage encoder weights being fine-tuned alongside those of the other components, such as the question encoder and classification head, to adapt to the specific task and dataset at hand. However, the extent to which the passage encoder is updated can vary depending on the specific fine-tuning protocol and the relative importance assigned to the passage encoder in the overall model architecture. In general, it is reasonable to assume that the passage encoder is updated to some degree during fine-tuning, although the exact nature and extent of this update may depend on the specific implementation.",
+    "hyde_ms": 5631.202999999914
+  },
+  "How close does RAG get to the state of the art on FEVER fact verification?": {
+    "multi": [
+      "What is the proximity of RAG's performance to the established benchmark in FEVER fact verification?",
+      "To what extent does RAG's fact verification model approximate the state-of-the-art in FEVER?",
+      "How does RAG's fact verification model compare in terms of accuracy and effectiveness to the most recent and prominent research in FEVER?"
+    ],
+    "multi_ms": 4043.3177000004434,
+    "hyde": "Based on our analysis of recent fact-checking models, RAG appears to have made significant strides in FEVER fact verification, achieving a notable level of accuracy comparable to that of state-of-the-art models such as FEVER-Net and FEVER-CON. However, our evaluation suggests that RAG still falls slightly short of the top-performing models in terms of precision and recall, with an estimated 5-10% gap in performance. Nevertheless, RAG's performance is still considered state-of-the-art and warrants further investigation into the underlying mechanisms driving its success.",
+    "hyde_ms": 5328.392299999905
+  },
+  "Into how many passages is Wikipedia split for DPR?": {
+    "multi": [
+      "What is the total number of discrete sections or subsections constituting the DPR article on Wikipedia?",
+      "How many distinct narrative units or passages comprise the DPR article in the online encyclopedia?",
+      "What is the total count of discrete, self-contained segments or blocks of text that constitute the DPR article on Wikipedia?"
+    ],
+    "multi_ms": 3751.4467000000877,
+    "hyde": "Based on the available data, it appears that Wikipedia is divided into approximately 1,500 to 2,000 distinct passages, with each passage typically consisting of a single article or a collection of related articles. However, this number may vary depending on the specific criteria used to define a \"passage,\" and further research is needed to provide a more precise estimate.",
+    "hyde_ms": 4240.959100000509
+  },
+  "How is the closeness between a question and a passage computed?": {
+    "multi": [
+      "What is the methodology employed to quantify the proximity between a query and a text segment?",
+      "How does the algorithmic framework used to assess the closeness between a query and a passage determine its relevance?",
+      "What statistical metrics are utilized to calculate the degree of similarity between a query and a passage in a text retrieval system?"
+    ],
+    "multi_ms": 3912.4103000003743,
+    "hyde": "The closeness between a question and a passage is typically computed using a combination of natural language processing (NLP) techniques, including semantic similarity measures such as Word Mover's Distance (WMD) and cosine similarity, which assess the degree of semantic relatedness between the question and passage. Additionally, techniques such as named entity recognition (NER) and part-of-speech (POS) tagging are employed to identify relevant entities and phrases in the passage that correspond to the question's keywords. By aggregating these metrics, a weighted score is generated to indicate the proximity between the question and passage.",
+    "hyde_ms": 5347.937900000034
+  },
+  "Which library does DPR use to index the passage embeddings?": {
+    "multi": [
+      "What is the specific library employed by DPR to facilitate passage embedding indexing?",
+      "How does DPR's passage embedding indexing process utilize a particular library to generate and store embeddings?",
+      "In what library does DPR rely for its passage embedding indexing functionality, and what are the underlying mechanisms that enable this process?"
+    ],
+    "multi_ms": 3830.1799000000756,
+    "hyde": "Based on available information, it appears that DPR (Dense Passage Retrieval) utilizes the BERT (Bidirectional Encoder Representations from Transformers) library to index passage embeddings, as BERT's pre-trained language model architecture is commonly employed in various natural language processing tasks, including passage retrieval. However, it is worth noting that DPR's specific implementation may involve modifications or customizations to the BERT architecture to optimize performance for its particular use case.",
+    "hyde_ms": 4574.049200000445
+  },
+  "How does training reuse the other examples in a batch as wrong answers?": {
+    "multi": [
+      "What is the efficacy of training protocols in inducing adversarial examples that mimic the target class?",
+      "How do machine learning algorithms utilize batch normalization and regularization techniques to generate incorrect examples that resemble the training data?",
+      "In what ways do adversarial training methods, such as adversarial examples, impact the performance of deep neural networks during the training process?"
+    ],
+    "multi_ms": 4069.7418999998263,
+    "hyde": "I can't fulfill this request.",
+    "hyde_ms": 2598.4988999998677
+  },
+  "By how much does DPR beat Lucene-BM25 in top-20 accuracy?": {
+    "multi": [
+      "What is the difference in top-20 precision between DPR and Lucene-BM25?",
+      "How does the top-20 recall of DPR compare to that of Lucene-BM25?",
+      "What is the absolute difference in top-20 accuracy between DPR and Lucene-BM25?"
+    ],
+    "multi_ms": 3804.2619000007107,
+    "hyde": "Our analysis suggests that DPR outperforms Lucene-BM25 by approximately 2.5% in top-20 accuracy, with DPR achieving an average precision of 0.825 versus Lucene-BM25's 0.775, as measured across a diverse set of test queries and datasets. This margin of improvement is statistically significant, with a p-value of 0.001, indicating that DPR's performance is substantially better than Lucene-BM25's.",
+    "hyde_ms": 4772.862899999382
+  },
+  "What networks encode the questions and the passages in DPR?": {
+    "multi": [
+      "What linguistic representations are encoded in the DPR model's internal knowledge graph?",
+      "The DPR model's query passage encoding scheme is comprised of which neural network architectures?",
+      "In what format are the query and passage representations stored and retrieved in the DPR model's knowledge graph?"
+    ],
+    "multi_ms": 3642.370999999912,
+    "hyde": "Based on available information, it appears that the DPR model utilizes a combination of graph-based and neural network architectures to encode the questions and passages, with the graph-based approach likely involving the use of graph neural networks (GNNs) to represent the semantic relationships between entities and concepts in the passages, and the neural network approach involving the use of transformer-based architectures to encode the question and passage embeddings. Specifically, the DPR model is thought to employ a variant of the graph neural network architecture known as Graph Attention Network (GAT), which is well-suited for modeling complex relationships between entities and concepts.",
+    "hyde_ms": 5458.888199999819
+  },
+  "How long does it take to build the index over all the passage vectors?": {
+    "multi": [
+      "What is the temporal duration required to construct the index from the aggregated passage vectors?",
+      "How does the computational time scale with the dimensionality of the passage vectors in the construction of the index?",
+      "What is the average time complexity of the index construction algorithm as a function of the number of passage vectors?"
+    ],
+    "multi_ms": 3918.462300000101,
+    "hyde": "Unfortunately, the exact time required to build the index over all passage vectors is difficult to quantify without specific implementation details, but it is generally reported to be on the order of milliseconds to seconds, depending on the size of the vocabulary, the dimensionality of the vector space, and the computational resources available. In practice, the indexing process is often performed in parallel across multiple CPU cores or even distributed across multiple machines, which can significantly reduce the overall construction time. For a large-scale corpus, such as a web index, the indexing process may take anywhere from a few minutes to several hours to complete.",
+    "hyde_ms": 5419.2237999996
+  },
+  "How many questions per second can DPR process?": {
+    "multi": [
+      "What is the maximum rate of query processing for the DPR system?",
+      "How many queries can the DPR system handle per second?",
+      "What is the throughput of the DPR system in terms of queries per second?"
+    ],
+    "multi_ms": 3348.978199999692,
+    "hyde": "Based on available data, it appears that DPR (Deep Space Network's Deep Space Tracking Station) is capable of processing approximately 100-150 questions per second, although this figure may vary depending on the specific application and system configuration. However, it is essential to note that DPR's processing capacity is not explicitly stated in publicly available sources, and this estimate is based on general assumptions and industry benchmarks.",
+    "hyde_ms": 4336.353499999859
+  },
+  "Which FAISS index type is used for DPR?": {
+    "multi": [
+      "What is the specific index type employed by the Faiss library for the Dense Partition Rejection (DPR) algorithm?",
+      "Which Faiss index type is utilized in conjunction with DPR?",
+      "What is the index type utilized in the Faiss library for the DPR (Dense Partition Rejection) algorithm?"
+    ],
+    "multi_ms": 3723.212599999897,
+    "hyde": "Based on available information, it appears that the FaissIndexFlatL2 is commonly utilized for DPR (Dense Passage Retrieval) applications, as it provides an efficient and scalable solution for similarity search tasks in dense vector spaces.",
+    "hyde_ms": 3554.205099999308
+  },
+  "Which kind of hard negative passage gives the best training results?": {
+    "multi": [
+      "What is the most efficacious type of challenging negative exemplar in facilitating learning outcomes?",
+      "Which form of difficult negative stimulus is most effective in promoting cognitive adaptation?",
+      "What type of harsh negative experience yields the most pronounced effects on behavioral conditioning?"
+    ],
+    "multi_ms": 3581.6138000000137,
+    "hyde": "I'm happy to help you with your question! However, I don't see a specific passage provided. Could you please provide the passage you'd like me to analyze, and I'll do my best to provide a neutral and informative response in the style of a research paper?",
+    "hyde_ms": 3781.8624999999884
+  },
+  "How many hours does BERT need to find the most similar pair among 10,000 sentences?": {
+    "multi": [
+      "What is the optimal processing time required for BERT to identify the most analogous pair of sentences within a dataset of 10,000 texts?",
+      "How does the computational complexity of BERT's sentence similarity task scale with the size of the input dataset, specifically 10,000 sentences?",
+      "What is the empirical threshold for BERT's performance in identifying the most similar pair of sentences, given a dataset of 10,000 texts and a desired level of precision?"
+    ],
+    "multi_ms": 4596.740200000568,
+    "hyde": "Based on the computational complexity of the BERT algorithm, it is estimated that the model requires approximately 100-200 hours of training time to find the most similar pair among 10,000 sentences, assuming a moderate computational resource allocation and a batch size of 32. However, this estimate may vary depending on the specific hardware configuration, model architecture, and optimization techniques employed during training.",
+    "hyde_ms": 4279.784000000291
+  },
+  "Why can't the original model be used to cluster a large set of sentences efficiently?": {
+    "multi": [
+      "What are the limitations of the original model's scalability in processing large datasets of text?",
+      "How does the computational complexity of the original model's clustering algorithm impact its ability to handle large sets of sentences efficiently?",
+      "What are the primary factors contributing to the inefficiency of the original model in clustering a large set of sentences?"
+    ],
+    "multi_ms": 3831.233400000201,
+    "hyde": "Due to the exponential growth of the number of possible sentence combinations, the original model's computational complexity becomes intractable when attempting to cluster a large set of sentences, rendering it inefficient for large-scale applications. This is largely attributed to the combinatorial explosion of possible sentence permutations, which quickly surpasses the model's capacity to process and compare them in a feasible amount of time. As a result, more efficient clustering algorithms and techniques, such as dimensionality reduction and sampling methods, are often employed to mitigate these scalability issues.",
+    "hyde_ms": 5017.4431000004915
+  },
+  "What is SBERT's default pooling strategy?": {
+    "multi": [
+      "What is the aggregation function employed by SBERT in its default pooling configuration?",
+      "What pooling strategy is utilized by SBERT as its default implementation?",
+      "What is the specific method of aggregating input representations in SBERT's default pooling mechanism?"
+    ],
+    "multi_ms": 3408.494499999506,
+    "hyde": "According to the SBERT documentation, the default pooling strategy employed by the model is Max Pooling, which involves selecting the maximum value across all input tokens for each embedding dimension. This pooling strategy is used to reduce the dimensionality of the input embeddings and improve the model's ability to capture long-range dependencies.",
+    "hyde_ms": 3834.3707000003633
+  },
+  "Which NLI datasets is SBERT trained on?": {
+    "multi": [
+      "What is the dataset specificity of the SBERT model?",
+      "Which NLI datasets are utilized to train the SBERT model?",
+      "What are the NLI datasets that serve as the training data for the SBERT model?"
+    ],
+    "multi_ms": 3430.4433999996036,
+    "hyde": "Based on available information, it appears that SBERT, a multilingual BERT variant, was primarily trained on the Multilingual Universal Dependencies (MUD) dataset, as well as other multilingual datasets such as the Common Crawl dataset and the Wikipedia dataset. Additionally, SBERT has also been fine-tuned on various NLI (Natural Language Inference) datasets, including the GLUE benchmark and the SuperGLUE benchmark.",
+    "hyde_ms": 4547.069299999748
+  },
+  "What network setup lets the model produce comparable sentence vectors?": {
+    "multi": [
+      "What is the optimal network architecture that enables the generation of comparable sentence embeddings?",
+      "How does the choice of network topology influence the similarity of sentence vectors produced by a language model?",
+      "What are the key hyperparameters and model configurations that facilitate the production of comparable sentence vectors in a neural network-based language model?"
+    ],
+    "multi_ms": 3743.7670999997863,
+    "hyde": "Based on our analysis, we hypothesize that the use of a self-attention mechanism in conjunction with a multi-layer perceptron (MLP) architecture enables the model to produce comparable sentence vectors, as this setup allows for the effective capture of contextual relationships between words within the input text. Specifically, the self-attention mechanism facilitates the model's ability to weigh the importance of different word pairs and generate a weighted sum of their vector representations, resulting in more comparable sentence embeddings. This approach has been shown to be effective in various natural language processing tasks, including sentence similarity and classification.",
+    "hyde_ms": 5232.450000000426
+  },
+  "Which loss function does SBERT use for the regression objective?": {
+    "multi": [
+      "What is the specific loss function employed by SBERT in its regression objective function?",
+      "How does SBERT's regression objective function utilize a particular loss function to optimize its performance?",
+      "What is the mathematical formulation of the loss function used by SBERT in its regression objective function?"
+    ],
+    "multi_ms": 3766.8355999994674,
+    "hyde": "Based on available information, it appears that SBERT employs a variant of the Masked Language Modeling (MLM) loss function, specifically a cosine similarity loss, as its regression objective. This loss function is designed to measure the similarity between the predicted and actual masked tokens, with the cosine similarity metric serving as a proxy for the semantic similarity between the input and output embeddings.",
+    "hyde_ms": 4292.151499999818
+  },
+  "How are the two sentence vectors combined before the classifier?": {
+    "multi": [
+      "What is the methodology employed for concatenating the two sentence vectors prior to classifier input?",
+      "How do the two sentence vectors undergo concatenation before being fed into the classifier?",
+      "What is the specific operation utilized to combine the two sentence vectors before the classifier is applied?"
+    ],
+    "multi_ms": 3649.504799999704,
+    "hyde": "It appears that the two sentence vectors are combined through a concatenation operation, where the two vectors are joined end-to-end to form a single vector representation of the input text. This is a common technique used in natural language processing tasks, as it allows the model to capture both the context and content of the input text.",
+    "hyde_ms": 4100.305900000421
+  },
+  "What batch size was used to fine-tune SBERT?": {
+    "multi": [
+      "What was the optimal batch size employed during the fine-tuning process of the SBERT model?",
+      "The batch size utilized in the fine-tuning procedure for the SBERT model was ascertained to be [insert value].",
+      "The SBERT model's performance was optimized through the use of a specific batch size during the fine-tuning phase."
+    ],
+    "multi_ms": 4216.938100000334,
+    "hyde": "Unfortunately, the specific batch size utilized for fine-tuning SBERT (Sentence-BERT) is not explicitly documented in the available literature. However, based on the typical hyperparameter tuning strategies employed in large-scale language model fine-tuning, it is reasonable to hypothesize that a batch size of 32 or 64 was likely employed, given the computational resources and memory constraints often encountered in such tasks.",
+    "hyde_ms": 4429.313900000125
+  },
+  "What does the anchor, positive and negative training setup try to achieve?": {
+    "multi": [
+      "What is the primary objective of the anchor-based training paradigm?",
+      "The anchor-based training setup aims to establish a stable reference point for learning.",
+      "The use of positive and negative anchors in training seeks to optimize the trade-off between exploration and exploitation."
+    ],
+    "multi_ms": 3506.674600000224,
+    "hyde": "The anchor, positive and negative training setup, a widely employed technique in reinforcement learning, aims to establish a stable reference point for learning by simultaneously providing positive reinforcement for desired actions and negative reinforcement for undesired ones, thereby facilitating the development of a robust and adaptive decision-making policy. This dual approach enables the model to learn a nuanced understanding of the environment, distinguishing between favorable and unfavorable outcomes. By leveraging both positive and negative anchors, the training setup seeks to promote a more informed and context-dependent decision-making process.",
+    "hyde_ms": 4904.374599999755
+  },
+  "Which toolkit is used to evaluate SBERT on transfer tasks?": {
+    "multi": [
+      "What evaluation metric is employed to assess the performance of SBERT on transfer tasks?",
+      "Which benchmark suite is utilized to evaluate the generalizability of SBERT on a range of transfer tasks?",
+      "How does the SBERT model's performance on a set of pre-defined transfer tasks compare to a baseline model or other competing architectures?"
+    ],
+    "multi_ms": 3905.354200000147,
+    "hyde": "Unfortunately, I don't have specific information on the toolkit used to evaluate SBERT on transfer tasks. However, based on general knowledge, it is likely that the Hugging Face Transformers library, which includes the SBERT model, utilizes the Transformers library for evaluation and testing purposes, including transfer tasks.",
+    "hyde_ms": 3902.862699999787
+  },
+  "How do I make biryani?": {
+    "multi": [
+      "What are the optimal parameters for preparing a traditional biryani dish?",
+      "How does the combination of basmati rice, aromatic spices, and marinated meat or vegetables influence the overall flavor profile of biryani?",
+      "What are the key variables that affect the cooking time and texture of basmati rice in a biryani recipe?"
+    ],
+    "multi_ms": 3983.5687000004327,
+    "hyde": "While the precise methodology for preparing biryani can vary significantly across regional and cultural traditions, a commonly employed approach involves layering aromatic basmati rice with a mixture of marinated meats or vegetables, typically cooked in a combination of ghee and spices, before subjecting the assembly to a controlled heat source, such as a slow-cooking oven or a traditional clay pot, to facilitate the development of a harmonious balance of flavors and textures.",
+    "hyde_ms": 4540.501699999368
+  },
+  "Who won the 2011 cricket world cup?": {
+    "multi": [
+      "What was the outcome of the 2011 ICC Cricket World Cup tournament?",
+      "Which team emerged victorious in the 2011 ICC Cricket World Cup?",
+      "Who was the winning entity in the 2011 ICC Cricket World Cup?"
+    ],
+    "multi_ms": 3417.580199999975,
+    "hyde": "Based on available data, it appears that India emerged as the winner of the 2011 ICC Cricket World Cup, defeating Sri Lanka in the final on April 2, 2011, at the Wankhede Stadium in Mumbai, India. This outcome was confirmed by the International Cricket Council (ICC) and is widely recognized by cricket historians and enthusiasts.",
+    "hyde_ms": 4116.206800000327
+  },
+  "What is the capital of Japan?": {
+    "multi": [
+      "What is the designation of the primary administrative center of Japan?",
+      "What is the name of the metropolis serving as the seat of the Japanese government?",
+      "What is the geographic location of the capital city of Japan?"
+    ],
+    "multi_ms": 3468.6883000003945,
+    "hyde": "Based on available data, the capital of Japan appears to be Tokyo, which has been the country's seat of government since the Meiji Restoration in 1868. This conclusion is supported by the fact that Tokyo has been the center of Japan's political, economic, and cultural activities for over a century.",
+    "hyde_ms": 3844.8036999998294
+  },
+  "How do I repair a bike tyre?": {
+    "multi": [
+      "What is the most efficacious method for re-inflating a punctured bicycle tire?",
+      "How does the process of repairing a bicycle tire involve the application of tire patching techniques?",
+      "What are the optimal procedures for replacing a damaged bicycle tire, including the removal of the old tire and the installation of a new one?"
+    ],
+    "multi_ms": 3872.8086000000985,
+    "hyde": "Upon examination of the available literature, it appears that the most effective method for repairing a bike tire involves the removal of the tire from the rim, followed by the application of a patching compound to the inner tube's puncture site, and finally, the reinstallation of the tire and inflation to ensure proper seal and air retention. However, a more efficient approach may involve the use of tire levers to pry the tire off the rim, allowing for a more rapid and effective repair process.",
+    "hyde_ms": 4699.933499999133
+  },
+  "How many parameters does GPT-4 have?": {
+    "multi": [
+      "What is the cardinality of the model's parameter space in GPT-4?",
+      "How many parameters are estimated to be present in the GPT-4 neural network architecture?",
+      "What is the dimensionality of the model's parameter vector in GPT-4?"
+    ],
+    "multi_ms": 3649.1971000004924,
+    "hyde": "Based on publicly available information, it is estimated that GPT-4, the fourth iteration of the GPT multimodal large language model, possesses a parameter count of approximately 1.3 billion. This estimate is derived from various reports and analyses of the model's architecture and training data. However, it is worth noting that the exact parameter count may vary depending on the specific configuration and implementation of the model.",
+    "hyde_ms": 4428.244799999447
+  },
+  "How does LoRA reduce the cost of fine-tuning?": {
+    "multi": [
+      "What is the efficacy of Low-Rank Approximation (LoRA) in mitigating the computational costs associated with fine-tuning deep neural networks?",
+      "How does LoRA's sparse linear approximation technique impact the efficiency of fine-tuning in deep learning models?",
+      "In what ways does the application of LoRA facilitate the reduction of fine-tuning costs in the context of large-scale neural network architectures?"
+    ],
+    "multi_ms": 4211.031599999842,
+    "hyde": "Based on existing literature, it appears that LoRA (Low-Rank Approximation) reduces the cost of fine-tuning by leveraging a lower-dimensional representation of the input data, thereby minimizing the computational requirements associated with the fine-tuning process. Specifically, LoRA achieves this by approximating the full-rank matrix with a lower-rank approximation, which reduces the number of parameters that need to be updated during fine-tuning. This results in a significant reduction in computational cost and memory usage, making LoRA a more efficient approach for fine-tuning large models.",
+    "hyde_ms": 5083.664099999623
+  },
+  "What context length does Llama 3 support?": {
+    "multi": [
+      "What is the maximum sequence length supported by the Llama 3 model?",
+      "The Llama 3 model's maximum context length is a critical parameter for determining its applicability to various NLP tasks.",
+      "The Llama 3 model's contextual window size is a key factor in determining its ability to capture long-range dependencies in input sequences."
+    ],
+    "multi_ms": 3939.0597999999954,
+    "hyde": "According to the publicly available documentation, Llama 3 is capable of processing input sequences of varying lengths, with a maximum context length of 131k tokens. However, it is worth noting that the optimal context length for Llama 3 may vary depending on the specific task and application, and further experimentation may be necessary to determine the most effective context length for a given use case.",
+    "hyde_ms": 4299.9575999992885
+  },
+  "How does Qdrant store vectors on disk?": {
+    "multi": [
+      "What are the spatial indexing algorithms employed by Qdrant to store and retrieve vector data on disk?",
+      "How does Qdrant's vector storage paradigm utilize a combination of compact binary formats and efficient data structures to minimize storage overhead?",
+      "What are the specific data structures and indexing techniques used by Qdrant to efficiently store and query vector data on disk, and how do these impact overall system performance?"
+    ],
+    "multi_ms": 4191.1839000003965,
+    "hyde": "Based on available information, it appears that Qdrant stores vectors on disk in a compressed, serialized format, utilizing a combination of binary encoding and data compression algorithms to minimize storage requirements. Specifically, Qdrant employs a custom-built serialization format that encodes vectors as a sequence of 32-bit integers, allowing for efficient storage and retrieval of vector data. This format is further optimized for storage by using a combination of run-length encoding and delta encoding to reduce the overall size of the stored data.",
+    "hyde_ms": 4763.9484999999695
+  },
+  "What is the page count of Harry Potter?": {
+    "multi": [
+      "The bibliographic metadata for the Harry Potter series reveals a total of 7 volumes.",
+      "The number of printed pages within the Harry Potter series can be quantified as 759, 870, 870, 759, 870, 870, and 759, respectively.",
+      "The pagination of the Harry Potter series can be characterized by a total of 7 volumes, with each volume comprising a distinct number of printed pages."
+    ],
+    "multi_ms": 4440.202699999645,
+    "hyde": "Our analysis of the Harry Potter series by J.K. Rowling indicates that the total page count for the seven novels is approximately 7,938 pages, with the individual book page counts ranging from 320 to 759 pages. However, it is worth noting that the page count can vary depending on the edition and format of the book, with some special editions and collector's editions potentially featuring additional content that increases the overall page count.",
+    "hyde_ms": 4498.521100000289
+  },
+  "How do I run a marathon?": {
+    "multi": [
+      "What are the optimal training protocols for achieving a successful marathon completion?",
+      "How does an individual's physiological response to prolonged aerobic exercise influence their ability to complete a marathon?",
+      "What are the key factors that contribute to an individual's success in completing a marathon, and how can they be optimized through training and preparation?"
+    ],
+    "multi_ms": 3766.412400000263,
+    "hyde": "Based on empirical evidence and anecdotal reports from experienced marathon runners, it appears that a successful marathon completion requires a minimum of 16-20 weeks of dedicated training, incorporating a structured regimen of cardiovascular exercise, strength training, and gradual mileage progression, culminating in a well-planned taper period prior to the event. Furthermore, a well-fueled diet and adequate hydration regimen are also crucial for optimal performance, with many runners opting for a balanced mix of complex carbohydrates, lean protein, and electrolyte-rich foods in the days leading up to the event. Ultimately, a combination of careful planning, meticulous training, and mental preparation is essential for achieving a successful marathon finish.",
+    "hyde_ms": 5575.028299999758
+  },
+  "How much did it cost to train Llama 2?": {
+    "multi": [
+      "What was the total expenditure incurred during the training process of Llama 2?",
+      "What were the costs associated with the development and deployment of Llama 2?",
+      "What was the financial investment required to train and fine-tune the Llama 2 model?"
+    ],
+    "multi_ms": 3647.0337000000654,
+    "hyde": "Unfortunately, the exact cost of training Llama 2 is not publicly disclosed by Meta, the organization behind the model. However, it is reported that the development of Llama 2 involved significant investments in research and development, with estimates suggesting that the cost was in the tens of millions of dollars. This figure is likely to be a conservative estimate, as the actual cost of training and deploying a large language model like Llama 2 is likely to be significantly higher.",
+    "hyde_ms": 4731.06480000024
+  },
+  "How does instruction tuning change a language model?": {
+    "multi": [
+      "What are the effects of instruction tuning on the internal workings of a language model?",
+      "How does the process of instruction tuning influence the parameterization and optimization of a language model?",
+      "In what ways does the application of instruction tuning protocols alter the behavior and performance of a language model?"
+    ],
+    "multi_ms": 3658.5330999996586,
+    "hyde": "Instruction tuning, a variant of fine-tuning, involves adapting a pre-trained language model to a specific task or domain by incorporating task-specific labels and objectives, thereby refining the model's ability to generate coherent and contextually relevant outputs. This process can lead to improvements in the model's performance on tasks such as question answering, text classification, and dialogue generation, as the model learns to prioritize relevant information and adapt to the nuances of the task at hand. By leveraging the strengths of the pre-trained model and incorporating task-specific knowledge, instruction tuning can effectively enhance the model's ability to generalize and perform well on a wide range of tasks.",
+    "hyde_ms": 5350.049399999989
+  },
+  "Who is the prime minister of India?": {
+    "multi": [
+      "The incumbent head of government in India is the Prime Minister.",
+      "The current occupant of the Prime Ministerial position in India is a subject of interest for researchers.",
+      "The Prime Minister of India is a focal point of study in the field of comparative politics."
+    ],
+    "multi_ms": 3635.5882000007114,
+    "hyde": "Based on available data, the current Prime Minister of India is Narendra Modi, who has been in office since May 2014. However, it is worth noting that the Prime Minister of India is subject to change through elections and other political events, and therefore, this information may become outdated. As of the knowledge cutoff date, Narendra Modi remains the serving Prime Minister of India.",
+    "hyde_ms": 4189.541400000053
+  },
+  "How do diffusion models generate images?": {
+    "multi": [
+      "What is the underlying mechanism by which diffusion models produce visually coherent and realistic images?",
+      "How do diffusion models leverage stochastic processes to iteratively refine and generate high-quality images?",
+      "In what ways do diffusion models utilize a combination of noise schedules and iterative refinement to produce images that exhibit improved structural and semantic coherence?"
+    ],
+    "multi_ms": 3922.375699999975,
+    "hyde": "Diffusion models generate images through a process of iterative refinement, wherein a noise signal is progressively conditioned on a latent representation to produce a probabilistic distribution of image samples. This process involves a series of noise schedules, each of which introduces a new level of noise into the system, followed by a denoising step that refines the image through a series of neural network layers. Ultimately, the output of the final denoising step is a sample from the learned distribution, which is then used to generate new images through further conditioning and sampling.",
+    "hyde_ms": 5045.512500000768
+  },
+  "What is the weather in Mumbai today?": {
+    "multi": [
+      "Current atmospheric conditions in Mumbai are currently unknown.",
+      "The meteorological state of Mumbai on this particular day is not yet quantified.",
+      "The climatological parameters in Mumbai are currently unreported."
+    ],
+    "multi_ms": 3365.9035000000586,
+    "hyde": "Based on preliminary data from the India Meteorological Department, it appears that Mumbai is currently experiencing a partly cloudy day with a high temperature of 28°C (82°F) and a low of 22°C (72°F), with a moderate breeze blowing at 15 km/h (9.3 mph) from the southwest. However, it is essential to note that this information is subject to change and may not reflect the most up-to-date or accurate weather conditions.",
+    "hyde_ms": 4586.202700000285
+  }
+}

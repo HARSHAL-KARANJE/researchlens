@@ -2,13 +2,14 @@
 import re
 
 # Ingestion: PDF -> clean chunks
-from src.ingestion.chunking import chunk_pages
+from src.ingestion.chunking import chunk_pages, chunk_parent_child
 from src.ingestion.pdf_loader import load_pdf
 from src.ingestion.preprocessing import clean_text
 
 # Embeddings and retrieval: chunks -> searchable vectors
 from src.embeddings.embedding_model import embed_chunks
 from src.retrieval.bm25_store import BM25Store
+from src.retrieval.query_rewriter import hyde, multi_query
 from src.retrieval.reranker import Reranker
 from src.retrieval.retriever import Retriever
 from src.retrieval.vector_store import VectorStore
@@ -91,13 +92,28 @@ def build_sources(pairs: list[tuple], chunks: list[dict], answer: str = "") -> l
 
 
 class RAGPipeline:
-    # hybrid=True: keyword + vector search merged with RRF. False: vector search only
-    # rerank=True: a cross-encoder re-orders the top candidates and decides relevance
-    def __init__(self, hybrid: bool = True, rerank: bool = True):
+    # hybrid=True:       keyword + vector search merged with RRF. False: vector search only
+    # rerank=True:       a cross-encoder re-orders the top candidates and decides relevance
+    # parent_child=True: search small child chunks, send their larger parents to the LLM
+    #                   (default: better recall and faster reranking, see evaluation/results.md)
+    # rewrite:           None, "multi" (multi-query) or "hyde"; costs one extra LLM call
+    def __init__(
+        self,
+        hybrid: bool = True,
+        rerank: bool = True,
+        parent_child: bool = True,
+        rewrite: str | None = None,
+    ):
+        if rewrite not in (None, "multi", "hyde"):
+            raise ValueError("rewrite must be None, 'multi' or 'hyde'")
+
         self.store = VectorStore()
         self.bm25 = BM25Store() if hybrid else None
         self.reranker = Reranker() if rerank else None
-        self.retriever = Retriever(self.store, self.bm25, self.reranker)
+        # Parents live here; the stores hold the children
+        self.parents = [] if parent_child else None
+        self.rewrite = rewrite
+        self.retriever = Retriever(self.store, self.bm25, self.reranker, self.parents)
 
     # Run once per PDF. Returns how many chunks were added
     def add_pdf(self, path: str) -> int:
@@ -108,8 +124,15 @@ class RAGPipeline:
         for page in pages:
             page["text"] = clean_text(page["text"])
 
-        # 3. Chunk
-        chunks = chunk_pages(pages)
+        # 3. Chunk (parent-child: the children are what gets searched)
+        if self.parents is not None:
+            parents, chunks = chunk_parent_child(pages)
+            # parent_id counts from 0 for each PDF; shift it past the parents already stored
+            for chunk in chunks:
+                chunk["parent_id"] += len(self.parents)
+            self.parents.extend(parents)
+        else:
+            chunks = chunk_pages(pages)
         if not chunks:
             raise ValueError(f"No text found in {path}. Is it a scanned PDF?")
 
@@ -124,9 +147,22 @@ class RAGPipeline:
 
     # Run for every question
     def ask(self, question: str, k: int = 3) -> dict:
-        # 1. Retrieve
+        # 1. Optional query rewriting (only widens the search)
+        extra_queries, extra_passages = [], []
+        try:
+            if self.rewrite == "multi":
+                extra_queries = multi_query(question)
+            elif self.rewrite == "hyde":
+                extra_passages = [hyde(question)]
+        except RuntimeError:
+            # LLM unavailable: search with the original question only
+            pass
+
+        # 2. Retrieve
         # Weak chunks are dropped: by RERANK_MIN, or MIN_SCORE if the reranker is off
-        chunks = self.retriever.retrieve(question, k, MIN_SCORE, RERANK_MIN)
+        chunks = self.retriever.retrieve(
+            question, k, MIN_SCORE, RERANK_MIN, extra_queries, extra_passages
+        )
 
         # Nothing useful found, so don't call the LLM
         if not chunks:
@@ -137,13 +173,13 @@ class RAGPipeline:
                 "cited": False,
             }
 
-        # 2. Augment
+        # 3. Augment
         prompt = build_prompt(question, chunks)
 
-        # 3. Generate
+        # 4. Generate
         answer = generate(prompt)
 
-        # 4. Verify: remove citations that don't match a retrieved page
+        # 5. Verify: remove citations that don't match a retrieved page
         answer, cited = check_citations(answer, chunks)
 
         # Every retrieved page once, best first

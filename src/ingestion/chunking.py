@@ -32,6 +32,27 @@ def chunk_pages(pages: list[dict], size: int = 200, overlap: int = 40) -> list[d
     return chunks
 
 
+# Parent-child chunking: small children are searched, big parents are sent to the LLM
+# Returns (parents, children); each child has "parent_id" = its parent's index
+def chunk_parent_child(
+    pages: list[dict],
+    parent_size: int = 400,
+    child_size: int = 100,
+    child_overlap: int = 20,
+) -> tuple[list[dict], list[dict]]:
+    # Parents don't overlap, so the same text isn't sent to the LLM twice
+    parents = chunk_pages(pages, parent_size, 0)
+
+    children = []
+    for parent_id, parent in enumerate(parents):
+        # Children are cut from inside one parent, so they never cross it
+        for child in chunk_pages([parent], child_size, child_overlap):
+            child["parent_id"] = parent_id
+            children.append(child)
+
+    return parents, children
+
+
 # Quick test, runs only when executed directly
 if __name__ == "__main__":
     pages = [{
@@ -42,3 +63,12 @@ if __name__ == "__main__":
 
     for chunk in chunk_pages(pages, size=3, overlap=1):
         print(chunk)
+
+    # Parent-child: parents of 4 words, children of 2 words overlapping by 1
+    print("\nParent-child:")
+    parents, children = chunk_parent_child(pages, parent_size=4, child_size=2, child_overlap=1)
+    for parent_id, parent in enumerate(parents):
+        print(f"parent {parent_id}: {parent['text']!r}")
+        for child in children:
+            if child["parent_id"] == parent_id:
+                print(f"    child: {child['text']!r}")

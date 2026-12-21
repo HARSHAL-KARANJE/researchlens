@@ -1,5 +1,5 @@
-# Turns a question into a vector
-from src.embeddings.embedding_model import embed_query
+# Turn questions (and passages, for HyDE) into vectors
+from src.embeddings.embedding_model import embed_chunks, embed_query
 
 # Keyword search, vector search and the cross-encoder
 from src.retrieval.bm25_store import BM25Store
@@ -24,17 +24,21 @@ def rrf(rankings: list[list[int]], k: int = RRF_K) -> list[tuple[int, float]]:
 
 
 class Retriever:
-    # bm25: add keyword search (hybrid). reranker: re-score the top candidates.
-    # Leave both out for vector search only
+    # bm25:     add keyword search (hybrid)
+    # reranker: re-score the top candidates with a cross-encoder
+    # parents:  the store holds CHILD chunks; return their parents instead (parent-child)
+    # Leave them all out for plain vector search
     def __init__(
         self,
         store: VectorStore,
         bm25: BM25Store | None = None,
         reranker: Reranker | None = None,
+        parents: list[dict] | None = None,
     ):
         self.store = store
         self.bm25 = bm25
         self.reranker = reranker
+        self.parents = parents
 
     # Question in, top k matching chunks out
     #
@@ -42,30 +46,49 @@ class Retriever:
     #   min_score:  keep chunks at least this similar
     # With a reranker, its score decides instead:
     #   min_rerank: keep chunks the cross-encoder scores at least this high
+    # Query rewriting (only widens the search; relevance is always judged
+    # against the original question):
+    #   extra_queries:  rephrasings of the question (multi-query)
+    #   extra_passages: hypothetical answer passages (HyDE)
     def retrieve(
         self,
         question: str,
         k: int = 3,
         min_score: float = 0.0,
         min_rerank: float | None = None,
+        extra_queries: list[str] | None = None,
+        extra_passages: list[str] | None = None,
     ) -> list[dict]:
-        # 1. Vector search: every chunk with its similarity score, best first
-        vector = embed_query(question)
-        ranked = self.store.rank(vector)
+        # 1. Vector search with the original question: every chunk's similarity, best first
+        ranked = self.store.rank(embed_query(question))
         vector_scores = dict(ranked)
 
-        # 2. Decide the order of the chunks
+        # 2. Collect ranked lists: one per search (vector / keyword) per text
+        lists = [[position for position, _ in ranked[:POOL]]]
+        if self.bm25 is not None:
+            lists.append(self.bm25.search(question, POOL))
+
+        for text in extra_queries or []:
+            lists.append([position for position, _ in self.store.rank(embed_query(text), POOL)])
+            if self.bm25 is not None:
+                lists.append(self.bm25.search(text, POOL))
+
+        for text in extra_passages or []:
+            # A passage is embedded like a document, not like a question
+            lists.append([position for position, _ in self.store.rank(embed_chunks([text])[0], POOL)])
+            if self.bm25 is not None:
+                lists.append(self.bm25.search(text, POOL))
+
+        # 3. One list: use it as it is. Several: merge them with RRF
         rrf_scores = {}
-        if self.bm25 is None:
+        if len(lists) == 1:
             order = [position for position, _ in ranked]
         else:
-            vector_list = [position for position, _ in ranked[:POOL]]
-            keyword_list = self.bm25.search(question, POOL)
-            fused = rrf([vector_list, keyword_list])
+            fused = rrf(lists)
             order = [position for position, _ in fused]
             rrf_scores = dict(fused)
 
-        # 3. Rerank: the cross-encoder reads the question with each of the
+        # 4. Rerank: the cross-encoder reads the ORIGINAL question with each of the
         #    top candidates and puts them in a new order
         rerank_scores = {}
         if self.reranker is not None:
@@ -74,8 +97,9 @@ class Retriever:
             rerank_scores = dict(zip(candidates, self.reranker.score(question, texts)))
             order = sorted(candidates, key=lambda position: rerank_scores[position], reverse=True)
 
-        # 4. Take the first k chunks that are relevant enough
+        # 5. Take the first k chunks that are relevant enough
         results = []
+        used_parents = set()
         for position in order:
             score = vector_scores[position]
 
@@ -92,6 +116,16 @@ class Retriever:
                 chunk["rrf"] = rrf_scores[position]
             if position in rerank_scores:
                 chunk["rerank"] = rerank_scores[position]
+
+            # Parent-child: give back the parent, once, even if several children matched
+            if self.parents is not None:
+                parent_id = chunk["parent_id"]
+                if parent_id in used_parents:
+                    continue
+                used_parents.add(parent_id)
+                chunk["child_text"] = chunk["text"]
+                chunk["text"] = self.parents[parent_id]["text"]
+
             results.append(chunk)
 
             if len(results) == k:

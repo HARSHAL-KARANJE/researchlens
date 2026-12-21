@@ -2,8 +2,12 @@
 #
 # Run from the project root:
 #   python -X utf8 evaluation/download_corpus.py      (once)
-#   python -X utf8 evaluation/evaluate.py             (full run)
+#   python -X utf8 evaluation/evaluate.py             (full run; needs Ollama for rewriting)
 #   python -X utf8 evaluation/evaluate.py --check     (only check the questions)
+#
+# The LLM rewrites (multi-query, HyDE) are saved in evaluation/rewrite_cache.json,
+# so later runs are fast and use exactly the same rewrites.
+# Delete that file to generate them again.
 
 import json
 import math
@@ -27,6 +31,7 @@ from src.pipeline.rag_pipeline import (  # noqa: E402
     RAGPipeline,
 )
 from src.retrieval.bm25_store import tokenize  # noqa: E402
+from src.retrieval.query_rewriter import hyde, multi_query  # noqa: E402
 from src.retrieval.reranker import MODEL_NAME as RERANKER_MODEL  # noqa: E402
 from src.retrieval.reranker import Reranker  # noqa: E402
 from src.retrieval.retriever import Retriever  # noqa: E402
@@ -34,9 +39,26 @@ from src.retrieval.retriever import Retriever  # noqa: E402
 CORPUS = ROOT / "data/raw/eval"
 QUESTIONS = ROOT / "evaluation/questions.json"
 RESULTS = ROOT / "evaluation/results.md"
+REWRITE_CACHE = ROOT / "evaluation/rewrite_cache.json"
 
 DEPTH = 10  # how many results each method returns
 K_VALUES = (1, 3, 5)
+
+# The methods compared: which index, which searches, which rewriting
+#   index:   "fixed" = 200-word chunks, "parent" = 100-word children, 400-word parents
+#   search:  "vector", "bm25" or "hybrid"
+FIXED, PARENT = "fixed", "parent"
+METHODS = {
+    "Vector only":                          dict(index=FIXED, search="vector", rerank=False, rewrite=None),
+    "BM25 only":                            dict(index=FIXED, search="bm25", rerank=False, rewrite=None),
+    "Hybrid (BM25 + vector, RRF)":          dict(index=FIXED, search="hybrid", rerank=False, rewrite=None),
+    "Hybrid + reranker":                    dict(index=FIXED, search="hybrid", rerank=True, rewrite=None),
+    "Hybrid + reranker + multi-query":      dict(index=FIXED, search="hybrid", rerank=True, rewrite="multi"),
+    "Hybrid + reranker + HyDE":             dict(index=FIXED, search="hybrid", rerank=True, rewrite="hyde"),
+    "Parent-child + hybrid + reranker":     dict(index=PARENT, search="hybrid", rerank=True, rewrite=None),
+    "Parent-child + reranker + multi-query": dict(index=PARENT, search="hybrid", rerank=True, rewrite="multi"),
+    "Parent-child + reranker + HyDE":       dict(index=PARENT, search="hybrid", rerank=True, rewrite="hyde"),
+}
 
 
 # Lowercase letters and digits only, so line breaks, hyphens and spacing don't matter
@@ -67,7 +89,34 @@ def find_gold(questions: list[dict], pages: dict) -> dict[str, set]:
     return gold, problems
 
 
-# --- 2. Metrics ---
+# --- 2. LLM rewrites, cached on disk ---
+
+# Makes sure every question has a multi-query and a HyDE rewrite, with how long it took
+def load_rewrites(questions: list[dict]) -> dict:
+    cache = json.loads(REWRITE_CACHE.read_text(encoding="utf-8")) if REWRITE_CACHE.exists() else {}
+    missing = [q for q in questions if not {"multi", "hyde"} <= cache.get(q["question"], {}).keys()]
+    if missing:
+        print(f"\nRewriting {len(missing)} questions with the LLM (cached afterwards) ...")
+    for i, q in enumerate(missing, start=1):
+        entry = cache.setdefault(q["question"], {})
+        try:
+            if "multi" not in entry:
+                start = time.perf_counter()
+                entry["multi"] = multi_query(q["question"])
+                entry["multi_ms"] = 1000 * (time.perf_counter() - start)
+            if "hyde" not in entry:
+                start = time.perf_counter()
+                entry["hyde"] = hyde(q["question"])
+                entry["hyde_ms"] = 1000 * (time.perf_counter() - start)
+        except RuntimeError as error:
+            sys.exit(f"LLM call failed ({error}). Start Ollama and run again; finished rewrites are kept.")
+        # Save after every question, so an interrupted run loses nothing
+        REWRITE_CACHE.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"  {i}/{len(missing)} {q['id']}")
+    return cache
+
+
+# --- 3. Metrics ---
 
 # 1-based rank of the first result on a correct page, or None
 def first_hit(results: list[dict], gold: set) -> int | None:
@@ -77,7 +126,7 @@ def first_hit(results: list[dict], gold: set) -> int | None:
     return None
 
 
-# NDCG@k with binary relevance: a chunk is relevant if it is on a correct page
+# NDCG@k with binary relevance: a result is relevant if it is on a correct page
 def ndcg(results: list[dict], gold: set, relevant_in_corpus: int, k: int = 5) -> float:
     dcg = sum(
         1 / math.log2(i + 1)
@@ -107,7 +156,7 @@ def best_threshold(positives: list[float], negatives: list[float]) -> tuple[floa
     return best
 
 
-# --- 3. Run ---
+# --- 4. Run ---
 
 def main():
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
@@ -133,51 +182,75 @@ def main():
     if "--check" in sys.argv:
         return
 
-    # Index everything once; all methods share the same stores
+    rewrites = load_rewrites(questions)
+
+    # Build both indexes once; the methods share them
     print("\nIndexing ...")
-    pipeline = RAGPipeline(hybrid=True, rerank=False)  # only used for indexing
-    for pdf in pdfs:
-        pipeline.add_pdf(str(pdf))
-    store, bm25 = pipeline.store, pipeline.bm25
-    chunk_count = len(store.chunks)
-    print(f"{chunk_count} chunks")
+    indexes = {}
+    for name, parent_child in [(FIXED, False), (PARENT, True)]:
+        pipeline = RAGPipeline(hybrid=True, rerank=False, parent_child=parent_child)
+        for pdf in pdfs:
+            pipeline.add_pdf(str(pdf))
+        indexes[name] = pipeline
+    fixed = indexes[FIXED]
+    parent = indexes[PARENT]
+    print(f"Fixed: {len(fixed.store.chunks)} chunks. "
+          f"Parent-child: {len(parent.parents)} parents, {len(parent.store.chunks)} children")
 
     reranker = Reranker()
     reranker.score("warm up", ["load the model before timing"])
 
-    def bm25_only(question: str, k: int) -> list[dict]:
-        return [store.chunks[p] for p in bm25.search(question, k)]
+    # A function (question, k) -> results for every method
+    def make_method(spec: dict):
+        pipeline = indexes[spec["index"]]
+        if spec["search"] == "bm25":
+            return lambda text, k: [pipeline.store.chunks[p] for p in pipeline.bm25.search(text, k)]
+        retriever = Retriever(
+            pipeline.store,
+            pipeline.bm25 if spec["search"] == "hybrid" else None,
+            reranker if spec["rerank"] else None,
+            pipeline.parents,
+        )
 
-    methods = {
-        "Vector only": Retriever(store).retrieve,
-        "BM25 only": bm25_only,
-        "Hybrid (BM25 + vector, RRF)": Retriever(store, bm25).retrieve,
-        "Hybrid + reranker": Retriever(store, bm25, reranker).retrieve,
-    }
+        def run(text, k):
+            entry = rewrites[text]
+            return retriever.retrieve(
+                text, k,
+                extra_queries=entry["multi"] if spec["rewrite"] == "multi" else None,
+                extra_passages=[entry["hyde"]] if spec["rewrite"] == "hyde" else None,
+            )
+        return run
 
-    # How many chunks lie on each question's gold pages (needed for NDCG)
-    relevant = {
-        q["id"]: sum((c["source"], c["page"]) in gold[q["id"]] for c in store.chunks)
-        for q in answerable
-    }
+    # How many results could be correct for each question (needed for NDCG):
+    # chunks on the gold pages, or parents for the parent-child index
+    def relevant_count(index: str, qid: str) -> int:
+        units = parent.parents if index == PARENT else fixed.store.chunks
+        return sum((c["source"], c["page"]) in gold[qid] for c in units)
 
-    # Retrieval quality
-    rows, by_type, latency = {}, {}, {}
-    rerank_top = {}
-    for name, retrieve in methods.items():
-        ranks, ndcgs, times = [], [], []
+    # Run every method on every question
+    rows, by_type, timing, top_rerank = {}, {}, {}, {}
+    for name, spec in METHODS.items():
+        print(f"  {name}")
+        retrieve = make_method(spec)
+        ranks, ndcgs, times, words = [], [], [], []
         type_hits = {}
-        for q in answerable:
+        top_rerank[name] = {}
+        for q in questions:
             start = time.perf_counter()
             results = retrieve(q["question"], DEPTH)
-            times.append(time.perf_counter() - start)
+            elapsed = time.perf_counter() - start
+            if spec["rerank"]:
+                top_rerank[name][q["id"]] = results[0]["rerank"] if results else 0.0
+            if q["type"] == "unanswerable":
+                continue
 
+            times.append(elapsed)
             rank = first_hit(results, gold[q["id"]])
             ranks.append(rank)
-            ndcgs.append(ndcg(results, gold[q["id"]], relevant[q["id"]]))
+            ndcgs.append(ndcg(results, gold[q["id"]], relevant_count(spec["index"], q["id"])))
             type_hits.setdefault(q["type"], []).append(rank is not None and rank <= 3)
-            if name == "Hybrid + reranker":
-                rerank_top[q["id"]] = results[0]["rerank"] if results else 0.0
+            # How much text the LLM would read with the default k=3
+            words.append(sum(len(c["text"].split()) for c in results[:3]))
 
         n = len(answerable)
         rows[name] = {
@@ -186,48 +259,49 @@ def main():
             "NDCG@5": sum(ndcgs) / n,
         }
         by_type[name] = {t: sum(h) / len(h) for t, h in type_hits.items()}
-        latency[name] = 1000 * sum(times) / len(times)
+        llm_ms = (
+            sum(rewrites[q["question"]][f"{spec['rewrite']}_ms"] for q in answerable) / n
+            if spec["rewrite"] else 0.0
+        )
+        timing[name] = (1000 * sum(times) / n, llm_ms, sum(words) / n)
 
-    # Abstention: can each method's best score tell answerable from unanswerable?
-    signals = {"Vector similarity": {}, "BM25 score": {}, "Reranker score": {}}
+    # Abstention: can the best score tell answerable from unanswerable questions?
+    signals = {"Vector similarity (cut-off rule: MIN_SCORE)": {}, "BM25 score": {}}
     for q in questions:
         text = q["question"]
-        signals["Vector similarity"][q["id"]] = store.rank(embed_query(text), 1)[0][1]
-        words = tokenize(text)
-        signals["BM25 score"][q["id"]] = float(max(bm25.index.get_scores(words))) if words else 0.0
-        if q["id"] not in rerank_top:
-            results = methods["Hybrid + reranker"](text, 1)
-            rerank_top[q["id"]] = results[0]["rerank"] if results else 0.0
-        signals["Reranker score"][q["id"]] = rerank_top[q["id"]]
+        signals["Vector similarity (cut-off rule: MIN_SCORE)"][q["id"]] = (
+            fixed.store.rank(embed_query(text), 1)[0][1]
+        )
+        terms = tokenize(text)
+        signals["BM25 score"][q["id"]] = float(max(fixed.bm25.index.get_scores(terms))) if terms else 0.0
+    for name, scores in top_rerank.items():
+        if METHODS[name]["rerank"]:
+            signals[f"Reranker: {name}"] = scores
 
     abstention = {}
     for name, values in signals.items():
         pos = [values[q["id"]] for q in answerable]
         neg = [values[q["id"]] for q in unanswerable]
         threshold, balanced = best_threshold(pos, neg)
-        abstention[name] = (auroc(pos, neg), threshold, balanced)
+        # The pipeline's own rule: MIN_SCORE for the vector score, RERANK_MIN for the reranker
+        rule = MIN_SCORE if name.startswith("Vector") else RERANK_MIN if name.startswith("Reranker") else None
+        if rule is None:
+            answered = refused = None
+        else:
+            answered = sum(p >= rule for p in pos) / len(pos)
+            refused = sum(v < rule for v in neg) / len(neg)
+        abstention[name] = (auroc(pos, neg), threshold, balanced, rule, answered, refused)
 
-    # The pipeline's actual answer/refuse rules
-    policies = {
-        f"Vector, cut-off {MIN_SCORE}": lambda t: Retriever(store).retrieve(t, 1, MIN_SCORE),
-        f"Hybrid, cut-off {MIN_SCORE}":
-            lambda t: Retriever(store, bm25).retrieve(t, 1, MIN_SCORE),
-        f"Hybrid + reranker, cut-off {RERANK_MIN}":
-            lambda t: Retriever(store, bm25, reranker).retrieve(t, 1, min_rerank=RERANK_MIN),
-    }
-    policy_rows = {}
-    for name, decide in policies.items():
-        answered = sum(bool(decide(q["question"])) for q in answerable) / len(answerable)
-        refused = sum(not decide(q["question"]) for q in unanswerable) / len(unanswerable)
-        policy_rows[name] = (answered, refused)
-
-    # --- 4. Report ---
+    # --- 5. Report ---
     lines = [
         "# Retrieval evaluation",
         "",
         f"Run on {date.today()}. Corpus: {len(pdfs)} arXiv papers "
-        f"({', '.join(p.name for p in pdfs)}), {chunk_count} chunks.",
-        f"{len(answerable)} answerable questions "
+        f"({', '.join(p.name for p in pdfs)}).",
+        f"Fixed index: {len(fixed.store.chunks)} chunks of 200 words. "
+        f"Parent-child index: {len(parent.store.chunks)} children of 100 words "
+        f"searched, {len(parent.parents)} parents of 400 words returned.",
+        f"{len(questions)} questions: {len(answerable)} answerable "
         f"({sum(q['type'] == 'exact' for q in answerable)} exact-term, "
         f"{sum(q['type'] == 'semantic' for q in answerable)} paraphrased), "
         f"{len(unanswerable)} unanswerable. Reranker: `{RERANKER_MODEL}`.",
@@ -236,13 +310,17 @@ def main():
         "",
         "## 1. Ranking quality",
         "",
-        "| Method | Recall@1 | Recall@3 | Recall@5 | MRR | NDCG@5 | ms / query |",
-        "|---|---|---|---|---|---|---|",
+        "Search ms = retrieval only. Rewrite ms = the extra LLM call (local llama3.2:3b).",
+        "Words to LLM = text in the top 3 results, what the model would read.",
+        "",
+        "| Method | Recall@1 | Recall@3 | Recall@5 | MRR | NDCG@5 | Search ms | Rewrite ms | Words to LLM |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name, r in rows.items():
+        search_ms, llm_ms, words = timing[name]
         lines.append(
             f"| {name} | {r['Recall@1']:.2f} | {r['Recall@3']:.2f} | {r['Recall@5']:.2f} "
-            f"| {r['MRR']:.3f} | {r['NDCG@5']:.3f} | {latency[name]:.0f} |"
+            f"| {r['MRR']:.3f} | {r['NDCG@5']:.3f} | {search_ms:.0f} | {llm_ms:.0f} | {words:.0f} |"
         )
     types = sorted({q["type"] for q in answerable})
     lines += [
@@ -259,25 +337,22 @@ def main():
         "## 3. Telling answerable from unanswerable questions",
         "",
         "AUROC: 1.0 = the top score always separates them, 0.5 = no better than chance.",
+        "The last columns apply the pipeline's own cut-off "
+        f"(MIN_SCORE = {MIN_SCORE} without reranker, RERANK_MIN = {RERANK_MIN} with it).",
         "",
-        "| Signal | AUROC | Best threshold | Balanced accuracy at that threshold |",
-        "|---|---|---|---|",
+        "| Signal | AUROC | Best threshold | Balanced accuracy | Pipeline cut-off "
+        "| Answerable answered | Unanswerable refused |",
+        "|---|---|---|---|---|---|---|",
     ]
-    for name, (a, t, b) in abstention.items():
-        lines.append(f"| {name} | {a:.3f} | {t:.3f} | {b:.2f} |")
+    for name, (a, t, b, rule, answered, refused) in abstention.items():
+        tail = "| - | - | - |" if rule is None else f"| {rule} | {answered:.0%} | {refused:.0%} |"
+        lines.append(f"| {name} | {a:.3f} | {t:.3f} | {b:.2f} " + tail)
     lines += [
         "",
-        "## 4. The pipeline's answer / refuse rules",
-        "",
-        "| Rule | Answerable questions answered | Unanswerable questions refused |",
-        "|---|---|---|",
-    ]
-    for name, (answered, refused) in policy_rows.items():
-        lines.append(f"| {name} | {answered:.0%} | {refused:.0%} |")
-    lines += [
-        "",
-        "Caveat: one small question set, and the reranker threshold was chosen by looking at it,",
-        "so these numbers are optimistic. Add questions before trusting small differences.",
+        "Caveats: one small question set; the reranker threshold was chosen on an earlier version of",
+        "it; rewrites come from a small local model and are cached from one run. Parent-child returns",
+        "bigger results, so compare 'Words to LLM' as well as recall. Differences of 1-2 questions",
+        f"(about {1 / len(answerable):.0%} each) are noise.",
         "",
     ]
 
