@@ -15,12 +15,8 @@ def chunk_pages(pages: list[dict], size: int = 200, overlap: int = 40) -> list[d
             # Take `size` words from the current position
             chunk_words = words[start : start + size]
 
-            # Save the chunk with its page and source
-            chunks.append({
-                "text": " ".join(chunk_words),
-                "page": page["page"],
-                "source": page["source"],
-            })
+            # Save the chunk with its page, source (and section, if known)
+            chunks.append({**page, "text": " ".join(chunk_words)})
 
             # Stop if this chunk reached the end of the page
             if start + size >= len(words):
@@ -51,6 +47,15 @@ def chunk_parent_child(
             children.append(child)
 
     return parents, children
+
+
+# The text used for SEARCHING a chunk: its section title + its text
+# ("3.5 Positional Encoding: Since our model contains no recurrence ...")
+# The title adds the topic words a chunk from the middle of a section is missing
+def search_text(chunk: dict) -> str:
+    if chunk.get("section"):
+        return f"{chunk['section']}: {chunk['text']}"
+    return chunk["text"]
 
 
 # Quick test, runs only when executed directly

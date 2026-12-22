@@ -45,19 +45,35 @@ DEPTH = 10  # how many results each method returns
 K_VALUES = (1, 3, 5)
 
 # The methods compared: which index, which searches, which rewriting
-#   index:   "fixed" = 200-word chunks, "parent" = 100-word children, 400-word parents
+#   index:   "fixed"    = 200-word chunks
+#            "parent"   = 100-word children searched, 400-word parents returned
+#            "sections" = parent-child, cut at section headings, searched with the section title
 #   search:  "vector", "bm25" or "hybrid"
-FIXED, PARENT = "fixed", "parent"
+#   filter:  search only the paper the question is about (metadata filter)
+FIXED, PARENT, SECTIONS = "fixed", "parent", "sections"
+INDEXES = {  # index name -> RAGPipeline settings
+    FIXED: dict(parent_child=False, sections=False),
+    PARENT: dict(parent_child=True, sections=False),
+    SECTIONS: dict(parent_child=True, sections=True),
+}
+
+
+def method(index, search="hybrid", rerank=True, rewrite=None, filter=False):
+    return dict(index=index, search=search, rerank=rerank, rewrite=rewrite, filter=filter)
+
+
 METHODS = {
-    "Vector only":                          dict(index=FIXED, search="vector", rerank=False, rewrite=None),
-    "BM25 only":                            dict(index=FIXED, search="bm25", rerank=False, rewrite=None),
-    "Hybrid (BM25 + vector, RRF)":          dict(index=FIXED, search="hybrid", rerank=False, rewrite=None),
-    "Hybrid + reranker":                    dict(index=FIXED, search="hybrid", rerank=True, rewrite=None),
-    "Hybrid + reranker + multi-query":      dict(index=FIXED, search="hybrid", rerank=True, rewrite="multi"),
-    "Hybrid + reranker + HyDE":             dict(index=FIXED, search="hybrid", rerank=True, rewrite="hyde"),
-    "Parent-child + hybrid + reranker":     dict(index=PARENT, search="hybrid", rerank=True, rewrite=None),
-    "Parent-child + reranker + multi-query": dict(index=PARENT, search="hybrid", rerank=True, rewrite="multi"),
-    "Parent-child + reranker + HyDE":       dict(index=PARENT, search="hybrid", rerank=True, rewrite="hyde"),
+    "Vector only":                            method(FIXED, "vector", rerank=False),
+    "BM25 only":                              method(FIXED, "bm25", rerank=False),
+    "Hybrid (BM25 + vector, RRF)":            method(FIXED, rerank=False),
+    "Hybrid + reranker":                      method(FIXED),
+    "Hybrid + reranker + multi-query":        method(FIXED, rewrite="multi"),
+    "Hybrid + reranker + HyDE":               method(FIXED, rewrite="hyde"),
+    "Parent-child + hybrid + reranker":       method(PARENT),
+    "Parent-child + reranker + multi-query":  method(PARENT, rewrite="multi"),
+    "Parent-child + reranker + HyDE":         method(PARENT, rewrite="hyde"),
+    "Parent-child + sections + reranker":     method(SECTIONS),
+    "Sections + filter to the right paper":   method(SECTIONS, filter=True),
 }
 
 
@@ -144,16 +160,38 @@ def auroc(positives: list[float], negatives: list[float]) -> float:
     return wins / (len(positives) * len(negatives))
 
 
-# The single threshold that best separates the two groups (balanced accuracy)
+# Average of "answerable accepted" and "unanswerable refused" at threshold t
+def balanced_accuracy(positives: list[float], negatives: list[float], t: float) -> float:
+    accepted = sum(p >= t for p in positives) / len(positives)
+    refused = sum(n < t for n in negatives) / len(negatives)
+    return (accepted + refused) / 2
+
+
+# The single threshold that best separates the two groups (balanced accuracy).
+# Candidates are midpoints between neighbouring scores, so the threshold
+# doesn't sit exactly on one question's score
 def best_threshold(positives: list[float], negatives: list[float]) -> tuple[float, float]:
+    values = sorted(set(positives + negatives))
+    candidates = [(a + b) / 2 for a, b in zip(values, values[1:])] or values
     best = (0.0, 0.0)
-    for t in sorted(set(positives + negatives)):
-        accepted = sum(p >= t for p in positives) / len(positives)
-        refused = sum(n < t for n in negatives) / len(negatives)
-        balanced = (accepted + refused) / 2
+    for t in candidates:
+        balanced = balanced_accuracy(positives, negatives, t)
         if balanced > best[1]:
             best = (t, balanced)
     return best
+
+
+# Honest estimate of a tuned threshold: tune on half the questions, test on the other
+# half, and the other way round. Returns (threshold per half, held-out balanced accuracy)
+def split_half(positives: list[float], negatives: list[float]) -> tuple[list[float], float]:
+    thresholds, scores = [], []
+    for half in (0, 1):
+        tune_p, test_p = positives[half::2], positives[1 - half::2]
+        tune_n, test_n = negatives[half::2], negatives[1 - half::2]
+        t, _ = best_threshold(tune_p, tune_n)
+        thresholds.append(t)
+        scores.append(balanced_accuracy(test_p, test_n, t))
+    return thresholds, sum(scores) / 2
 
 
 # --- 4. Run ---
@@ -184,18 +222,18 @@ def main():
 
     rewrites = load_rewrites(questions)
 
-    # Build both indexes once; the methods share them
+    # Build every index once; the methods share them
     print("\nIndexing ...")
     indexes = {}
-    for name, parent_child in [(FIXED, False), (PARENT, True)]:
-        pipeline = RAGPipeline(hybrid=True, rerank=False, parent_child=parent_child)
+    for name, settings in INDEXES.items():
+        pipeline = RAGPipeline(hybrid=True, rerank=False, **settings)
         for pdf in pdfs:
             pipeline.add_pdf(str(pdf))
         indexes[name] = pipeline
-    fixed = indexes[FIXED]
-    parent = indexes[PARENT]
+    fixed, parent, sectioned = indexes[FIXED], indexes[PARENT], indexes[SECTIONS]
     print(f"Fixed: {len(fixed.store.chunks)} chunks. "
-          f"Parent-child: {len(parent.parents)} parents, {len(parent.store.chunks)} children")
+          f"Parent-child: {len(parent.parents)} parents, {len(parent.store.chunks)} children. "
+          f"Sections: {len(sectioned.parents)} parents, {len(sectioned.store.chunks)} children")
 
     reranker = Reranker()
     reranker.score("warm up", ["load the model before timing"])
@@ -212,19 +250,21 @@ def main():
             pipeline.parents,
         )
 
-        def run(text, k):
+        def run(text, k, file=None):
             entry = rewrites[text]
             return retriever.retrieve(
                 text, k,
                 extra_queries=entry["multi"] if spec["rewrite"] == "multi" else None,
                 extra_passages=[entry["hyde"]] if spec["rewrite"] == "hyde" else None,
+                sources={file} if spec["filter"] and file else None,
             )
         return run
 
     # How many results could be correct for each question (needed for NDCG):
     # chunks on the gold pages, or parents for the parent-child index
     def relevant_count(index: str, qid: str) -> int:
-        units = parent.parents if index == PARENT else fixed.store.chunks
+        pipeline = indexes[index]
+        units = pipeline.parents if pipeline.parents is not None else pipeline.store.chunks
         return sum((c["source"], c["page"]) in gold[qid] for c in units)
 
     # Run every method on every question
@@ -236,10 +276,16 @@ def main():
         type_hits = {}
         top_rerank[name] = {}
         for q in questions:
+            # The filter needs to know the paper, so it only runs on answerable questions
+            if q["type"] == "unanswerable" and spec["filter"]:
+                continue
             start = time.perf_counter()
-            results = retrieve(q["question"], DEPTH)
+            if spec["search"] == "bm25":
+                results = retrieve(q["question"], DEPTH)
+            else:
+                results = retrieve(q["question"], DEPTH, q.get("file"))
             elapsed = time.perf_counter() - start
-            if spec["rerank"]:
+            if spec["rerank"] and not spec["filter"]:
                 top_rerank[name][q["id"]] = results[0]["rerank"] if results else 0.0
             if q["type"] == "unanswerable":
                 continue
@@ -275,7 +321,7 @@ def main():
         terms = tokenize(text)
         signals["BM25 score"][q["id"]] = float(max(fixed.bm25.index.get_scores(terms))) if terms else 0.0
     for name, scores in top_rerank.items():
-        if METHODS[name]["rerank"]:
+        if scores:
             signals[f"Reranker: {name}"] = scores
 
     abstention = {}
@@ -283,6 +329,7 @@ def main():
         pos = [values[q["id"]] for q in answerable]
         neg = [values[q["id"]] for q in unanswerable]
         threshold, balanced = best_threshold(pos, neg)
+        half_thresholds, held_out = split_half(pos, neg)
         # The pipeline's own rule: MIN_SCORE for the vector score, RERANK_MIN for the reranker
         rule = MIN_SCORE if name.startswith("Vector") else RERANK_MIN if name.startswith("Reranker") else None
         if rule is None:
@@ -290,7 +337,8 @@ def main():
         else:
             answered = sum(p >= rule for p in pos) / len(pos)
             refused = sum(v < rule for v in neg) / len(neg)
-        abstention[name] = (auroc(pos, neg), threshold, balanced, rule, answered, refused)
+        abstention[name] = (auroc(pos, neg), threshold, balanced, half_thresholds, held_out,
+                            rule, answered, refused)
 
     # --- 5. Report ---
     lines = [
@@ -300,7 +348,10 @@ def main():
         f"({', '.join(p.name for p in pdfs)}).",
         f"Fixed index: {len(fixed.store.chunks)} chunks of 200 words. "
         f"Parent-child index: {len(parent.store.chunks)} children of 100 words "
-        f"searched, {len(parent.parents)} parents of 400 words returned.",
+        f"searched, {len(parent.parents)} parents of up to 400 words returned. "
+        f"Sections index: the same, but cut at section headings ({len(sectioned.parents)} parents, "
+        f"{len(sectioned.store.chunks)} children) and searched with the section title.",
+        "The filter method searches only the paper the question is about (metadata filtering).",
         f"{len(questions)} questions: {len(answerable)} answerable "
         f"({sum(q['type'] == 'exact' for q in answerable)} exact-term, "
         f"{sum(q['type'] == 'semantic' for q in answerable)} paraphrased), "
@@ -337,22 +388,27 @@ def main():
         "## 3. Telling answerable from unanswerable questions",
         "",
         "AUROC: 1.0 = the top score always separates them, 0.5 = no better than chance.",
+        "Best threshold is tuned on all questions, so its accuracy is optimistic. Split-half tunes",
+        "on one half of the questions and tests on the other (both ways): an honest estimate.",
         "The last columns apply the pipeline's own cut-off "
         f"(MIN_SCORE = {MIN_SCORE} without reranker, RERANK_MIN = {RERANK_MIN} with it).",
         "",
-        "| Signal | AUROC | Best threshold | Balanced accuracy | Pipeline cut-off "
-        "| Answerable answered | Unanswerable refused |",
-        "|---|---|---|---|---|---|---|",
+        "| Signal | AUROC | Best threshold | Balanced accuracy | Split-half thresholds "
+        "| Held-out balanced accuracy | Pipeline cut-off | Answerable answered | Unanswerable refused |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
-    for name, (a, t, b, rule, answered, refused) in abstention.items():
+    for name, (a, t, b, halves, held, rule, answered, refused) in abstention.items():
         tail = "| - | - | - |" if rule is None else f"| {rule} | {answered:.0%} | {refused:.0%} |"
-        lines.append(f"| {name} | {a:.3f} | {t:.3f} | {b:.2f} " + tail)
+        lines.append(
+            f"| {name} | {a:.3f} | {t:.3f} | {b:.2f} | {halves[0]:.3f} / {halves[1]:.3f} "
+            f"| {held:.2f} " + tail
+        )
     lines += [
         "",
-        "Caveats: one small question set; the reranker threshold was chosen on an earlier version of",
-        "it; rewrites come from a small local model and are cached from one run. Parent-child returns",
-        "bigger results, so compare 'Words to LLM' as well as recall. Differences of 1-2 questions",
-        f"(about {1 / len(answerable):.0%} each) are noise.",
+        "Caveats: one small question set; rewrites come from a small local model and are cached",
+        "from one run. Parent-child returns bigger results, so compare 'Words to LLM' as well as",
+        f"recall. Differences of 1-2 questions (about {1 / len(answerable):.0%} each) are noise.",
+        "The filter row assumes the user picked the right paper, so it is an upper bound.",
         "",
     ]
 

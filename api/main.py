@@ -1,11 +1,10 @@
 # For running code at startup
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 
 from api.routes import RAW_DIR, router
-from src.pipeline.rag_pipeline import RAGPipeline
+from src.pipeline.rag_pipeline import INDEX_DIR, RAGPipeline
 
 
 # Runs once when the server starts
@@ -14,13 +13,10 @@ async def lifespan(app: FastAPI):
     # One pipeline for the whole server, so the models load only once
     pipeline = RAGPipeline()
 
-    # Index the PDFs already in data/raw, because the store is in memory
-    for pdf in sorted(Path(RAW_DIR).glob("*.pdf")):
-        try:
-            count = pipeline.add_pdf(str(pdf))
-            print(f"Indexed {pdf.name}: {count} chunks")
-        except Exception as e:
-            print(f"Skipped {pdf.name}: {e}")
+    # Load the saved index, and index only PDFs in data/raw that are new or changed
+    loaded, added = pipeline.sync_folder(str(RAW_DIR), INDEX_DIR)
+    print(f"Index {'loaded from ' + INDEX_DIR if loaded else 'built'}; "
+          f"newly indexed: {added or 'none'}; {len(pipeline.store.chunks)} chunks")
 
     app.state.pipeline = pipeline
     yield

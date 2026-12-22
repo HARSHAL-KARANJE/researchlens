@@ -4,6 +4,9 @@ import re
 # BM25 keyword scoring
 from rank_bm25 import BM25Okapi
 
+# Section title + chunk text
+from src.ingestion.chunking import search_text
+
 
 # Very common words that tell us nothing about the topic
 STOPWORDS = {
@@ -29,7 +32,7 @@ class BM25Store:
     def add(self, chunks: list[dict]) -> None:
         self.chunks.extend(chunks)
         # BM25 can't add one by one, so rebuild the index over all chunks
-        self.index = BM25Okapi([tokenize(c["text"]) for c in self.chunks])
+        self.index = BM25Okapi([tokenize(search_text(c)) for c in self.chunks])
 
     # Positions of the best keyword matches, best first
     def search(self, question: str, k: int = 20) -> list[int]:
