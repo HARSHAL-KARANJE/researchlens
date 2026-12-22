@@ -67,9 +67,8 @@ Sources:
 ## Results
 
 Measured on 5 arXiv papers (Transformer, BERT, RAG, DPR, Sentence-BERT) with
-68 questions: 53 answerable, 15 unanswerable. Full tables:
-[evaluation/results.md](evaluation/results.md) (retrieval) and
-[evaluation/answer_results.md](evaluation/answer_results.md) (answers).
+68 questions: 53 answerable, 15 unanswerable. Full retrieval tables:
+[evaluation/results.md](evaluation/results.md).
 
 ### Retrieval: each step, measured
 
@@ -93,7 +92,11 @@ Measured on 5 arXiv papers (Transformer, BERT, RAG, DPR, Sentence-BERT) with
 
 ### Answers
 
-ANSWER_RESULTS_PLACEHOLDER
+The answer evaluation (`evaluation/evaluate_answers.py`) is built but its full run has
+not finished yet, so there are no answer scores to report. It takes about 40 minutes
+or more on a laptop CPU, saves every answer as it goes and resumes after an
+interruption. When it finishes it writes `evaluation/answer_results.md`, and the numbers
+will be added here.
 
 ## Requirements
 

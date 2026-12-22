@@ -1,8 +1,11 @@
 # Evaluates the ANSWERS (not just retrieval): runs the full pipeline, LLM included,
 # on every question and writes evaluation/answer_results.md
 #
-# Run from the project root (needs Ollama; about 10 minutes per setup):
+# Run from the project root (needs Ollama; about 20 minutes per setup on a laptop CPU):
 #   python -X utf8 evaluation/evaluate_answers.py
+#
+# Every answer is saved to evaluation/answer_details.json as soon as it is made, so an
+# interrupted run continues where it stopped. Delete that file to start from scratch.
 #
 # What is measured, per setup:
 #   Correct:            the answer contains the expected key fact ("answer" in questions.json)
@@ -13,6 +16,7 @@
 #                       the LLM was given (a simple, objective hallucination check)
 #   Refused:            unanswerable questions answered with "I don't know"
 
+import gc
 import json
 import re
 import sys
@@ -30,11 +34,11 @@ from src.pipeline.rag_pipeline import CITATION, RAGPipeline  # noqa: E402
 RESULTS = ROOT / "evaluation/answer_results.md"
 DETAILS = ROOT / "evaluation/answer_details.json"
 
-# The setups compared (RAGPipeline settings)
+# The setups compared (RAGPipeline settings), most important first
 SETUPS = {
-    "Fixed chunks": dict(parent_child=False, sections=False),
     "Parent-child + sections": dict(parent_child=True, sections=True),
     "Parent-child + sections + compression": dict(parent_child=True, sections=True, compress=True),
+    "Fixed chunks": dict(parent_child=False, sections=False),
 }
 
 REFUSAL = "i don't know"
@@ -80,56 +84,72 @@ def main():
     answerable = [q for q in questions if q["type"] != "unanswerable"]
     unanswerable = [q for q in questions if q["type"] == "unanswerable"]
 
-    rows, details = {}, {}
+    # Answers saved by an earlier (interrupted) run: setup -> question id -> record
+    details = json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {}
+
+    def save():
+        DETAILS.write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
+
     for name, settings in SETUPS.items():
+        done = details.setdefault(name, {})
+        todo = [q for q in questions if q["id"] not in done]
+        if not todo:
+            print(f"\n== {name}: all {len(questions)} answers already saved")
+            continue
+
         print(f"\n== {name}: indexing ...")
         pipeline = RAGPipeline(**settings)
         for pdf in pdfs:
             pipeline.add_pdf(str(pdf))
 
-        counts = dict(correct=0, wrongly_refused=0, cited=0, cites_evidence=0,
-                      invented=0, refused=0)
-        times, words = [], []
-        details[name] = []
-        for i, q in enumerate(questions, start=1):
+        for i, q in enumerate(todo, start=1):
             start = time.perf_counter()
             try:
                 result = pipeline.ask(q["question"])
             except RuntimeError as error:
-                sys.exit(f"LLM call failed ({error}). Is Ollama running?")
+                sys.exit(f"Stopped ({error}). Answers so far are saved; run again to continue.")
             elapsed = time.perf_counter() - start
             answer = result["answer"]
             refused = REFUSAL in answer.lower()
-            record = {"id": q["id"], "answer": answer, "seconds": round(elapsed, 1)}
+            record = {"answer": answer, "seconds": round(elapsed, 1), "refused": refused}
 
-            if q["type"] == "unanswerable":
-                counts["refused"] += refused
-            else:
-                times.append(elapsed)
-                words.append(sum(len(c["text"].split()) for c in result["context"]))
-                correct = is_correct(answer, q["answer"])
-                cited_pages = {(s["source"], s["page"]) for s in result["sources"]} if result["cited"] else set()
-                invented = [] if refused else invented_numbers(answer, q["question"], result["context"])
-                counts["correct"] += correct
-                counts["wrongly_refused"] += refused
-                counts["cited"] += result["cited"]
-                counts["cites_evidence"] += bool(cited_pages & gold[q["id"]])
-                counts["invented"] += bool(invented)
-                record.update(correct=correct, invented_numbers=invented)
+            if q["type"] != "unanswerable":
+                cited_pages = (
+                    {(s["source"], s["page"]) for s in result["sources"]} if result["cited"] else set()
+                )
+                record.update(
+                    correct=is_correct(answer, q["answer"]),
+                    cited=result["cited"],
+                    cites_evidence=bool(cited_pages & gold[q["id"]]),
+                    invented_numbers=[] if refused else invented_numbers(
+                        answer, q["question"], result["context"]
+                    ),
+                    words=sum(len(c["text"].split()) for c in result["context"]),
+                )
 
-            details[name].append(record)
-            print(f"  {i}/{len(questions)} {q['id']:9} {elapsed:5.1f}s  {answer[:70]!r}")
+            done[q["id"]] = record
+            save()
+            print(f"  {i}/{len(todo)} {q['id']:9} {elapsed:5.1f}s  {answer[:70]!r}")
 
-        n = len(answerable)
+        # Free the models and index before the next setup (RAM is tight next to Ollama)
+        del pipeline
+        gc.collect()
+
+    # Scores per setup, from the saved answers
+    rows = {}
+    for name in SETUPS:
+        a = [details[name][q["id"]] for q in answerable]
+        u = [details[name][q["id"]] for q in unanswerable]
+        n = len(a)
         rows[name] = {
-            "Correct": counts["correct"] / n,
-            "Wrongly refused": counts["wrongly_refused"] / n,
-            "Cites a real page": counts["cited"] / n,
-            "Cites the evidence page": counts["cites_evidence"] / n,
-            "Has an invented number": counts["invented"] / n,
-            "Unanswerable refused": counts["refused"] / len(unanswerable),
-            "Words to LLM": sum(words) / n,
-            "Seconds / answer": sum(times) / n,
+            "Correct": sum(r["correct"] for r in a) / n,
+            "Wrongly refused": sum(r["refused"] for r in a) / n,
+            "Cites a real page": sum(r["cited"] for r in a) / n,
+            "Cites the evidence page": sum(r["cites_evidence"] for r in a) / n,
+            "Has an invented number": sum(bool(r["invented_numbers"]) for r in a) / n,
+            "Unanswerable refused": sum(r["refused"] for r in u) / len(u),
+            "Words to LLM": sum(r["words"] for r in a) / n,
+            "Seconds / answer": sum(r["seconds"] for r in a) / n,
         }
 
     # --- Report ---
@@ -161,7 +181,6 @@ def main():
     ]
     report = "\n".join(lines)
     RESULTS.write_text(report, encoding="utf-8")
-    DETAILS.write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n" + report)
     print(f"Saved to {RESULTS.relative_to(ROOT)}")
 
