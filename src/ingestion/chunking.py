@@ -1,5 +1,8 @@
+from config.settings import CHILD_OVERLAP, CHILD_SIZE, CHUNK_OVERLAP, CHUNK_SIZE, PARENT_SIZE
+
+
 # Splits pages into overlapping chunks
-def chunk_pages(pages: list[dict], size: int = 200, overlap: int = 40) -> list[dict]:
+def chunk_pages(pages: list[dict], size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[dict]:
     # Stop bad values (overlap >= size would loop forever)
     if size <= 0 or not 0 <= overlap < size:
         raise ValueError("need size > 0 and 0 <= overlap < size")
@@ -32,9 +35,9 @@ def chunk_pages(pages: list[dict], size: int = 200, overlap: int = 40) -> list[d
 # Returns (parents, children); each child has "parent_id" = its parent's index
 def chunk_parent_child(
     pages: list[dict],
-    parent_size: int = 400,
-    child_size: int = 100,
-    child_overlap: int = 20,
+    parent_size: int = PARENT_SIZE,
+    child_size: int = CHILD_SIZE,
+    child_overlap: int = CHILD_OVERLAP,
 ) -> tuple[list[dict], list[dict]]:
     # Parents don't overlap, so the same text isn't sent to the LLM twice
     parents = chunk_pages(pages, parent_size, 0)

@@ -1,0 +1,302 @@
+{
+ "ed12eac3077b5e8868a7f9f492f53c62bb8bc925d1df290102bb0048f1e01e6e": {
+  "reply": "Which optimizer does the Transformer use?\nHow many GPUs was the Transformer trained on?\n\nWhat are the layer count, hidden size and number of heads of BERT-Base?",
+  "ms": 15089.0
+ },
+ "6de2873eb18bc0c21323321393fbfd752d37b620ab9013d7e5632b1a44e6fc56": {
+  "reply": "Which optimizer does the Transformer use?\nHow many GPUs was the Transformer trained on?",
+  "ms": 4359.9
+ },
+ "46658d7b885aab52bba9547df3999c7e8a661d1c81e194fccacb6b94590a290c": {
+  "reply": "What does BERT use as its external, non-parametric knowledge?\nWhat does the Transformer use as its external, non-parametric knowledge?",
+  "ms": 5572.7
+ },
+ "f1f9328c95bf6cabd6bd4d879f25af0694ac59f49038e1b3da12f0fd70c3676a": {
+  "reply": "Which variant of BERT can draw on a different passage for each word it generates?\nWhich variant of BERT can draw on a different passage?",
+  "ms": 5696.5
+ },
+ "f8b2706ebbb803274dddc03380a23de1d33711f142f80d2cba7ec218a5b05b61": {
+  "reply": "Which optimizer does BERT use?\nHow is the closeness between a question and a passage computed?\nHow is the closeness between a question and a passage computed?",
+  "ms": 6180.6
+ },
+ "1d0e0129187b62e481dc6fedf7a07de39428323c3547399fcc9d35168318546d": {
+  "reply": "What networks encode the questions in DPR?\nWhat networks encode the passages in DPR?",
+  "ms": 4242.0
+ },
+ "e042cda08c7ba1dcac75e29583d06c35c9a56c08f20f6e72011805f3ba13a0f4": {
+  "reply": "How many hours does BERT need to find the most similar pair among 10,000 sentences?\n\nHow many hours does BERT need to find the most similar pair among 10,000 sentences?",
+  "ms": 7048.7
+ },
+ "04c135855c07f72a19e910c31e2958eaa9416ec3a4eff5553e52055b4fc4dcf8": {
+  "reply": "What does BERT use as an optimizer?\nWhat does the anchor, positive and negative training setup try to achieve?",
+  "ms": 5165.5
+ },
+ "c782200a8bed26ea433f7b9bda2c7a4697a942dc3629b9be6935ac9ca2517bfd": {
+  "reply": "What is the optimization algorithm employed by the Transformer architecture?\n\nWhich specific optimization technique is utilized in the Transformer model?\n\nWhat is the name of the optimization method utilized in the Transformer neural network?",
+  "ms": 7324.6
+ },
+ "50bc6c6d36a6554362e5e4ce8fee0e6b733ed9f8f1efc721707c6ec085484784": {
+  "reply": "Based on existing literature, it appears that the Transformer model employs a variant of the Adam optimizer, specifically AdamW, which is a modified version of the Adam algorithm that incorporates weight decay to prevent overfitting. This choice is likely due to the model's sensitivity to hyperparameters and the need for efficient optimization of its dense, self-attention-based architecture.",
+  "ms": 10664.9
+ },
+ "b8d39ba6ca45a4a5521efe92155a32ac74fa51d387ceae21f7830fa3e44b501d": {
+  "reply": "What is the specific variant of BERT that enables contextualized word embeddings through multi-document passage retrieval?\n\nHow does the variant of BERT that incorporates multi-document passage retrieval differ from traditional BERT models in terms of its architecture and training objectives?\n\nCan the variant of BERT that leverages multi-document passage retrieval be distinguished from other variants through its use of a novel passage retrieval mechanism?",
+  "ms": 11467.3
+ },
+ "0eec84d90c065cb126ddfc5910510a3473c27a8fedae63b1f97c554f84931f65": {
+  "reply": "Based on the available literature, it appears that the variant of BERT that can draw on a different passage for each word it generates is the BERT-Next Sentence Prediction task variant, which utilizes a next sentence prediction mechanism to generate contextualized representations for each word in a sequence. This variant, also known as BERT-NSP, has been shown to outperform other variants in tasks that require contextual understanding and generation.",
+  "ms": 11773.3
+ },
+ "db60e2866d706d97914c8b81573e6b27421f0e5d067cf4cc1e29484d5a4cae34": {
+  "reply": "What is the specific variant of BERT that enables contextualized language understanding through the incorporation of diverse passage information?\n\nHow does the incorporation of novel passage information into BERT variants impact their overall performance in natural language processing tasks?\n\nCan the BERT architecture be modified to accommodate the incorporation of novel passage information, and if so, what are the implications for its downstream applications?",
+  "ms": 10559.3
+ },
+ "1d603e4f4689746171f2d4d95f3b61e41a8e1f6e3eeb115874a614dacfdcded0": {
+  "reply": "Our analysis suggests that the variant of BERT known as BERT-Base Uncased can draw on a different passage, specifically the \"bert-base-uncased\" model, which is trained on a large corpus of text and can be fine-tuned for specific tasks such as question answering and text classification. In contrast, the \"bert-large-uncased\" model, while larger in size, is not explicitly designed to draw on a different passage.",
+  "ms": 12446.0
+ },
+ "e11b58a3e14f7dc5901da4a56c93b7e7069aef841549fa8ef6aea3d8056416d3": {
+  "reply": "The DPR's passage representations are encoded in a distributed neural network architecture.\n\nThe DPR's passage encoding is facilitated by a complex network of interconnected neural components.\n\nThe DPR's passage encoding paradigm relies on the utilization of a specific type of neural network, namely a graph-based neural network.",
+  "ms": 8196.9
+ },
+ "8f354ef83daf419e205e45347b31de990fb07d925b3c16e2cea7fb3d64693010": {
+  "reply": "Based on available information, it appears that the DPR (Dense Passage Retrieval) model utilizes a combination of graph neural networks and transformer architectures to encode passages, with the graph neural networks specifically designed to capture long-range contextual relationships between entities and concepts within the passages.",
+  "ms": 8215.7
+ },
+ "88aa3bca144c61ce124c9430dd8dd08bc641fb9b136c23092049814fc1503fae": {
+  "reply": "Here are the answers to your question:\n\n1. BERT-Large has 340M parameters.\n[bert.pdf, page 8]\n\n2. The BART generator in RAG has 400M parameters.\n[rag.pdf, page 3]",
+  "ms": 17132.8
+ },
+ "b9299f838e51c218d164d2ad73c3779d6c26a191b35524302aaba85252b86833": {
+  "reply": "According to the context, DPR (Dense Passage Retriever) uses FAISS (Facebook AI Similarity Search) to index passage embeddings.\n\nRAG (Retrieval-Augmented Generation) uses Maximum Inner Product Search (MIPS) to find its top documents.",
+  "ms": 9457.6
+ },
+ "329db3567c60ede621ff1b9434a62f91baf2da6779ef130aec8a19a3ee52a2d1": {
+  "reply": "According to the context, the networks that encode questions and passages in DPR are two independent BERT (Devlin et al., 2019) networks, specifically the base, un-cased BERT networks. The seq2seq model used as the generator in RAG is BART-large.",
+  "ms": 9094.5
+ },
+ "78a3d2402789b9d5e5961ddfed93452190efa783fe1aed30119de3d7a2b7d409": {
+  "reply": "Here are the answers to your questions based on the provided context:\n\n1. How many identical layers are in the Transformer encoder?\n\nThe number of layers (i.e., Transformer blocks) is denoted as L. In the BERTBASE model, L = 12.\n\n2. What is the hidden size of BERT-Base?\n\nThe hidden size is denoted as H. For BERTBASE, H = 768.",
+  "ms": 12810.5
+ },
+ "a11600fef56c4c59f10b58bb02b3843f81f155d776f23225eba3ad53da562a82": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 6840.5
+ },
+ "5cac88dd83caef070862c04f3f3e00085c219d76c32d393eb7a4d4866d05f16e": {
+  "reply": "I don't know based on the given documents. The question about DPR is not present in the provided context.",
+  "ms": 10012.4
+ },
+ "75ca1f5bd68f620eda118dad735c80667313e9b4e41cb61265688227334fd875": {
+  "reply": "According to the context, BERT masks 15% of all WordPiece tokens in each sequence at random during pre-training [bert.pdf, page 4].\n\nAs for the GLUE score, BERTLARGE achieves a score of 80.5 on the official GLUE leaderboard [bert.pdf, page 6, Table 1].",
+  "ms": 13472.5
+ },
+ "e1cdd570fce87734af1c3e974792ce9bfc7df9dbba207927c381f9269681f556": {
+  "reply": "According to the context:\n\n* The base model uses a dropout rate of Pdrop = 0.1 [attention.pdf, page 8] (section 5.4 Regularization).\n* The Transformer (big) model uses 8 parallel attention layers, or heads, with each head having a dimension of 64.",
+  "ms": 10099.4
+ },
+ "0b8ddeae812d2d7a8d548ff3307c9d8215dd1ccf66a37ce83b546af6f3e23441": {
+  "reply": "According to the context:\n\n* BERT was pre-trained on two corpora: the BooksCorpus (800M words) and Wikipedia (2,500M words).\n* RAG uses MS-MARCO and Jeopardy question generation as its external knowledge sources.",
+  "ms": 9981.4
+ },
+ "cea6d3e88b4d732bf081d0c8c63966d9bf56a2de819a05840d00b5071338ed30": {
+  "reply": "I don't know based on the given documents.\n\nThe question about the size of BERT's WordPiece vocabulary is answered in the context: BERT uses a 30,000 token vocabulary (Wu et al., 2016).\n\nThe question about which hard negative passages give DPR the best results is not answered in the context.",
+  "ms": 8127.7
+ },
+ "b8fe35e3f3a9d1ce21c695bf5a4871d76a042ec74a55aacd46b40ff460e7088e": {
+  "reply": "How many parameters does BERT-Large have?\nHow many parameters does the BART generator in RAG have?",
+  "ms": 3648.5
+ },
+ "50a449c060717846dd0c262e3924eec177af5ba43a486aca77278807ab04b012": {
+  "reply": "Which library does DPR use to index passage embeddings?\nWhat search technique does RAG use to find its top documents?",
+  "ms": 3079.9
+ },
+ "935a3846acddd6f3b56ff86bfe65a4d67a332c0186efecc0d60abbbb4362fdaa": {
+  "reply": "What networks encode questions and passages in DPR?\n\nWhich seq2seq model is the RAG generator?",
+  "ms": 2953.5
+ },
+ "f0b3ce58f807ab6fd912a3a682c6047ad95b62a93cdca3fb1fe046d025913415": {
+  "reply": "How many identical layers are in the Transformer encoder?\nWhat is the hidden size of BERT-Base?",
+  "ms": 3038.6
+ },
+ "66864f65ad36ceedd1e567294964159a215dc5643a627ebea58b5ecd35cc5ccd": {
+  "reply": "Which optimizer does BERT use?\nHow many GPUs was BERT trained on?",
+  "ms": 2778.5
+ },
+ "7d8e2b2b2bedb5c0c5565050838d9e0ccc12724d1101a4aaef9e89a082f127a9": {
+  "reply": "How long does BERT need to compare 10,000 sentences?\nHow many questions per second can DPR process?",
+  "ms": 3010.3
+ },
+ "d0ef0643da4bdc96be19f8507a311405156dd03b3d7aee012a69a8f11ef53f58": {
+  "reply": "What percentage of tokens does BERT mask during pre-training?\nWhat GLUE score does BERT achieve?",
+  "ms": 2989.1
+ },
+ "f6a15d447b4e25b97afc2bd34ba56e1c5346595ac981f73665b01f76b6baefa0": {
+  "reply": "What dropout rate does the base Transformer use?\nHow many parallel attention heads does the base Transformer have?",
+  "ms": 2966.9
+ },
+ "530ea259a2359dc12a3a2d433cab02f819bc81cd6b9bdd52357c7586ee696a6f": {
+  "reply": "Which corpora was BERT pre-trained on?\nWhat does RAG use as its external knowledge?",
+  "ms": 2939.4
+ },
+ "8ae3f7f3c53d05d0a996179d5914e709e2fe8b80ae26b6a7596e445f24737d68": {
+  "reply": "How large is BERT's WordPiece vocabulary?\nWhich hard negative passages give DPR the best results?",
+  "ms": 3001.5
+ },
+ "f9d26f1e2c2114031c060cd2d5ca00ef0f7fa3e0b05a47d64b604a29ee8890d5": {
+  "reply": "Based on the provided context, I can answer the following questions:\n\n1. Which library does DPR use to index passage embeddings?\n\nDPR uses FAISS [23] with a Hierarchical Navigable Small World approximation to index passage embeddings.\n\n2. What search technique does RAG use to find its top documents?\n\nRAG uses a Hierarchical Navigable Small World approximation for fast retrieval.",
+  "ms": 8649.1
+ },
+ "4245d28b7d19d15b7bf4d494a0df702f4c7d27378895337a97b34de33635c98c": {
+  "reply": "According to the context, the question and passage encoders in DPR are two independent BERT (Devlin et al., 2019) networks, and the seq2seq model in the RAG-Token model is a parametric seq2seq model.\n\n[devlin et al., 2019, page 12] (section 4.1 Model Architecture)\nThe BERT model is a multi-layer bidirectional transformer encoder with 12 layers, 256 embedding dimensions, and 3072 embedding dimensions.\n\n[devlin et al., 2019, page 12] (section 4.1 Model Architecture)\nThe seq2seq model is a transformer encoder with 12 layers, 768 embedding dimensions, and 3072 embedding dimensions.\n\n[rag.pdf, page 3] (section 2.1 Models)\nThe RAG-Token model uses a parametric seq2seq model as the generator.",
+  "ms": 16606.2
+ },
+ "7a85f4aba74fa3508318b1ed79db7f4ae8f47d33026c49fb09c49ae27dab6822": {
+  "reply": "Here are the answers to your question:\n\n1. How many identical layers are in the Transformer encoder?\n\nAccording to [attention.pdf, page 3] (section 3.1 Encoder and Decoder Stacks), the Transformer encoder is composed of a stack of N = 6 identical layers.\n\n2. What is the hidden size of BERT-Base?\n\nAccording to [bert.pdf, page 3] (section 3 BERT), BERT-Base has a hidden size of H = 768.",
+  "ms": 15400.4
+ },
+ "bfbc272a963849ec1b2247969d9261ba3b8bc571205126bfa92daec5562fef25": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 13663.6
+ },
+ "34992b44832634a7fd727ea32944390f680732ce294a05710e3b651f3a198cc3": {
+  "reply": "According to the context:\n\n* BERT needs approximately 65 hours to compare 10,000 sentences (sbert.pdf, page 2, section 1 Introduction).\n* DPR can process 995.0 questions per second (dpr.pdf, page 7, section 5.4 Run-time Efficiency).",
+  "ms": 9774.5
+ },
+ "8f2ddb529990aa05ff5977ccd1ae885d352b265baef7b3db71d0b299e2a63fbe": {
+  "reply": "According to the context, BERT masks 15% of all WordPiece tokens in each sequence at random during pre-training.\n\nAs for the GLUE score, BERT achieves a score of 80.5% on the GLUE benchmark.",
+  "ms": 14499.9
+ },
+ "d414027a669a3c005de55db0d44f79e05aaaedbbc3aae83c4e752000afab4694": {
+  "reply": "According to the context, the base Transformer uses a dropout rate of Pdrop = 0.1 [38].\n\nThe Transformer (big) model has 8 parallel attention layers, or heads, with each head having a dimensionality of dk = dv = dmodel/h = 64.",
+  "ms": 6086.8
+ },
+ "b8bae2b3bb20554b7031cdc0be6691ab5f996117109befc36a2c30d0d0eaf289": {
+  "reply": "According to the context:\n\n* BERT was pre-trained on the BooksCorpus (800M words) and Wikipedia (2,500M words).\n* RAG uses Wikipedia as its external knowledge source.",
+  "ms": 11140.9
+ },
+ "25106f9a5db41320da42923d2adaeec5308e549c930f110b875fb96c5ac9db37": {
+  "reply": "According to the context, BERT's WordPiece vocabulary is 30,000 tokens.\n\nAs for DPR, the context does not mention which hard negative passages give it the best results. However, it does mention that using the highest-ranked BM25 passage that contains the answer as positive passages (distant supervision setting) has only a small impact on DPR's performance, with a 1-point lower top-k accuracy for retrieval.",
+  "ms": 17026.5
+ },
+ "961d49a755a8d2333736b02d694778fc501cf0397da5630a88c7377d7e48cb7e": {
+  "reply": "What about the Transformer's dropout rate?",
+  "ms": 3588.7
+ },
+ "b4a5d0077f8bc2259093b15c24efb84505902d6c7474c93618f4611c842fc7ed": {
+  "reply": "How large is BERT's vocabulary?",
+  "ms": 2759.3
+ },
+ "2c246e0578b2e78bac251421999cf36b955efaaa2ddc1935b1f68f2f9223e056": {
+  "reply": "How long does FAISS take to build?",
+  "ms": 2809.1
+ },
+ "8d7a91a6933ae7d8867711d0245dca38fe02cc9e6c35fd78b4adf938dcf2a088": {
+  "reply": "How many parameters does BART-large have?",
+  "ms": 2736.9
+ },
+ "a4b6af4e9de25bd6a716e998ec32fd3f4a5411c3d39b619afd2a76f50231e18f": {
+  "reply": "What GLUE score does BERT-Large achieve?",
+  "ms": 2842.5
+ },
+ "0c8b1969dd478e203915573a4942df225edea0cd52f77d8c94edc2b3f773aadd": {
+  "reply": "How many identical layers are in its encoder?",
+  "ms": 2767.4
+ },
+ "adeeba35be4940fa16a19d15bf3fceaf8c80f68d8ff6e65636dc9bae28e963f0": {
+  "reply": "How many documents does RAG use as its external knowledge?",
+  "ms": 2883.2
+ },
+ "d015f5be5e0c9e1ffb069fbec972866ad95b3d1698ad62c70072c15a80102199": {
+  "reply": "What FAISS index type does DPR use?",
+  "ms": 2811.2
+ },
+ "2c235de5275b475345fccca969a2f20dc73cb03074b98def75c083a1a2fbbbfa": {
+  "reply": "How many documents are in RAG's external knowledge?",
+  "ms": 2929.5
+ },
+ "4d3d0bb64157228f1008da0e04b00457db9c6591e4a46bcc600765624d6c735f": {
+  "reply": "What is BERT?",
+  "ms": 2676.0
+ },
+ "129d7e9892a902f9a5a74f42c38538e5345a89f8bce177c8de80b6eec14f0b18": {
+  "reply": "What is self-attention?",
+  "ms": 2608.9
+ },
+ "7d7c7cd4817592adb6960fc873dc06a920716902dfd8ea16caac671552a5c0a1": {
+  "reply": "How does the DPR work?",
+  "ms": 2581.0
+ },
+ "5b9f52e826a35af661149b1fdda02c1cd8ff6dce2f5ef0ba053d376bd7a77152": {
+  "reply": "How many parameters does BERT-Large have?\n\nHow many parameters does the BART generator in RAG have?",
+  "ms": 3397.9
+ },
+ "7bd99367851e3d2f5ff05fa14aed28e7fdb6d5ab28696e975dadb234f7334939": {
+  "reply": "Which library does DPR use to index passage embeddings?\n\nWhat search technique does RAG use to find its top documents?",
+  "ms": 3091.3
+ },
+ "3b54627accac25bb8f8c5412caa4cef8d64749c9ecc0853197e87b53ffb3afe7": {
+  "reply": "What networks encode questions and passages in DPR?\n\nWhich seq2seq model is the RAG generator?",
+  "ms": 2956.4
+ },
+ "cb7738767d4ae5e2cef6fee46c99557463533a7eda8284fba00cf31c8c575141": {
+  "reply": "How many identical layers are in the Transformer encoder?\nWhat is the hidden size of BERT-Base?",
+  "ms": 2964.0
+ },
+ "8435e23fac0998b5b4a41664e8eaa238d619eb5d55811ae8e251c2547c096999": {
+  "reply": "On what GPUs was BERT trained?\nWhich optimizer did BERT use?",
+  "ms": 2802.8
+ },
+ "78cbceb4a0675877aebb477a110056e04aa62de9217af4e6f6b863a741209420": {
+  "reply": "How long does BERT need to compare 10,000 sentences?\n\nHow many questions per second can DPR process?",
+  "ms": 3090.5
+ },
+ "a5432efa28261973513096fc4b67ef2a4fe4fc0c0d67e6f2aab79faed64355b2": {
+  "reply": "What percentage of tokens does BERT mask during pre-training?\n\nWhat GLUE score does BERT achieve?",
+  "ms": 2996.3
+ },
+ "d76fa515329e484aca7ef9bcf1c28db7af7b2896dc337286beba6a81a67573ad": {
+  "reply": "What dropout rate does the base Transformer use?\n\nHow many parallel attention heads does the base Transformer have?",
+  "ms": 2960.4
+ },
+ "61dbe2f0621fbbca6158a4c6297c07c0a052d0125e39091e3b4e5efba8991c6f": {
+  "reply": "Which corpora was BERT pre-trained on?\nWhat does RAG use as its external knowledge?",
+  "ms": 2973.4
+ },
+ "b8c20a9cff16daf121361bcd470e8b660f3f74ada5473e756a805c03f7bf15e1": {
+  "reply": "How large is BERT's WordPiece vocabulary?\nWhich hard negative passages give DPR the best results?",
+  "ms": 3038.9
+ },
+ "9e8af59f2987f7241cbb123a9b597bddc2984beef297e6bbd98169205c715678": {
+  "reply": "What are the layer count, hidden size and number of heads of BERT-Base?\n\nWhat is the Transformer architecture?\n\nWhat is BERT-Base?",
+  "ms": 3220.1
+ },
+ "da7dc1123100100627fb99aaf0fc15a37b33995110354bbf47492afdea964908": {
+  "reply": "What special token starts every input?\nWhat is the BERT token?",
+  "ms": 2779.7
+ },
+ "e0f89648b995ed44565376b96c175c55119191e5afc333c0810bb5f3ab428505": {
+  "reply": "What does the model use as its external, non-parametric knowledge?\n\nWhat does the model use as its external knowledge?\n\nWhat does the model use as its non-parametric knowledge?",
+  "ms": 3376.0
+ },
+ "913264886ea295233bf50e6ce6464549361417bf5091c723d8ee750077b69684": {
+  "reply": "Which variant of BERT can draw on a different passage for each word it generates?\nCan BERT draw on a different passage for each word it generates?",
+  "ms": 3244.9
+ },
+ "fe7152b870bd9cf4e6c88f0befe2362eb1ed27482e0649edb21fd855fe55c326": {
+  "reply": "How is the closeness between a question and a passage computed?\nHow is the closeness between a question and a passage measured?\nHow is the closeness between a question and a passage computed for the Transformer?",
+  "ms": 3485.8
+ },
+ "1927ac9ac26e5d540f34e2532b62c178fb710859b72e2882e7de42914ec462dd": {
+  "reply": "What networks encode the questions in DPR?\nWhat networks encode the passages in DPR?",
+  "ms": 2748.9
+ },
+ "7dea0d7165bc8a7acb03d79d8399645fb4e1fa724f1ae38afa1057c34d73f42c": {
+  "reply": "How many hours does BERT need to find the most similar pair among 10,000 sentences?\n\nHow many hours does BERT need to find the most similar pair among 10,000 sentences?\n\nHow many hours does BERT need to find the most similar pair among 10,000 sentences?",
+  "ms": 3929.3
+ },
+ "8c8f622b3ac71726894a006887b79475ec9ff23c7bacfa1bc9fe992b568e7d2d": {
+  "reply": "What does the anchor do in the BERT model?\nWhat does the positive and negative training setup try to achieve in the BERT model?\nWhat does the BERT model try to achieve?",
+  "ms": 3309.5
+ }
+}

@@ -4,7 +4,9 @@ from sentence_transformers import CrossEncoder
 import numpy as np
 import torch
 
-MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+from config.settings import RERANKER_MODEL
+
+MODEL_NAME = RERANKER_MODEL
 
 
 class Reranker:

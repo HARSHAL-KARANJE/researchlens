@@ -1,0 +1,31 @@
+{
+  "followups": [
+    {"id": "f-1", "history": [["Which optimizer was used to train the Transformer?", "The Transformer was trained with the Adam optimizer."]],
+     "question": "What about its dropout rate?", "file": "attention.pdf", "evidence": "rate of Pdrop = 0.1", "entity": ["transformer"]},
+    {"id": "f-2", "history": [["What percentage of tokens does BERT mask during pre-training?", "BERT masks 15% of the tokens."]],
+     "question": "And how large is its vocabulary?", "file": "bert.pdf", "evidence": "30,000 token vocabulary", "entity": ["bert"]},
+    {"id": "f-3", "history": [["Which library does DPR use to index the passage embeddings?", "DPR uses FAISS to index the passages."]],
+     "question": "How long does it take to build that index?", "file": "dpr.pdf", "evidence": "takes 8.5 hours", "entity": ["dpr", "faiss"]},
+    {"id": "f-4", "history": [["Which pre-trained seq2seq model is used as the RAG generator?", "RAG uses BART-large as its generator."]],
+     "question": "How many parameters does it have?", "file": "rag.pdf", "evidence": "with 400M parameters", "entity": ["bart"]},
+    {"id": "f-5", "history": [["How many parameters does BERT-Large have?", "BERT-Large has 340M parameters."]],
+     "question": "What GLUE score does it achieve?", "file": "bert.pdf", "evidence": "GLUE score to 80.5%", "entity": ["bert"]},
+    {"id": "f-6", "history": [["On what GPUs was the Transformer trained?", "The Transformer was trained on NVIDIA P100 GPUs."]],
+     "question": "How many identical layers are in its encoder?", "file": "attention.pdf", "evidence": "a stack of N = 6 identical layers", "entity": ["transformer"]},
+    {"id": "f-7", "history": [["What does RAG use as its external knowledge?", "RAG uses a dense vector index of Wikipedia."]],
+     "question": "How many documents does it contain?", "file": "rag.pdf", "evidence": "to make a total of 21M documents", "entity": ["wikipedia", "rag"]},
+    {"id": "f-8", "history": [["How many questions per second can DPR process?", "DPR can process 995 questions per second."]],
+     "question": "Which FAISS index type does it use?", "file": "dpr.pdf", "evidence": "we used HNSW index type", "entity": ["dpr"]},
+    {"id": "f-9", "history": [["What does RAG use as its external knowledge?", "RAG uses a dense vector index of Wikipedia."],
+                              ["Which seq2seq model is the RAG generator?", "RAG uses BART-large as its generator."]],
+     "question": "How many documents are in that Wikipedia index?", "file": "rag.pdf", "evidence": "to make a total of 21M documents", "entity": ["rag", "wikipedia"]}
+  ],
+  "standalone": [
+    {"id": "s-1", "history": [["Which optimizer was used to train the Transformer?", "The Transformer was trained with the Adam optimizer."]],
+     "question": "What is BERT?"},
+    {"id": "s-2", "history": [["Which optimizer was used to train the Transformer?", "The Transformer was trained with the Adam optimizer."]],
+     "question": "Define self-attention."},
+    {"id": "s-3", "history": [["Which optimizer was used to train the Transformer?", "The Transformer was trained with the Adam optimizer."]],
+     "question": "How does DPR work?"}
+  ]
+}

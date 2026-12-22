@@ -6,20 +6,27 @@ import urllib.error
 import urllib.request
 
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3.2:3b"
+from config.settings import LLM_MODEL, LLM_NUM_CTX, LLM_TEMPERATURE, LLM_TIMEOUT
+from config.settings import OLLAMA_URL  # noqa: F401  (re-exported for api/routes.py)
+
+MODEL_NAME = LLM_MODEL
+
+# How many LLM calls this process has made (the pipeline reports calls per question)
+calls = 0
 
 
 # Prompt in, answer out
 def generate(prompt: str) -> str:
+    global calls
+    calls += 1
     # What we send to Ollama
     payload = {
         "model": MODEL_NAME,
         "prompt": prompt,
         "stream": False,  # get the whole answer at once
         "options": {
-            "temperature": 0.1,  # low = factual, less random
-            "num_ctx": 4096,  # max tokens the model can see
+            "temperature": LLM_TEMPERATURE,  # low = factual, less random
+            "num_ctx": LLM_NUM_CTX,  # max tokens the model can see
         },
     }
 
@@ -31,7 +38,7 @@ def generate(prompt: str) -> str:
 
     try:
         # Long timeout, because a laptop CPU can be slow
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with urllib.request.urlopen(request, timeout=LLM_TIMEOUT) as response:
             data = json.loads(response.read())
     except urllib.error.HTTPError as e:
         # Ollama replied with an error, e.g. the model isn't downloaded

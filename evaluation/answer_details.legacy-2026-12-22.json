@@ -1,0 +1,1819 @@
+{
+  "Parent-child + sections": {
+    "att-1": {
+      "answer": "The Transformer uses 8 parallel attention layers, or heads. [attention.pdf, page 5]",
+      "seconds": 31.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 668
+    },
+    "att-2": {
+      "answer": "The Transformer (big) model achieves a BLEU score of 28.4 on the WMT 2014 English-to-German translation task. [attention.pdf, page 8]",
+      "seconds": 19.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 808
+    },
+    "att-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 9.7,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 324
+    },
+    "att-4": {
+      "answer": "According to the context, the model knows the order of the words without recurrence by injecting \"positional encodings\" into the input embeddings at the bottoms of the encoder and decoder stacks. These positional encodings are added to the embeddings and have the same dimension as the embeddings, allowing them to be summed. The positional encodings are defined as sine and cosine functions of different frequencies, which correspond to sinusoids with wavelengths forming a geometric progression from 2π to 10000 · 2π. [attention.pdf, page 6]",
+      "seconds": 20.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 430
+    },
+    "att-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 11.6,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 620
+    },
+    "att-6": {
+      "answer": "According to the context, the big model was trained for 3.5 days on 8 P100 GPUs.",
+      "seconds": 12.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 566
+    },
+    "att-7": {
+      "answer": "According to the context, the Transformer encoder stack is composed of a stack of N = 6 identical layers.",
+      "seconds": 9.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 355
+    },
+    "att-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.0,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "att-9": {
+      "answer": "Self-attention is cheaper to compute than a recurrent layer when the sequence length n is smaller than the representation dimensionality d. [attention.pdf, page 7]",
+      "seconds": 13.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 653
+    },
+    "att-10": {
+      "answer": "The Transformer was trained on 8 P100 GPUs.",
+      "seconds": 14.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 875
+    },
+    "att-11": {
+      "answer": "The base model used a dropout rate of Pdrop = 0.1. [attention.pdf, page 8]",
+      "seconds": 14.0,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 534
+    },
+    "bert-1": {
+      "answer": "According to the context, BERT masks 15% of all WordPiece tokens in each sequence at random during pre-training.",
+      "seconds": 19.8,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 922
+    },
+    "bert-2": {
+      "answer": "The fill-in-the-blank style task that BERT is trained on is called \"masked language model\" (MLM), also referred to as a Cloze task (Taylor, 1953). [bert.pdf, page 4] (section 3.1 Pre-training BERT)",
+      "seconds": 23.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 924
+    },
+    "bert-3": {
+      "answer": "According to [bert.pdf, page 3], BERT-Large has 340M parameters.",
+      "seconds": 16.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 889
+    },
+    "bert-4": {
+      "answer": "BERT was pre-trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). [bert.pdf, page 3]",
+      "seconds": 18.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 924
+    },
+    "bert-5": {
+      "answer": "According to the text, the selected words are not always swapped for the mask symbol because this would allow each word to \"in-directly 'see itself'\", and the model could trivially predict the target word in a multi-layered context. This is a limitation of standard conditional language models, which can only be trained left-to-right or right-to-left.",
+      "seconds": 15.2,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 400
+    },
+    "bert-6": {
+      "answer": "According to the context, BERT achieves a GLUE score of 80.5% [bert.pdf, page 6] (section 4.1 GLUE).",
+      "seconds": 21.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "4.1"
+      ],
+      "words": 916
+    },
+    "bert-7": {
+      "answer": "According to the context, a chosen word is replaced by a random word 10% of the time.",
+      "seconds": 8.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 202
+    },
+    "bert-8": {
+      "answer": "According to section 5.2 Effect of Model Size [bert.pdf, page 8], the layer count, hidden size, and number of heads of BERT-Base are:\n\n- Layer count (L): 12\n- Hidden size (H): 768\n- Number of heads (A): 12",
+      "seconds": 25.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 1012
+    },
+    "bert-9": {
+      "answer": "The model is trained to tell if one sentence follows another because it is a \"next sentence prediction\" task, where 50% of the time the next sentence is the actual next sentence that follows the given sentence (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext) [bert.pdf, page 4].",
+      "seconds": 24.2,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 752
+    },
+    "bert-10": {
+      "answer": "According to the context, BERT uses a 30,000 token vocabulary with WordPiece embeddings (Wu et al., 2016).",
+      "seconds": 21.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 969
+    },
+    "bert-11": {
+      "answer": "The special token that starts every input is [CLS] (Classification token), and it is used as the aggregate sequence representation for classification tasks. [CLS] is the first token of every sequence, and its final hidden state is used as the aggregate sequence representation for classification tasks. (section 2.2 Unsupervised Fine-tuning Approaches)",
+      "seconds": 16.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "2.2"
+      ],
+      "words": 412
+    },
+    "bert-12": {
+      "answer": "According to the context, BERT reaches a SQuAD v1.1 test F1 score of 93.2.",
+      "seconds": 25.0,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 961
+    },
+    "rag-1": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 11.3,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 619
+    },
+    "rag-2": {
+      "answer": "The pre-trained seq2seq model used as the RAG generator is BART-large [32], a pre-trained transformer with 400M parameters.",
+      "seconds": 15.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 716
+    },
+    "rag-3": {
+      "answer": "The model uses a dense vector index of Wikipedia as its external, non-parametric knowledge. [rag.pdf, page 1 (section Abstract)]",
+      "seconds": 13.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 510
+    },
+    "rag-4": {
+      "answer": "According to the context, [rag.pdf, page 4], each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.",
+      "seconds": 17.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 558
+    },
+    "rag-5": {
+      "answer": "The model's world knowledge can be updated without retraining it by simply replacing its non-parametric memory.",
+      "seconds": 15.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 694
+    },
+    "rag-6": {
+      "answer": "According to section 2 Methods in the context, RAG uses FAISS [23] with a Hierarchical Navigable Small World approximation for fast retrieval to find the top documents.",
+      "seconds": 12.8,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 426
+    },
+    "rag-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "rag-8": {
+      "answer": "The BART generator has 406M parameters. [rag.pdf, page 18]",
+      "seconds": 12.8,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 686
+    },
+    "rag-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 13.3,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 788
+    },
+    "rag-10": {
+      "answer": "RAG scores are within 4.3% of state-of-the-art models on FEVER fact verification for 3-way classification. [rag.pdf, page 6]",
+      "seconds": 14.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 592
+    },
+    "dpr-1": {
+      "answer": "According to the context, Wikipedia is split into 21,015,324 passages, with each passage being 100 words long.",
+      "seconds": 11.6,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 445
+    },
+    "dpr-2": {
+      "answer": "The closeness between a question and a passage is computed using the dot product of their vectors, specifically the inner product, which is equivalent to cosine similarity for unit vectors.",
+      "seconds": 16.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 622
+    },
+    "dpr-3": {
+      "answer": "FAISS (Johnson et al., 2017) is the library used by DPR to index the passage embeddings offline.",
+      "seconds": 11.8,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 523
+    },
+    "dpr-4": {
+      "answer": "According to section 3.2 Training of the document [dpr.pdf, page 3], in-batch negative training reuses the other examples in a batch as wrong answers by using the same batch to create negative passages for each question. Specifically, it states: \"negative passages for each question. The trick of in-batch negatives has been used in the full batch setting (Yih et al., 2011) and more recently for mini-batch (Henderson et al., 2017; Gillick et al., 2019). It has been shown to be an effective strategy for learning a dual-encoder model that boosts the number of training examples.\"\n\nIn this context, the \"trick of in-batch negatives\" refers to the practice of using the same batch to create negative passages for each question, rather than creating new negative passages for each question. This allows the model to reuse the existing negative examples in the batch, rather than generating new ones, which can be memory-efficient and effective for learning a dual-encoder model.",
+      "seconds": 34.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 515
+    },
+    "dpr-5": {
+      "answer": "According to Table 2 in the DPR document, DPR beats Lucene-BM25 in top-20 accuracy by 78.4% - 59.1% = 19.3% on Natural Questions.",
+      "seconds": 20.5,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "19.3"
+      ],
+      "words": 943
+    },
+    "dpr-6": {
+      "answer": "The question and passage encoders in DPR are two independent BERT (Devlin et al., 2019) networks, with the representation at the [CLS] token taken as the output.",
+      "seconds": 18.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 976
+    },
+    "dpr-7": {
+      "answer": "It takes 8.5 hours to build the FAISS index on 21-million vectors on a single server. [dpr.pdf, page 5.4]",
+      "seconds": 12.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 501
+    },
+    "dpr-8": {
+      "answer": "DPR can process 995.0 questions per second.",
+      "seconds": 14.3,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 745
+    },
+    "dpr-9": {
+      "answer": "The FAISS index type used for DPR is HNSW-based.",
+      "seconds": 12.9,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 556
+    },
+    "dpr-10": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 14.1,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 856
+    },
+    "sbert-1": {
+      "answer": "According to the context, BERT requires about 65 hours to find the most similar pair in a collection of 10,000 sentences. [sbert.pdf, page 1] (section 1 Introduction)",
+      "seconds": 18.0,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 817
+    },
+    "sbert-2": {
+      "answer": "According to the context, the original BERT model is not suitable for clustering a large set of sentences efficiently because it requires computing around 50 Million sentence combinations, which would take about 65 hours on a GPU. [sbert.pdf, page 8]",
+      "seconds": 10.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 175
+    },
+    "sbert-3": {
+      "answer": "The default pooling strategy for SBERT is MEAN. [sbert.pdf, page 3]",
+      "seconds": 18.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 835
+    },
+    "sbert-4": {
+      "answer": "According to the context, SBERT was trained on the NLI datasets, but the specific datasets are not mentioned. However, it is mentioned that SBERT-NLI-base and SBERT-NLI-large were trained on the NLI datasets, and that SBERT-NLI-base was also trained on the STS benchmark dataset.",
+      "seconds": 22.9,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 793
+    },
+    "sbert-5": {
+      "answer": "The network setup that lets the model produce comparable sentence vectors is the siamese network architecture, which enables the derivation of fixed-sized vectors for input sentences.",
+      "seconds": 15.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 985
+    },
+    "sbert-6": {
+      "answer": "The loss function used for the regression objective function in SBERT is mean-squared-error loss. [sbert.pdf, page 3]",
+      "seconds": 19.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 857
+    },
+    "sbert-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.7,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "sbert-8": {
+      "answer": "According to [sbert.pdf, page 5] (section 4.2 Supervised STS), the batch size used to fine-tune SBERT is 16.",
+      "seconds": 18.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "4.2"
+      ],
+      "words": 542
+    },
+    "sbert-9": {
+      "answer": "The anchor, positive and negative training setup, as described in section 4.4 of the [sbert.pdf] document, tries to achieve the following:\n\n* The anchor and positive example come from the same section of the same article.\n* The positive example is a sentence that is closer to the anchor than the negative example.\n\nIn other words, the goal is to train a model to predict the similarity between a sentence (anchor) and a positive example sentence that is semantically related to the anchor, while distinguishing it from a negative example sentence that is not semantically related.",
+      "seconds": 23.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "4.4"
+      ],
+      "words": 743
+    },
+    "sbert-10": {
+      "answer": "The toolkit used to evaluate SBERT on transfer tasks is SentEval (Conneau and Kiela, 2018).",
+      "seconds": 21.2,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 986
+    },
+    "none-1": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.7,
+      "refused": true
+    },
+    "none-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true
+    },
+    "none-4": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.0,
+      "refused": true
+    },
+    "none-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 13.9,
+      "refused": true
+    },
+    "none-6": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.7,
+      "refused": true
+    },
+    "none-10": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.5,
+      "refused": true
+    },
+    "none-11": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true
+    },
+    "none-12": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 14.4,
+      "refused": true
+    },
+    "none-13": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true
+    },
+    "none-14": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.7,
+      "refused": true
+    },
+    "none-15": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    }
+  },
+  "Parent-child + sections + compression": {
+    "att-1": {
+      "answer": "According to the context, the Transformer uses 8 parallel attention heads, or \"heads\". [attention.pdf, page 5]",
+      "seconds": 16.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 424
+    },
+    "att-2": {
+      "answer": "The Transformer reaches a BLEU score of 28.4 on the WMT 2014 English-to-German translation task. [attention.pdf, page 8]",
+      "seconds": 16.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 416
+    },
+    "att-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 6.2,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 75
+    },
+    "att-4": {
+      "answer": "According to section 3.5 Positional Encoding in the [attention.pdf] document, the model knows the order of the words without recurrence by injecting information about the relative or absolute position of the tokens in the sequence through positional encodings.",
+      "seconds": 11.6,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 249
+    },
+    "att-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 8.7,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 287
+    },
+    "att-6": {
+      "answer": "According to the context, training the big model took 3.5 days on 8 P100 GPUs.",
+      "seconds": 8.9,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 249
+    },
+    "att-7": {
+      "answer": "According to the context, the Transformer encoder stack is composed of a stack of N = 6 identical layers. [attention.pdf, page 3] (section 3.1 Encoder and Decoder Stacks)",
+      "seconds": 10.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 209
+    },
+    "att-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.8,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "att-9": {
+      "answer": "According to the context, self-attention layers are cheaper to compute than recurrent layers when the sequence length is fixed and the recurrent layer requires O(n) sequential operations.",
+      "seconds": 10.7,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 287
+    },
+    "att-10": {
+      "answer": "The Transformer was trained on 8 P100 GPUs. [attention.pdf, page 8]",
+      "seconds": 9.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 337
+    },
+    "att-11": {
+      "answer": "The base Transformer used a dropout rate of Pdrop = 0.1. [attention.pdf, page 8] (section 6.1 Machine Translation)",
+      "seconds": 14.2,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 344
+    },
+    "bert-1": {
+      "answer": "According to the context, BERT masks 80% of the tokens with the [MASK] token, 10% of the tokens with a random token, and 10% of the tokens with the unchanged token.",
+      "seconds": 12.6,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 286
+    },
+    "bert-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 9.4,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 308
+    },
+    "bert-3": {
+      "answer": "According to the context, BERT-LARGE has 340M parameters. [bert.pdf, page 3]",
+      "seconds": 11.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 353
+    },
+    "bert-4": {
+      "answer": "According to the context, BERT was pre-trained on two corpora: \n\n1. BooksCorpus (800M words)\n2. Wikipedia (2,500M words)",
+      "seconds": 14.0,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "2"
+      ],
+      "words": 387
+    },
+    "bert-5": {
+      "answer": "According to the context, the selected words are not always swapped for the mask symbol to mitigate the mismatch between pre-training and fine-tuning. Specifically, the i-th token is replaced with the [MASK] token 80% of the time, a random token 10% of the time, and the unchanged i-th token 10% of the time. [bert.pdf, page 4]",
+      "seconds": 14.0,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 157
+    },
+    "bert-6": {
+      "answer": "According to the context, BERT achieves a GLUE score of 80.5% as of the date of writing, which is slightly different from the official GLUE score due to excluding the problematic WNLI set. [bert.pdf, page 6]",
+      "seconds": 18.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 381
+    },
+    "bert-7": {
+      "answer": "According to the context, a chosen word is replaced by a random word 10% of the time. [bert.pdf, page 12]",
+      "seconds": 7.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 162
+    },
+    "bert-8": {
+      "answer": "According to section 3 BERT [bert.pdf, page 3], BERTBASE has the following parameters:\n\n- L (number of layers) = 12\n- H (hidden size) = 768\n- A (number of attention heads) = 12",
+      "seconds": 18.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 492
+    },
+    "bert-9": {
+      "answer": "The model is trained to tell if one sentence follows another because it is used to train a binarized next sentence prediction task, which can be trivially generated from any monolingual corpus. Specifically, when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext). [bert.pdf, page 4]",
+      "seconds": 20.1,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 388
+    },
+    "bert-10": {
+      "answer": "According to the context, BERT uses a WordPiece embeddings (Wu et al., 2016) with a 30,000 token vocabulary.",
+      "seconds": 14.8,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 437
+    },
+    "bert-11": {
+      "answer": "The special token that starts every input is [CLS] (Classification token), and it is used for classification and as a special symbol added in front of every input example. (section 3 BERT)",
+      "seconds": 11.2,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "3"
+      ],
+      "words": 159
+    },
+    "bert-12": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 12.2,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 371
+    },
+    "rag-1": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 8.3,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 264
+    },
+    "rag-2": {
+      "answer": "The pre-trained seq2seq model used as the RAG generator is BART-large [32], a pre-trained seq2seq transformer with 400M parameters. [rag.pdf, page 3]",
+      "seconds": 12.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 275
+    },
+    "rag-3": {
+      "answer": "The model uses a dense vector index of Wikipedia as its external, non-parametric knowledge. [rag.pdf, page 1 (section Abstract)]",
+      "seconds": 10.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 312
+    },
+    "rag-4": {
+      "answer": "According to the context, [rag.pdf, page 4], each Wikipedia article is split into disjoint 100-word chunks, making a total of 21M documents.",
+      "seconds": 14.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 326
+    },
+    "rag-5": {
+      "answer": "According to the context, the model's world knowledge can be updated without retraining it by replacing its non-parametric memory. This is demonstrated in the experiment where the retrieval index is hot-swapped to update the model, as shown in Figure 3 (left) [rag.pdf, page 8].",
+      "seconds": 17.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 378
+    },
+    "rag-6": {
+      "answer": "The search technique used by RAG to find the top documents is Hierarchical Navigable Small World approximation for fast retrieval, specifically using FAISS [23].",
+      "seconds": 11.4,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 351
+    },
+    "rag-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "rag-8": {
+      "answer": "The BART generator has 406M parameters. [rag.pdf, page 18]",
+      "seconds": 9.4,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 288
+    },
+    "rag-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 8.9,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 346
+    },
+    "rag-10": {
+      "answer": "RAG scores are within 4.3% of state-of-the-art models on FEVER fact verification for 3-way classification. [rag.pdf, page 6]",
+      "seconds": 12.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 298
+    },
+    "dpr-1": {
+      "answer": "According to the context, Wikipedia is split into 100-word passages, resulting in 21,015,324 passages in total.",
+      "seconds": 10.1,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 333
+    },
+    "dpr-2": {
+      "answer": "The closeness between a question and a passage is computed using the dot product of their vectors: sim(q, p) = EQ(q)⊺EP (p). [dpr.pdf, page 3]",
+      "seconds": 11.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 236
+    },
+    "dpr-3": {
+      "answer": "FAISS (Johnson et al., 2017).",
+      "seconds": 9.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 334
+    },
+    "dpr-4": {
+      "answer": "According to the context, in-batch negative training reuses the other examples in a batch as wrong answers by using the negative passages already in the batch, rather than creating new ones. This is stated in the following sentence:\n\n\"Effectively, in-batch negative training is an easy and memory-efficient way to reuse the negative examples already in the batch rather than creating new ones.\" [dpr.pdf, page 6]",
+      "seconds": 15.2,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 204
+    },
+    "dpr-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 12.2,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 349
+    },
+    "dpr-6": {
+      "answer": "According to the context, the question and passage encoders in DPR are implemented using two independent BERT (Devlin et al., 2019) networks, with the representation at the [CLS] token being used as the output.",
+      "seconds": 15.6,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 435
+    },
+    "dpr-7": {
+      "answer": "According to the context, it takes 8.5 hours to build the FAISS index on 21-million vectors on a single server.",
+      "seconds": 8.6,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 197
+    },
+    "dpr-8": {
+      "answer": "DPR can process 995.0 questions per second. [dpr.pdf, page 7]",
+      "seconds": 11.2,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 384
+    },
+    "dpr-9": {
+      "answer": "The HNSW-based FAISS index is used for DPR. [dpr.pdf, page 2]",
+      "seconds": 10.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 361
+    },
+    "dpr-10": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 7.7,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 270
+    },
+    "sbert-1": {
+      "answer": "According to the context, BERT needs 65 hours to find the most similar pair among 10,000 sentences. [sbert.pdf, page 2] (section 1 Introduction)",
+      "seconds": 12.2,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 360
+    },
+    "sbert-2": {
+      "answer": "Because around 50 Million sentence combinations must be computed, which is computationally not feasible with the original BERT model. [sbert.pdf, page 8]",
+      "seconds": 7.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 81
+    },
+    "sbert-3": {
+      "answer": "According to the context, SBERT's default pooling strategy is MEAN. [sbert.pdf, page 4]",
+      "seconds": 11.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 245
+    },
+    "sbert-4": {
+      "answer": "According to section 4.1 Unsupervised STS [sbert.pdf, page 4], SBERT was pre-trained only on Wikipedia (via BERT) and on NLI data.",
+      "seconds": 15.7,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 332
+    },
+    "sbert-5": {
+      "answer": "The network setup that lets the model produce comparable sentence vectors is the siamese network architecture, which enables the derivation of fixed-sized vectors for input sentences. [sbert.pdf, page 1] (section 1 Introduction)",
+      "seconds": 12.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 292
+    },
+    "sbert-6": {
+      "answer": "The mean-squared-error loss is used as the objective function for the regression objective function. [sbert.pdf, page 3] (section 3 Model)",
+      "seconds": 13.0,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [
+        "3"
+      ],
+      "words": 226
+    },
+    "sbert-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "sbert-8": {
+      "answer": "According to the context, the batch size used to fine-tune SBERT is 16. [sbert.pdf, page 4] (section 3.1 Training Details)",
+      "seconds": 16.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [
+        "3.1"
+      ],
+      "words": 354
+    },
+    "sbert-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 9.9,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 308
+    },
+    "sbert-10": {
+      "answer": "The SentEval toolkit is used to evaluate SBERT on transfer tasks.",
+      "seconds": 13.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 383
+    },
+    "none-1": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.5,
+      "refused": true
+    },
+    "none-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.5,
+      "refused": true
+    },
+    "none-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.8,
+      "refused": true
+    },
+    "none-4": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true
+    },
+    "none-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 10.9,
+      "refused": true
+    },
+    "none-6": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.5,
+      "refused": true
+    },
+    "none-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.5,
+      "refused": true
+    },
+    "none-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.9,
+      "refused": true
+    },
+    "none-10": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-11": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.1,
+      "refused": true
+    },
+    "none-12": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 9.2,
+      "refused": true
+    },
+    "none-13": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.8,
+      "refused": true
+    },
+    "none-14": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    },
+    "none-15": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 0.6,
+      "refused": true
+    }
+  },
+  "Fixed chunks": {
+    "att-1": {
+      "answer": "The Transformer uses 8 parallel attention layers, or heads.",
+      "seconds": 16.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "att-2": {
+      "answer": "The Transformer achieves a BLEU score of 28.4 on the WMT 2014 English-to-German translation task. [attention.pdf, page 8]",
+      "seconds": 16.4,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "att-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 7.0,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 200
+    },
+    "att-4": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 6.7,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 122
+    },
+    "att-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 10.2,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 483
+    },
+    "att-6": {
+      "answer": "According to the context, the large model was trained for 3.5 days, which corresponds to 300,000 training steps.",
+      "seconds": 12.7,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 540
+    },
+    "att-7": {
+      "answer": "According to the context, the Transformer encoder stack is composed of a stack of N = 6 identical layers.",
+      "seconds": 12.9,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 532
+    },
+    "att-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.1,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "att-9": {
+      "answer": "Self-attention layers are cheaper to compute than recurrent layers when the sequence length is small, as they require a constant number of sequentially executed operations, whereas recurrent layers require O(n) sequential operations. [attention.pdf, page 6]",
+      "seconds": 13.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 467
+    },
+    "att-10": {
+      "answer": "The Transformer was trained on 8 P100 GPUs.",
+      "seconds": 7.9,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "att-11": {
+      "answer": "The base Transformer used a dropout rate of Pdrop = 0.1 [38].",
+      "seconds": 13.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "bert-1": {
+      "answer": "According to the context, BERT masks 80% of the tokens with the [MASK] symbol, 10% of the tokens with a random word, and 10% of the tokens without changing them during pre-training.",
+      "seconds": 16.6,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "bert-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 12.6,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "bert-3": {
+      "answer": "BERT-LARGE contains 340M parameters. [bert.pdf, page 8]",
+      "seconds": 10.6,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 407
+    },
+    "bert-4": {
+      "answer": "According to the context, BERT was pre-trained on two corpora: \n\n1. BooksCorpus (800M words) [bert.pdf, page 14]\n2. Wikipedia (2,500M words) [bert.pdf, page 14]",
+      "seconds": 18.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [
+        "2"
+      ],
+      "words": 600
+    },
+    "bert-5": {
+      "answer": "According to the context, the selected words are not always swapped for the mask symbol because the model is creating a mismatch between pre-training and fine-tuning. This is because the [MASK] token does not appear during fine-tuning. To mitigate this, the training data generator chooses not to always replace the \"masked\" words with the actual [MASK] token. Instead, it replaces the i-th token with the [MASK] token 80% of the time, a random token 10% of the time, and the unchanged i-th token 10% of the time. [bert.pdf, page 4]",
+      "seconds": 20.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 200
+    },
+    "bert-6": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 13.5,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 540
+    },
+    "bert-7": {
+      "answer": "According to the context, a chosen word is replaced by a random word 1.5% of the time, which is equivalent to 10% of 15% of all tokens. [bert.pdf, page 12]",
+      "seconds": 10.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 122
+    },
+    "bert-8": {
+      "answer": "According to Table 6 in the context, the layer count, hidden size, and number of heads of BERT-BASE are:\n\n- Layer count (L): 12\n- Hidden size (H): 768\n- Number of heads (A): 12",
+      "seconds": 17.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "bert-9": {
+      "answer": "According to the context, the model is trained to tell if one sentence follows another because it is used as a \"next sentence prediction\" (NSP) task, which is a binarized task where 50% of the time the next sentence is the actual next sentence that follows, and 50% of the time it is a random sentence from the corpus. This task is used to pre-train the model, and it is shown to be beneficial for both Question Answering (QA) and Natural Language Infer- ence (NLI) tasks. [bert.pdf, page 4]",
+      "seconds": 24.3,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 570
+    },
+    "bert-10": {
+      "answer": "According to the context, BERT uses a 30,000 token vocabulary with WordPiece embeddings (Wu et al., 2016).",
+      "seconds": 14.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "bert-11": {
+      "answer": "The special token that starts every input is [CLS]. According to the text, it is used as the aggregate sequence representation for classification tasks, and its final hidden state is used as the input representation for the model. [bert.pdf, page 4]",
+      "seconds": 12.1,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 400
+    },
+    "bert-12": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 13.5,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "rag-1": {
+      "answer": "According to the context, the model can use the fetched passages in the following two ways:\n\n1. RAG-Sequence Model: The model uses the same retrieved document to generate the complete sequence. [rag.pdf, page 3]\n2. RAG-Token Model: The model can predict each target token based on a different document. [rag.pdf, page 3]",
+      "seconds": 14.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 200
+    },
+    "rag-2": {
+      "answer": "The pre-trained seq2seq model used as the RAG generator is BART [32].",
+      "seconds": 12.7,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "rag-3": {
+      "answer": "The model uses a dense vector index of Wikipedia as its external, non-parametric knowledge. [rag.pdf, page 1]",
+      "seconds": 13.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 572
+    },
+    "rag-4": {
+      "answer": "According to [rag.pdf, page 4], each Wikipedia article is split into disjoint 100-word chunks, making a total of 21M documents.",
+      "seconds": 14.5,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "rag-5": {
+      "answer": "According to the context, the model's world knowledge can be updated without retraining it by simply replacing its non-parametric memory.",
+      "seconds": 12.8,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 510
+    },
+    "rag-6": {
+      "answer": "RAG uses a Hierarchical Navigable Small World (HNSW) approximation for fast retrieval, combined with FAISS [23], to find the top documents. [rag.pdf, page 4]",
+      "seconds": 14.6,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "rag-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.9,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "rag-8": {
+      "answer": "The BART generator has 400M parameters.",
+      "seconds": 12.0,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 459
+    },
+    "rag-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 12.0,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "rag-10": {
+      "answer": "According to the context, RAG achieves results within 4.3% of state-of-the-art pipeline models which use strong retrieval supervision on FEVER fact verification.",
+      "seconds": 12.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 572
+    },
+    "dpr-1": {
+      "answer": "According to the context, Wikipedia is split into 100 tokens (or word pieces) for DPR, which is a total of 100 passages.",
+      "seconds": 13.8,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 595
+    },
+    "dpr-2": {
+      "answer": "The closeness between a question and a passage is computed using the dot product of their vectors, specifically the inner product, which is equivalent to cosine similarity for unit vectors. [Mussmann and Ermon, 2016; Ram and Gray, 2012]",
+      "seconds": 11.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 200
+    },
+    "dpr-3": {
+      "answer": "FAISS (File-based Approximate Nearest Neighbors Search) in-memory index for real-valued vectors.",
+      "seconds": 13.9,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 596
+    },
+    "dpr-4": {
+      "answer": "According to the context, in-batch negative training reuses the other examples in a batch as wrong answers by using the same batch of gold negative passages for all questions in the batch. This approach is an easy and memory-efficient way to reuse the negative examples already in the batch, rather than creating new ones.",
+      "seconds": 16.0,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 540
+    },
+    "dpr-5": {
+      "answer": "According to Table 5 in the DPR document, DPR beats Lucene-BM25 in top-20 accuracy by 10.9 points (69.9 vs. 55.0 for WebQuestions) and 14.5 points (86.3 vs. 70.9 for TREC).",
+      "seconds": 16.6,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "10.9",
+        "14.5"
+      ],
+      "words": 486
+    },
+    "dpr-6": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 8.4,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 537
+    },
+    "dpr-7": {
+      "answer": "It takes 8.5 hours to build the FAISS index on 21-million vectors on a single server.",
+      "seconds": 12.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 596
+    },
+    "dpr-8": {
+      "answer": "DPR can process 995.0 questions per second. [dpr.pdf, page 8]",
+      "seconds": 11.1,
+      "refused": false,
+      "correct": false,
+      "cited": true,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 464
+    },
+    "dpr-9": {
+      "answer": "The FAISS index type used for DPR is HNSW-based.",
+      "seconds": 11.4,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 585
+    },
+    "dpr-10": {
+      "answer": "Adding a single BM25 negative passage improves the result substantially, while adding two does not help further.",
+      "seconds": 10.5,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "sbert-1": {
+      "answer": "According to the context, BERT requires about 65 hours to find the most similar pair among 10,000 sentences. [sbert.pdf, page 1]",
+      "seconds": 14.7,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "sbert-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.5,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "sbert-3": {
+      "answer": "The default pooling strategy for SBERT is the MEAN-strategy, which computes the mean of all output vectors. [sbert.pdf, page 3]",
+      "seconds": 14.8,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "sbert-4": {
+      "answer": "According to the context, SBERT was pre-trained on the following NLI datasets:\n\n1. NLI data (no specific dataset mentioned)\n2. SNLI (not explicitly mentioned as a separate dataset, but mentioned as part of the training on NLI data)\n3. Multi-NLI dataset (not explicitly mentioned as a separate dataset, but mentioned as part of the training on NLI data)\n\nNote that the context does not provide a comprehensive list of NLI datasets that SBERT was trained on, but it does mention that SBERT was pre-trained on NLI data and fine-tuned on the STSb dataset.",
+      "seconds": 27.3,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [
+        "1",
+        "3"
+      ],
+      "words": 569
+    },
+    "sbert-5": {
+      "answer": "The siamese network architecture enables that fixed-sized vectors for input sentences can be derived.",
+      "seconds": 11.1,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 500
+    },
+    "sbert-6": {
+      "answer": "The loss function used for the regression objective in SBERT is the mean-squared-error loss.",
+      "seconds": 13.7,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 582
+    },
+    "sbert-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.6,
+      "refused": true,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 0
+    },
+    "sbert-8": {
+      "answer": "According to the context, the batch size used to fine-tune SBERT is 16. [sbert.pdf, page 4]",
+      "seconds": 13.9,
+      "refused": false,
+      "correct": true,
+      "cited": true,
+      "cites_evidence": true,
+      "invented_numbers": [],
+      "words": 518
+    },
+    "sbert-9": {
+      "answer": "The anchor, positive, and negative training setup in the context of passage retrieval appears to be trying to achieve a triplet objective, where the goal is to determine the closeness of the positive example to the anchor compared to the negative example. In other words, it's trying to measure how close the positive passage is to the given question (anchor) compared to how close the negative passage is to the question.",
+      "seconds": 10.6,
+      "refused": false,
+      "correct": false,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "sbert-10": {
+      "answer": "The SentEval toolkit is used to evaluate SBERT on transfer tasks.",
+      "seconds": 10.2,
+      "refused": false,
+      "correct": true,
+      "cited": false,
+      "cites_evidence": false,
+      "invented_numbers": [],
+      "words": 600
+    },
+    "none-1": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.5,
+      "refused": true
+    },
+    "none-2": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.6,
+      "refused": true
+    },
+    "none-3": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.8,
+      "refused": true
+    },
+    "none-4": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.3,
+      "refused": true
+    },
+    "none-5": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 9.5,
+      "refused": true
+    },
+    "none-6": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.4,
+      "refused": true
+    },
+    "none-7": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.3,
+      "refused": true
+    },
+    "none-8": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 1.5,
+      "refused": true
+    },
+    "none-9": {
+      "answer": "I don't know based on the given documents.",
+      "seconds": 2.2,
+      "refused": true
+    }
+  }
+}

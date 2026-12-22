@@ -1,6 +1,7 @@
 # For reading the PDF path from the command line
 import sys
 
+from src.agent.memory import Sessions
 from src.pipeline.rag_pipeline import RAGPipeline
 
 
@@ -11,23 +12,36 @@ def main():
     rag = RAGPipeline()
     print(f"Reading {path} ...")
     count = rag.add_pdf(path)
-    print(f"Ready ({count} chunks). Ask a question, or type 'exit'.")
+    print(f"Ready ({count} chunks). Ask a question, follow-ups work, 'new' starts over, 'exit' quits.")
+
+    # This conversation, so follow-ups like "what about its dropout rate?" work
+    sessions = Sessions()
+    session = "cli"
 
     while True:
         question = input("\nYou: ").strip()
         if question.lower() in ("exit", "quit"):
             break
+        if question.lower() == "new":
+            sessions.clear(session)
+            print("Conversation cleared.")
+            continue
         if not question:
             continue
 
         print("Thinking ...")
         try:
-            result = rag.ask(question)
+            result = rag.ask(question, history=sessions.history(session))
         except RuntimeError as e:
             # e.g. Ollama isn't running
             print(f"Error: {e}")
             continue
 
+        # Not refusals: a follow-up to "I don't know" has nothing to refer to
+        if result["context"]:
+            sessions.add(session, result["standalone_question"], result["answer"])
+        if result["standalone_question"] != question:
+            print(f"(searched as: {result['standalone_question']})")
         print(f"\nResearchLens: {result['answer']}")
 
         # Pages behind the answer, with a quote as proof
