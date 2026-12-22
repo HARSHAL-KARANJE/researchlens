@@ -2,7 +2,9 @@
 from sentence_transformers import SentenceTransformer
 
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
+from config.settings import EMBEDDING_MODEL
+
+MODEL_NAME = EMBEDDING_MODEL
 
 # bge recommends this prefix for questions only, not for chunks
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "

@@ -7,6 +7,11 @@
 # Every answer is saved to evaluation/answer_details.json as soon as it is made, so an
 # interrupted run continues where it stopped. Delete that file to start from scratch.
 #
+# Saved answers are reused ONLY if they were made with the same model, corpus, questions,
+# prompt and settings: each setup stores a fingerprint of those, and a setup whose
+# fingerprint differs is answered again. A file from before fingerprints existed is
+# refused unless you pass --adopt-legacy (it then records that it was adopted).
+#
 # What is measured, per setup:
 #   Correct:            the answer contains the expected key fact ("answer" in questions.json)
 #   Wrongly refused:    an answerable question got "I don't know"
@@ -17,6 +22,7 @@
 #   Refused:            unanswerable questions answered with "I don't know"
 
 import gc
+import hashlib
 import json
 import re
 import sys
@@ -28,7 +34,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from evaluation.evaluate import CORPUS, QUESTIONS, find_gold, load_pages  # noqa: E402
+import config.settings as cfg  # noqa: E402
 from src.generation.llm import MODEL_NAME as LLM_MODEL  # noqa: E402
+from src.generation.prompt_builder import INSTRUCTIONS  # noqa: E402
 from src.pipeline.rag_pipeline import CITATION, RAGPipeline  # noqa: E402
 
 RESULTS = ROOT / "evaluation/answer_results.md"
@@ -42,6 +50,40 @@ SETUPS = {
 }
 
 REFUSAL = "i don't know"
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+# Everything that changes the answers of a setup
+def fingerprint(settings: dict, pdfs: list[Path]) -> dict:
+    return {
+        "llm_model": LLM_MODEL,
+        "temperature": cfg.LLM_TEMPERATURE,
+        "num_ctx": cfg.LLM_NUM_CTX,
+        "embedding_model": cfg.EMBEDDING_MODEL,
+        "reranker_model": cfg.RERANKER_MODEL,
+        "rerank_min": cfg.RERANK_MIN,
+        "min_score": cfg.MIN_SCORE,
+        "top_k": cfg.TOP_K,
+        "chunking": [cfg.CHUNK_SIZE, cfg.CHUNK_OVERLAP, cfg.PARENT_SIZE, cfg.CHILD_SIZE, cfg.CHILD_OVERLAP],
+        "phase3_flags": {"corrective": cfg.CORRECTIVE, "decompose": cfg.DECOMPOSE, "route": cfg.ROUTE},
+        "setup": settings,
+        "prompt": sha(INSTRUCTIONS.encode("utf-8")),
+        "questions": sha(QUESTIONS.read_bytes()),
+        "corpus": {p.name: sha(p.read_bytes()) for p in pdfs},
+    }
+
+
+def percentile(values: list[float], q: float) -> float:
+    ordered = sorted(values)
+    if not ordered:
+        return 0.0
+    position = (len(ordered) - 1) * q
+    low = int(position)
+    high = min(low + 1, len(ordered) - 1)
+    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -84,14 +126,35 @@ def main():
     answerable = [q for q in questions if q["type"] != "unanswerable"]
     unanswerable = [q for q in questions if q["type"] == "unanswerable"]
 
-    # Answers saved by an earlier (interrupted) run: setup -> question id -> record
+    # Answers saved by an earlier (interrupted) run: setup -> question id -> record,
+    # plus "_meta": setup -> the fingerprint the answers were made with
     details = json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {}
+    meta = details.setdefault("_meta", {})
+    for name, settings in SETUPS.items():
+        current = fingerprint(settings, pdfs)
+        saved = meta.get(name)
+        if name not in details:
+            meta[name] = current
+        elif saved is None:
+            # Answers from before fingerprints existed
+            if "--adopt-legacy" not in sys.argv:
+                sys.exit(f"{DETAILS.name} has answers for '{name}' without a fingerprint. Pass --adopt-legacy "
+                         "if they were made with the current model, corpus, questions and settings, or "
+                         "delete the file to start again.")
+            meta[name] = {**current, "adopted_legacy": True}
+            print(f"Adopted saved answers for '{name}' (made before fingerprints existed)")
+        elif {k: v for k, v in saved.items() if k != "adopted_legacy"} != current:
+            changed = sorted(k for k in current if saved.get(k) != current[k])
+            print(f"'{name}': settings changed ({', '.join(changed)}); its saved answers are discarded")
+            details[name] = {}
+            meta[name] = current
 
     def save():
         DETAILS.write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
 
     for name, settings in SETUPS.items():
         done = details.setdefault(name, {})
+        save()
         todo = [q for q in questions if q["id"] not in done]
         if not todo:
             print(f"\n== {name}: all {len(questions)} answers already saved")
@@ -141,15 +204,20 @@ def main():
         a = [details[name][q["id"]] for q in answerable]
         u = [details[name][q["id"]] for q in unanswerable]
         n = len(a)
+        answered = [r for r in a if not r["refused"]]
+        seconds = [r["seconds"] for r in a + u]
         rows[name] = {
+            "Answered (coverage)": len(answered) / n,
             "Correct": sum(r["correct"] for r in a) / n,
-            "Wrongly refused": sum(r["refused"] for r in a) / n,
+            "Correct when answered": sum(r["correct"] for r in answered) / max(len(answered), 1),
             "Cites a real page": sum(r["cited"] for r in a) / n,
             "Cites the evidence page": sum(r["cites_evidence"] for r in a) / n,
             "Has an invented number": sum(bool(r["invented_numbers"]) for r in a) / n,
             "Unanswerable refused": sum(r["refused"] for r in u) / len(u),
+            "Refusal accuracy": (sum(not r["refused"] for r in a) + sum(r["refused"] for r in u)) / (n + len(u)),
             "Words to LLM": sum(r["words"] for r in a) / n,
-            "Seconds / answer": sum(r["seconds"] for r in a) / n,
+            "Mean s": sum(seconds) / len(seconds),
+            "P95 s": percentile(seconds, 0.95),
         }
 
     # --- Report ---
@@ -160,16 +228,25 @@ def main():
         f"Run on {date.today()}. Full pipeline (hybrid search + reranker, k=3) with `{LLM_MODEL}`",
         f"on {len(pdfs)} papers: {len(answerable)} answerable and {len(unanswerable)} unanswerable questions.",
         "",
-        "- **Correct**: the answer contains the expected key fact (e.g. \"8\" heads, \"28.4\" BLEU)",
+        "- **Answered (coverage)**: answerable questions that got an answer instead of \"I don't know\".",
+        "  This is NOT correctness: an answer can be given and still be wrong",
+        "- **Correct**: the answer contains the expected key fact (e.g. \"8\" heads, \"28.4\" BLEU), out of all",
+        "  answerable questions; **Correct when answered** divides by the answered ones only",
+        "- **Cites a real page**: the model itself cited a page it was given (citation validity)",
         "- **Cites the evidence page**: a cited page contains the question's evidence phrase",
         "- **Has an invented number**: a number in the answer appears neither in the question nor in",
         "  the text the LLM was given (a simple, objective hallucination check)",
+        "- **Refusal accuracy**: answerable answered + unanswerable refused, over all questions",
+        "- **Mean s / P95 s**: seconds per question including the LLM, over all questions",
+        "",
+        "Not measured: answer *relevance* and *claim-level* support. They need human labels or a",
+        "judge model, which this set does not have; key-fact matching is the only correctness signal.",
         "",
         "| Setup | " + " | ".join(columns) + " |",
         "|---|" + "---|" * len(columns),
     ]
     for name, row in rows.items():
-        cells = [f"{v:.0f}" if c.startswith("Words") else f"{v:.1f}" if c.startswith("Seconds")
+        cells = [f"{v:.0f}" if c.startswith("Words") else f"{v:.1f}" if c.endswith(" s")
                  else f"{v:.0%}" for c, v in row.items()]
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
     lines += [

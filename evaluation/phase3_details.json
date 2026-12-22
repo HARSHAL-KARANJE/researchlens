@@ -1,0 +1,8977 @@
+{
+ "date": "2026-12-22",
+ "best_weak_below_on_validation": 0.15,
+ "best_route_on_validation": [
+  0.65,
+  0.03
+ ],
+ "runs": {
+  "Phase 2 baseline (cut-off 0.05, as in old results.md)": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 418.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 919.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ],
+     [
+      "attention.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.1623,
+     0.0615
+    ],
+    "latency_ms": 631.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ],
+     [
+      "attention.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652,
+     0.0789
+    ],
+    "latency_ms": 785.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.3391,
+     0.2807,
+     0.2163
+    ],
+    "latency_ms": 637.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 434.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 603.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 677.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 587.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 614.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 677.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 576.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9312,
+     0.928
+    ],
+    "latency_ms": 566.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 620.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 629.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.4815,
+     0.1166
+    ],
+    "latency_ms": 515.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 819.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 672.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 587.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 510.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 844.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686,
+     0.055
+    ],
+    "latency_ms": 595.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 638.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 521.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 673.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.992,
+     0.9411
+    ],
+    "latency_ms": 889.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 537.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 851.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 641.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 681.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 595.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 471.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 635.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 582.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494,
+     0.1043
+    ],
+    "latency_ms": 760.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 643.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 660.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 661.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9958,
+     0.9563,
+     0.8742
+    ],
+    "latency_ms": 465.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187,
+     0.1169
+    ],
+    "latency_ms": 505.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 541.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 564.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 580.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 477.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 552.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 604.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 807.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 633.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 571.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 547.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 497.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 620.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 804.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 505.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 564.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 802.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 846.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "rag.pdf",
+      19
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429,
+     0.1145
+    ],
+    "latency_ms": 777.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.0998
+    ],
+    "latency_ms": 485.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 546.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 556.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 680.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 431.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 892.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 799.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 721.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 549.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 583.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   }
+  },
+  "Phase 2 baseline (all Phase 3 off)": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 448.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 897.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.1623
+    ],
+    "latency_ms": 601.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652
+    ],
+    "latency_ms": 825.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.3391,
+     0.2807,
+     0.2163
+    ],
+    "latency_ms": 620.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 428.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 607.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 697.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 572.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 564.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 593.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 511.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9312,
+     0.928
+    ],
+    "latency_ms": 506.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 630.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 613.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.4815
+    ],
+    "latency_ms": 475.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 786.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 710.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 572.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 475.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 787.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686
+    ],
+    "latency_ms": 632.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 646.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 503.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 605.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.992,
+     0.9411
+    ],
+    "latency_ms": 786.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 527.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 908.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 580.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 642.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 626.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 426.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 669.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 550.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494
+    ],
+    "latency_ms": 736.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 560.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 553.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 714.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9958,
+     0.9563,
+     0.8742
+    ],
+    "latency_ms": 463.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187
+    ],
+    "latency_ms": 492.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 482.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 533.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 590.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 467.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 513.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 542.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 834.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 524.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 523.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 533.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 573.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 631.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 851.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 503.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 583.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 775.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 789.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429
+    ],
+    "latency_ms": 776.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 441.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 517.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 568.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 718.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 413.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 835.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 817.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 739.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 524.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 591.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   }
+  },
+  "+ corrective retrieval": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 445.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 880.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.1623
+    ],
+    "latency_ms": 10780.3,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652
+    ],
+    "latency_ms": 824.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.3391,
+     0.2807,
+     0.2163
+    ],
+    "latency_ms": 623.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 444.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 592.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 11307.4,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 517.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 595.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 587.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 496.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9312,
+     0.928
+    ],
+    "latency_ms": 492.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 572.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 669.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.4815
+    ],
+    "latency_ms": 500.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 791.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 10036.7,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 625.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 463.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 749.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686
+    ],
+    "latency_ms": 662.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 681.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 480.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 633.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.992,
+     0.9411
+    ],
+    "latency_ms": 853.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 471.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 812.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 574.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 11746.6,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 601.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 480.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 641.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 598.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494
+    ],
+    "latency_ms": 691.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 562.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 608.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 674.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9958,
+     0.9563,
+     0.8742
+    ],
+    "latency_ms": 455.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187
+    ],
+    "latency_ms": 470.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 481.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 546.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 582.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 477.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 10780.8,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 519.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 801.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 660.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 527.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9425.1,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 533.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 564.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 785.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10143.5,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9198.6,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9257.4,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10527.4,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429
+    ],
+    "latency_ms": 815.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10980.4,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9958.4,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10605.3,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10929.8,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10817.2,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10761.9,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 840.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10248.3,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10706.3,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9986.8,
+    "llm_calls": 2,
+    "steps": [
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   }
+  },
+  "+ query decomposition": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 453.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 906.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.1623
+    ],
+    "latency_ms": 612.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652
+    ],
+    "latency_ms": 854.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.3391,
+     0.2807,
+     0.2163
+    ],
+    "latency_ms": 675.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 435.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 604.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 666.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 608.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 544.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 568.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 498.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9312,
+     0.928
+    ],
+    "latency_ms": 517.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 522.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 627.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.4815
+    ],
+    "latency_ms": 484.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 799.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 690.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 3796.2,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 474.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 796.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686
+    ],
+    "latency_ms": 3354.5,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 596.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 518.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 626.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      10
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.937,
+     0.992,
+     0.9885
+    ],
+    "latency_ms": 5782.6,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 516.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 863.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 551.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.2931
+    ],
+    "latency_ms": 4747.0,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 724.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 605.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 743.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 730.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494
+    ],
+    "latency_ms": 5684.2,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 643.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 661.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 757.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9884,
+     0.9697,
+     0.9535
+    ],
+    "latency_ms": 3722.7,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187
+    ],
+    "latency_ms": 456.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 495.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 563.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 553.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 4371.0,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 520.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 572.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 736.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 502.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 517.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 564.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 485.9,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 3870.1,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 696.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 495.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 480.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 651.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 739.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429
+    ],
+    "latency_ms": 742.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 427.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 482.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 493.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 644.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 417.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 740.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 749.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 678.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 504.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 502.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   }
+  },
+  "+ routing": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 454.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 654.4,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.1623
+    ],
+    "latency_ms": 999.2,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve",
+     "route-fallback",
+     "retrieve"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652
+    ],
+    "latency_ms": 811.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.2807,
+     0.1839
+    ],
+    "latency_ms": 557.3,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 482.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 575.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 679.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 508.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 550.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 603.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 515.8,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9361,
+     0.9312
+    ],
+    "latency_ms": 469.8,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 533.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 461.1,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.4815
+    ],
+    "latency_ms": 469.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 771.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 612.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 552.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 499.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 712.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686
+    ],
+    "latency_ms": 555.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 523.7,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 492.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 561.6,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.992,
+     0.9411
+    ],
+    "latency_ms": 747.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 451.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 794.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 643.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 744.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 616.0,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 430.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 601.6,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 498.5,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494
+    ],
+    "latency_ms": 458.4,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 547.5,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 562.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 635.7,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9958,
+     0.9563,
+     0.8742
+    ],
+    "latency_ms": 422.4,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187
+    ],
+    "latency_ms": 530.3,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 497.0,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 510.2,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 554.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 498.7,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 521.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 531.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 855.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 698.1,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 651.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 513.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 495.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 635.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 762.2,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 459.6,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 521.9,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 691.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 788.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429
+    ],
+    "latency_ms": 855.8,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 479.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 514.5,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 501.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 650.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 437.1,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 764.0,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 736.4,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 1211.9,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve",
+     "route-fallback",
+     "retrieve"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 987.3,
+    "llm_calls": 0,
+    "steps": [
+     "route",
+     "retrieve",
+     "route-fallback",
+     "retrieve"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 563.7,
+    "llm_calls": 0,
+    "steps": [
+     "retrieve"
+    ]
+   }
+  },
+  "+ corrective + decomposition + routing": {
+   "att-1": {
+    "pages": [
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9968,
+     0.9803,
+     0.6961
+    ],
+    "latency_ms": 414.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-2": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9999,
+     0.9977
+    ],
+    "latency_ms": 590.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "att-3": {
+    "pages": [
+     [
+      "attention.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.1623
+    ],
+    "latency_ms": 21245.2,
+    "llm_calls": 4,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve",
+     "multi-query",
+     "hyde",
+     "route-fallback",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "att-4": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.9771,
+     0.2652
+    ],
+    "latency_ms": 813.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.2807,
+     0.1839
+    ],
+    "latency_ms": 9152.0,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "att-6": {
+    "pages": [
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      13
+     ]
+    ],
+    "rerank": [
+     0.999,
+     0.9624,
+     0.8689
+    ],
+    "latency_ms": 430.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-7": {
+    "pages": [
+     [
+      "attention.pdf",
+      3
+     ],
+     [
+      "attention.pdf",
+      5
+     ],
+     [
+      "attention.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9996,
+     0.9586,
+     0.8956
+    ],
+    "latency_ms": 567.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 11025.1,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "att-9": {
+    "pages": [
+     [
+      "attention.pdf",
+      6
+     ],
+     [
+      "attention.pdf",
+      7
+     ],
+     [
+      "attention.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.9872,
+     0.9844,
+     0.782
+    ],
+    "latency_ms": 533.7,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-10": {
+    "pages": [
+     [
+      "attention.pdf",
+      2
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9985,
+     0.9903,
+     0.9396
+    ],
+    "latency_ms": 554.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "att-11": {
+    "pages": [
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ],
+     [
+      "attention.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9966,
+     0.9912,
+     0.1589
+    ],
+    "latency_ms": 609.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-1": {
+    "pages": [
+     [
+      "bert.pdf",
+      16
+     ],
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      16
+     ]
+    ],
+    "rerank": [
+     0.9997,
+     0.9991,
+     0.9834
+    ],
+    "latency_ms": 470.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-2": {
+    "pages": [
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.947,
+     0.9361,
+     0.9312
+    ],
+    "latency_ms": 480.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "bert.pdf",
+      8
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9994,
+     0.9987,
+     0.9981
+    ],
+    "latency_ms": 528.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-4": {
+    "pages": [
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9739,
+     0.9664,
+     0.9549
+    ],
+    "latency_ms": 450.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "bert-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.4815
+    ],
+    "latency_ms": 532.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-6": {
+    "pages": [
+     [
+      "bert.pdf",
+      6
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9986,
+     0.9977,
+     0.9968
+    ],
+    "latency_ms": 816.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      12
+     ]
+    ],
+    "rerank": [
+     0.1546
+    ],
+    "latency_ms": 9785.2,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "bert-8": {
+    "pages": [
+     [
+      "bert.pdf",
+      9
+     ],
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9891,
+     0.9299
+    ],
+    "latency_ms": 3757.7,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-9": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9503,
+     0.1758,
+     0.126
+    ],
+    "latency_ms": 469.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-10": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      14
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9324,
+     0.7467,
+     0.552
+    ],
+    "latency_ms": 744.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-11": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ],
+     [
+      "bert.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9854,
+     0.5686
+    ],
+    "latency_ms": 3352.3,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "bert-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      7
+     ],
+     [
+      "bert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9973,
+     0.9956,
+     0.9679
+    ],
+    "latency_ms": 541.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-1": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.4977,
+     0.3665,
+     0.3431
+    ],
+    "latency_ms": 433.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-2": {
+    "pages": [
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9977,
+     0.9953,
+     0.9819
+    ],
+    "latency_ms": 612.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-3": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      10
+     ],
+     [
+      "rag.pdf",
+      1
+     ],
+     [
+      "rag.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9922,
+     0.937,
+     0.992,
+     0.9885
+    ],
+    "latency_ms": 5667.4,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-4": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.9895,
+     0.9812,
+     0.6583
+    ],
+    "latency_ms": 464.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-5": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      8
+     ],
+     [
+      "rag.pdf",
+      9
+     ]
+    ],
+    "rerank": [
+     0.9246,
+     0.9001,
+     0.8385
+    ],
+    "latency_ms": 748.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-6": {
+    "pages": [
+     [
+      "rag.pdf",
+      2
+     ],
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "rag.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9904,
+     0.9713,
+     0.9614
+    ],
+    "latency_ms": 570.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-7": {
+    "pages": [
+     [
+      "bert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.2931
+    ],
+    "latency_ms": 28832.7,
+    "llm_calls": 3,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "multi-query",
+     "hyde",
+     "sub-question",
+     "retrieve"
+    ]
+   },
+   "rag-8": {
+    "pages": [
+     [
+      "rag.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "rag.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9991,
+     0.9977,
+     0.7815
+    ],
+    "latency_ms": 576.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "rag-9": {
+    "pages": [
+     [
+      "rag.pdf",
+      4
+     ],
+     [
+      "dpr.pdf",
+      9
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.981,
+     0.9782,
+     0.9674
+    ],
+    "latency_ms": 418.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "rag-10": {
+    "pages": [
+     [
+      "rag.pdf",
+      6
+     ],
+     [
+      "rag.pdf",
+      7
+     ],
+     [
+      "rag.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9923,
+     0.617,
+     0.3347
+    ],
+    "latency_ms": 602.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-1": {
+    "pages": [
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9816,
+     0.9411,
+     0.8446
+    ],
+    "latency_ms": 506.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-2": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9905,
+     0.5494
+    ],
+    "latency_ms": 4896.9,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "route",
+     "retrieve",
+     "sub-question",
+     "route",
+     "retrieve",
+     "sub-question",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-3": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9845,
+     0.9829,
+     0.9758
+    ],
+    "latency_ms": 509.8,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-4": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.9799,
+     0.3634
+    ],
+    "latency_ms": 601.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-5": {
+    "pages": [
+     [
+      "dpr.pdf",
+      2
+     ],
+     [
+      "dpr.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.9963,
+     0.9933,
+     0.9916
+    ],
+    "latency_ms": 659.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-6": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "rag.pdf",
+      18
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9884,
+     0.9697,
+     0.9535
+    ],
+    "latency_ms": 22088.2,
+    "llm_calls": 3,
+    "steps": [
+     "decompose",
+     "sub-question",
+     "retrieve",
+     "sub-question",
+     "route",
+     "retrieve",
+     "multi-query",
+     "hyde",
+     "route-fallback",
+     "retrieve"
+    ]
+   },
+   "dpr-7": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      3
+     ]
+    ],
+    "rerank": [
+     0.9908,
+     0.2187
+    ],
+    "latency_ms": 485.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "dpr-8": {
+    "pages": [
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      8
+     ],
+     [
+      "dpr.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9965,
+     0.9556,
+     0.4843
+    ],
+    "latency_ms": 545.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      12
+     ],
+     [
+      "dpr.pdf",
+      7
+     ],
+     [
+      "dpr.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9714,
+     0.8605,
+     0.7783
+    ],
+    "latency_ms": 515.1,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "dpr-10": {
+    "pages": [
+     [
+      "dpr.pdf",
+      3
+     ],
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.995,
+     0.9806,
+     0.9341
+    ],
+    "latency_ms": 580.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-1": {
+    "pages": [
+     [
+      "sbert.pdf",
+      2
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      1
+     ]
+    ],
+    "rerank": [
+     0.9999,
+     0.9996,
+     0.9993
+    ],
+    "latency_ms": 4379.3,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "sbert-2": {
+    "pages": [
+     [
+      "sbert.pdf",
+      8
+     ]
+    ],
+    "rerank": [
+     0.1868
+    ],
+    "latency_ms": 10742.5,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "sbert-3": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9936,
+     0.8782,
+     0.5315
+    ],
+    "latency_ms": 528.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-4": {
+    "pages": [
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9992,
+     0.9985,
+     0.9981
+    ],
+    "latency_ms": 804.2,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-5": {
+    "pages": [
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      1
+     ],
+     [
+      "sbert.pdf",
+      4
+     ]
+    ],
+    "rerank": [
+     0.8159,
+     0.6506,
+     0.4231
+    ],
+    "latency_ms": 529.0,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve"
+    ]
+   },
+   "sbert-6": {
+    "pages": [
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      3
+     ],
+     [
+      "sbert.pdf",
+      5
+     ]
+    ],
+    "rerank": [
+     0.9573,
+     0.9145,
+     0.9021
+    ],
+    "latency_ms": 549.4,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9411.9,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "sbert-8": {
+    "pages": [
+     [
+      "sbert.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      5
+     ],
+     [
+      "dpr.pdf",
+      7
+     ]
+    ],
+    "rerank": [
+     0.9984,
+     0.9311,
+     0.8766
+    ],
+    "latency_ms": 478.3,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-9": {
+    "pages": [
+     [
+      "dpr.pdf",
+      6
+     ],
+     [
+      "dpr.pdf",
+      4
+     ],
+     [
+      "sbert.pdf",
+      6
+     ]
+    ],
+    "rerank": [
+     0.6246,
+     0.3974,
+     0.3175
+    ],
+    "latency_ms": 3857.2,
+    "llm_calls": 1,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "sbert-10": {
+    "pages": [
+     [
+      "sbert.pdf",
+      6
+     ],
+     [
+      "sbert.pdf",
+      7
+     ],
+     [
+      "sbert.pdf",
+      2
+     ]
+    ],
+    "rerank": [
+     0.9988,
+     0.9977,
+     0.9952
+    ],
+    "latency_ms": 749.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-1": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10016.2,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-2": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9093.5,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-3": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9152.1,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-4": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10411.8,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-5": {
+    "pages": [
+     [
+      "bert.pdf",
+      3
+     ],
+     [
+      "bert.pdf",
+      14
+     ]
+    ],
+    "rerank": [
+     0.9565,
+     0.5429
+    ],
+    "latency_ms": 706.5,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-6": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10891.0,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-7": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9795.9,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-8": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10573.4,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-9": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10840.1,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-10": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10736.4,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-11": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 10557.4,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-12": {
+    "pages": [
+     [
+      "bert.pdf",
+      1
+     ],
+     [
+      "bert.pdf",
+      2
+     ],
+     [
+      "bert.pdf",
+      10
+     ]
+    ],
+    "rerank": [
+     0.6921,
+     0.2899,
+     0.1399
+    ],
+    "latency_ms": 723.6,
+    "llm_calls": 0,
+    "steps": [
+     "decompose",
+     "retrieve"
+    ]
+   },
+   "none-13": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 19351.3,
+    "llm_calls": 4,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve",
+     "multi-query",
+     "hyde",
+     "route-fallback",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-14": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 21109.3,
+    "llm_calls": 4,
+    "steps": [
+     "decompose",
+     "route",
+     "retrieve",
+     "multi-query",
+     "hyde",
+     "route-fallback",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   },
+   "none-15": {
+    "pages": [],
+    "rerank": [],
+    "latency_ms": 9828.8,
+    "llm_calls": 2,
+    "steps": [
+     "decompose",
+     "retrieve",
+     "multi-query",
+     "hyde"
+    ]
+   }
+  }
+ }
+}

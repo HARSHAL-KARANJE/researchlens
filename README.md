@@ -51,6 +51,12 @@ Sources:
 - Refuses to answer when nothing relevant is found, instead of guessing
 - **Evaluation suite**: 68 questions on 5 arXiv papers; Recall@K, MRR, NDCG,
   abstention AUROC, answer correctness, citation accuracy and invented numbers
+- **Conversation memory**: a follow-up like "what about its dropout rate?" is rewritten
+  into a standalone question before searching (per session, in memory)
+- Optional Phase 3 steps, each measured: **query decomposition**, **document routing**
+  and **corrective retrieval** (off by default, see [Phase 3 results](#phase-3-agentic-features))
+- A per-request `trace` and `stats` (LLM calls, timings), JSON logs with a request id
+- 149 automated tests that run in seconds without models
 - Command-line chat and a FastAPI REST API
 
 ## Project status
@@ -59,7 +65,7 @@ Sources:
 |---|---|---|
 | **1. Basic RAG** | Ingestion, embeddings, FAISS, Ollama, citations, FastAPI | **Done** |
 | **2. Advanced RAG** | BM25, hybrid search, RRF, reranking, query rewriting, parent-child and section-aware chunking, compression, metadata filtering, saved index, evaluation | **Done** |
-| 3. Agentic RAG | Query decomposition, tools, corrective retrieval, LangGraph, memory | Planned |
+| **3. Agentic RAG** | Conversation memory, query decomposition, routing, corrective retrieval, all measured; tests, settings, logging | **Done** (rule-driven; tool-calling agent and LangGraph not built, see [what kind of system](evaluation/phase3_report.md#5-what-kind-of-system-this-is)) |
 | 4. Multimodal RAG | OCR, tables, images | Planned (optional) |
 | 5. Evaluation | Retrieval and answer metrics are in place; next: LLM-as-judge faithfulness, larger question set | Started |
 | 6. Production | React frontend, PostgreSQL, Redis, Qdrant, auth, Docker, CI/CD | Planned |
@@ -90,13 +96,56 @@ Measured on 5 arXiv papers (Transformer, BERT, RAG, DPR, Sentence-BERT) with
 - **Query rewriting** (multi-query, HyDE) changed results by at most one question while
   adding about 4 s per question with a 3B model, so it is off by default.
 
+**Two Recall@3 numbers, both true.** The table measures ranking quality *without* the
+refusal cut-off (Recall@3 0.83, MRR 0.678, re-measured on 2026-12-22). With the cut-off,
+some correct chunks score below 0.12 and are not sent, so what the LLM actually receives
+has Recall@3 **0.74** (MRR 0.60). The refusal columns in `results.md` were produced with an
+older cut-off of 0.05 (refuses 80%); the current 0.12 refuses 87% and still answers 94%.
+
 ### Answers
 
-The answer evaluation (`evaluation/evaluate_answers.py`) is built but its full run has
-not finished yet, so there are no answer scores to report. It takes about 40 minutes
-or more on a laptop CPU, saves every answer as it goes and resumes after an
-interruption. When it finishes it writes `evaluation/answer_results.md`, and the numbers
-will be added here.
+From [evaluation/answer_results.md](evaluation/answer_results.md), with `llama3.2:3b`:
+
+| Setup | Answered | Correct | Correct when answered | Cites a real page | Cites the evidence page | Invented number | Unanswerable refused | Mean s | P95 s |
+|---|---|---|---|---|---|---|---|---|---|
+| **Parent-child + sections (default)** | **85%** | **70%** | **82%** | 38% | 23% | 9% | **100%** | 13.1 | 24.7 |
+| + compression | 77% | 64% | 83% | 51% | 30% | 8% | 100% | 9.4 | 17.1 |
+| Fixed chunks | 77% | 68% | 88% | 30% | 19% | 6% | 100% | 10.7 | 19.4 |
+
+- **Answered is not correct.** 85% of answerable questions got an answer, and 70% got the
+  right key fact. The model also refuses by itself: 94% had context, but 85% were answered.
+- **Every unanswerable question was refused**, by the cut-off or by the model.
+- **Citations are the weak point.** Code removes invented pages, but the 3B model cites a page
+  in only 38% of answers. In the rest the retrieved pages are attached as sources by code.
+- Compression sends 55% fewer words and is 28% faster, but answers fewer questions.
+- Not measured: answer relevance and claim-by-claim support (they need human labels or a
+  judge model). Key-fact matching is lenient.
+
+### Phase 3 agentic features
+
+Measured on the same 68 questions, plus 10 two-part and 9 follow-up questions.
+Thresholds were tuned on a validation half and checked on a held-out half. Full report:
+[evaluation/phase3_report.md](evaluation/phase3_report.md).
+
+| Configuration (retrieval stage) | Recall@3 | MRR | Answerable answered | Unanswerable refused | LLM calls / q | Mean | P95 |
+|---|---|---|---|---|---|---|---|
+| **Phase 2 baseline (default)** | **0.74** | **0.60** | **94%** | **87%** | **0** | **0.6 s** | **0.8 s** |
+| + corrective retrieval | 0.74 | 0.60 | 94% | 87% | 0.56 | 3.4 s | 10.9 s |
+| + query decomposition | 0.74 | 0.60 | 96% | 87% | 0.12 | 1.1 s | 4.2 s |
+| + routing | 0.74 | 0.60 | 94% | 87% | 0 | 0.6 s | 0.9 s |
+| + all three | 0.74 | 0.60 | 96% | 87% | 0.82 | 4.8 s | 20.5 s |
+
+| Feature | Where it helps | Result | Default |
+|---|---|---|---|
+| **Memory** | 9 follow-ups ("how large is its vocabulary?") | Recall@3 **0.56 → 1.00**; 8/9 resolved; +2.9 s per follow-up | On whenever a session is used |
+| **Decomposition** | 10 two-part questions | Both parts' evidence found **20% → 60%**; answers with both facts 60% → 60%; +3.6 s | Off; useful for comparisons |
+| **Routing** | 53 single-paper questions | 100% correct when it routes (0.65 / 0.03), recall unchanged | Off |
+| **Corrective retrieval** | weak first searches | 19 questions retried, **0 recovered**, 0 harmed; P95 ×13 | Off |
+
+Why corrective retrieval does not help here: the misses are *confident and wrong*. The best chunk
+scores high but comes from the wrong page, so a weak-score trigger never fires, while most
+questions that do trigger it are unanswerable ones. The features that are off stay in the code and
+are tested, so they can be switched on per deployment (`RESEARCHLENS_DECOMPOSE=true`, ...).
 
 ## Requirements
 
@@ -208,6 +257,7 @@ Run it from the project root, because paths like `data/raw` are relative.
 | GET | `/health` | Server, Ollama and model status, and which PDFs are loaded |
 | POST | `/upload` | Upload a PDF and add it to the store |
 | POST | `/ask` | Ask a question; returns the answer, sources and quotes |
+| DELETE | `/session/{session_id}` | Forget a conversation (404 if there is none) |
 
 ### Examples (PowerShell)
 
@@ -232,6 +282,20 @@ Invoke-RestMethod http://localhost:8000/ask -Method Post `
 `k` (1-10, default 3) is how many chunks to retrieve. `sources` (optional) limits
 the search to those files; an unknown file name returns 404.
 
+`session_id` (optional; letters, digits, `_`, `.`, `-`, up to 64 characters) makes
+follow-up questions work: send the same id with every question of one conversation.
+
+```powershell
+# A conversation: the second question is rewritten to "What is the Transformer's dropout rate?"
+Invoke-RestMethod http://localhost:8000/ask -Method Post -ContentType "application/json" `
+  -Body '{"question": "Which optimizer trains the Transformer?", "session_id": "demo"}'
+Invoke-RestMethod http://localhost:8000/ask -Method Post -ContentType "application/json" `
+  -Body '{"question": "What about its dropout rate?", "session_id": "demo"}'
+Invoke-RestMethod http://localhost:8000/session/demo -Method Delete
+```
+
+Every response carries an `X-Request-ID` header (send your own to trace a request in the logs).
+
 ### Response of `/ask`
 
 ```json
@@ -247,7 +311,10 @@ the search to those files; an unknown file name returns 404.
       "section": "12 Vector search and FAISS"
     }
   ],
-  "retrieved": []
+  "retrieved": [],
+  "standalone_question": "What is FAISS?",
+  "trace": [{"step": "retrieve", "chunks": 1}],
+  "stats": {"llm_calls": 1, "retrieval_ms": 612.4, "rerank_ms": 590.1, "generation_ms": 8120.7, "total_ms": 8790.3}
 }
 ```
 
@@ -257,6 +324,9 @@ the search to those files; an unknown file name returns 404.
 | `cited` | `true` if the model cited a real page itself; `false` if the sources were attached by our code |
 | `sources` | Pages the answer is based on, each with the supporting sentence and its section |
 | `retrieved` | Pages that were found but not cited |
+| `standalone_question` | The question that was searched (differs from yours when memory rewrote a follow-up) |
+| `trace` | The steps that ran, in order: `memory`, `decompose`, `sub-question`, `route`, `retrieve`, `multi-query`, `hyde`, `route-fallback` |
+| `stats` | LLM calls and timings in milliseconds for this question |
 
 ### Status codes
 
@@ -267,7 +337,7 @@ the search to those files; an unknown file name returns 404.
 | 404 | `sources` names a file that has not been added |
 | 409 | A PDF with this name is already added |
 | 413 | Upload is larger than 50 MB |
-| 422 | Invalid request (empty question, `k` out of range) or an unreadable PDF |
+| 422 | Invalid request (empty or blank question, `k` out of range, invalid `session_id`) or an unreadable or scanned PDF |
 | 503 | Ollama is not running, or the model is not downloaded |
 
 ## How it works
@@ -311,6 +381,37 @@ flowchart TD
 Rewriting only widens the search. The reranker and the cut-off always judge the
 user's original question, so an invented HyDE passage cannot make an unanswerable
 question look answerable.
+
+### Phase 3: what runs before the search
+
+```mermaid
+flowchart TD
+    Q[Question + session history] --> M{follow-up with history?}
+    M -- yes --> MR[memory.py<br/>LLM: standalone question]
+    M -- no --> D
+    MR --> D{decompose on and<br/>many-part question?}
+    D -- yes --> DS[decompose.py<br/>LLM: split into parts,<br/>reject parts not in the question]
+    D -- no --> S
+    DS --> S[search each part]
+    S --> RT{route on?}
+    RT -- yes --> RO[router.py<br/>only the clearly matching paper<br/>among the allowed ones]
+    RT -- no --> RET
+    RO --> RET[hybrid search + reranker]
+    RET --> C{corrective on and<br/>best score below 0.15?}
+    C -- yes --> CR[corrective.py<br/>multi-query, then HyDE,<br/>pool all attempts]
+    C -- no --> CUT
+    CR --> CUT[cut-off 0.12 against<br/>the original question]
+    CUT --> F{routed and empty?}
+    F -- yes --> RET2[search all allowed papers again]
+    F -- no --> MERGE[interleave parts, at most 4 chunks]
+    RET2 --> MERGE
+    MERGE --> ANS[parents, prompt, LLM,<br/>citation check, as above]
+```
+
+The order is fixed in code, and each step runs on a rule: a flag, a pattern or a score. The
+LLM only rewrites text, and never chooses what to do next. So this is a conditional
+(adaptive) RAG pipeline, not a tool-calling agent. Each response lists the steps that ran
+in `trace`.
 
 ### Entry points
 
@@ -357,7 +458,14 @@ the cited page holds the evidence, and numbers that appear nowhere in the contex
 
 ## Configuration
 
-Settings are constants in the code (`config/settings.py` is still empty).
+All settings live in [config/settings.py](config/settings.py). Each one can be
+overridden with an environment variable named `RESEARCHLENS_<NAME>`, for example:
+
+```powershell
+$env:RESEARCHLENS_RERANK_MIN = "0.10"
+$env:RESEARCHLENS_LLM_MODEL = "llama3.1:8b"
+$env:RESEARCHLENS_CORRECTIVE = "true"      # turn a Phase 3 feature on for the API
+```
 
 ### Pipeline switches
 
@@ -370,29 +478,43 @@ Settings are constants in the code (`config/settings.py` is still empty).
 | `parent_child` | `True` | Search 100-word children, return 400-word parents |
 | `sections` | `True` | Cut at section headings; search with the section title |
 | `compress` | `False` | Send the LLM only the most relevant sentences of each parent |
-| `rewrite` | `None` | `"multi"` or `"hyde"`: one extra LLM call to widen the search |
+| `rewrite` | `None` | `"multi"` or `"hyde"`: one extra LLM call on every question to widen the search |
+| `corrective` | `False` (`RESEARCHLENS_CORRECTIVE`) | Phase 3: rewrite and search again only when the first search looks weak |
+| `decompose` | `False` (`RESEARCHLENS_DECOMPOSE`) | Phase 3: split many-part questions, search each part, combine the evidence |
+| `route` | `False` (`RESEARCHLENS_ROUTE`) | Phase 3: search only the paper a question is clearly about |
 
-The defaults are what the evaluation supported (see [Results](#results)).
+Memory has no switch: it is used whenever a `history` (CLI) or `session_id` (API) is given.
+The defaults are what the evaluation supported (see [Phase 3 results](#phase-3-agentic-features)).
 
 ### Values
 
-| Setting | Value | File |
+| Setting (`config/settings.py`) | Value | Meaning |
 |---|---|---|
-| Embedding model | `BAAI/bge-small-en-v1.5` | [src/embeddings/embedding_model.py](src/embeddings/embedding_model.py) |
-| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | [src/retrieval/reranker.py](src/retrieval/reranker.py) |
-| LLM | `llama3.2:3b` | [src/generation/llm.py](src/generation/llm.py) |
-| Ollama address | `http://localhost:11434` | [src/generation/llm.py](src/generation/llm.py) |
-| Temperature / context size | `0.1` / `4096` tokens | [src/generation/llm.py](src/generation/llm.py) |
-| Parent / child size | `400` / `100` words, children overlap `20` | [src/ingestion/chunking.py](src/ingestion/chunking.py) |
-| Candidates per search (`POOL`) / RRF constant | `20` / `60` | [src/retrieval/retriever.py](src/retrieval/retriever.py) |
-| Results sent to the LLM (`k`) | `3` | [src/pipeline/rag_pipeline.py](src/pipeline/rag_pipeline.py) |
-| Refusal cut-off, reranker on (`RERANK_MIN`) | `0.12` | [src/pipeline/rag_pipeline.py](src/pipeline/rag_pipeline.py) |
-| Refusal cut-off, reranker off (`MIN_SCORE`) | `0.55` vector similarity | [src/pipeline/rag_pipeline.py](src/pipeline/rag_pipeline.py) |
-| Saved index folder | `data/indexes/` | [src/pipeline/rag_pipeline.py](src/pipeline/rag_pipeline.py) |
-| Upload size limit | `50 MB` | [api/routes.py](api/routes.py) |
+| `EMBEDDING_MODEL` | `BAAI/bge-small-en-v1.5` | 384-dimensional vectors |
+| `RERANKER_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Relevance score 0-1 |
+| `LLM_MODEL`, `OLLAMA_URL` | `llama3.2:3b`, `http://localhost:11434/api/generate` | Local model |
+| `LLM_TEMPERATURE` / `LLM_NUM_CTX` / `LLM_TIMEOUT` | `0.1` / `4096` tokens / `300` s | Generation |
+| `PARENT_SIZE` / `CHILD_SIZE` / `CHILD_OVERLAP` | `400` / `100` / `20` words | Parent-child chunking |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `200` / `40` words | Fixed chunks (`parent_child=False`) |
+| `TOP_K` / `POOL` / `RRF_K` | `3` / `20` / `60` | Chunks to the LLM, candidates per search, RRF constant |
+| `RERANK_MIN` | `0.12` | Refusal cut-off with the reranker (the default) |
+| `MIN_SCORE` | `0.55` | Refusal cut-off without the reranker (vector similarity) |
+| `CORRECTIVE_WEAK_BELOW` / `CORRECTIVE_MAX_RETRIES` | `0.15` / `2` | Retry while the best score is below; multi-query then HyDE (0.15: same quality as 0.30-0.70, fewest calls) |
+| `DECOMPOSE_MAX_PARTS` / `DECOMPOSE_PER_PART` / `MAX_CONTEXT_CHUNKS` | `3` / `2` / `4` | Decomposition limits and context budget |
+| `ROUTER_MIN_SIMILARITY` / `ROUTER_MARGIN` | `0.65` / `0.03` | A paper is chosen only if this similar and this far ahead (0.45 routed wrongly 2 times in 19) |
+| `MEMORY_MAX_TURNS` / `MEMORY_USE_TURNS` / `MEMORY_MAX_SESSIONS` | `4` / `2` / `100` | Turns kept, turns read by the rewriter, sessions kept |
+| `INDEX_DIR` / `RAW_DIR` / `MAX_UPLOAD_MB` | `data/indexes` / `data/raw` / `50` | Storage and upload limit |
+| `LOG_LEVEL` / `LOG_CONTENT` | `INFO` / `false` | Logging; content logging is off by default |
 
-`RERANK_MIN` was tuned with split-half validation on the evaluation questions. The
-saved index is rebuilt automatically when a PDF changes or the chunking settings change.
+The saved index is rebuilt automatically when a PDF changes or the chunking settings change.
+
+### Logging
+
+Every question writes one JSON line to stderr ([src/utils/logger.py](src/utils/logger.py)):
+request id, `llm_calls`, `retrieval_ms`, `rerank_ms`, `generation_ms`, `total_ms`, whether it
+was refused, the strategy (which Phase 3 features are on) and the steps that ran. The API adds
+one line per request (method, path, status, time). Questions, answers and document text are
+**not** logged unless `RESEARCHLENS_LOG_CONTENT=true`.
 
 ## Testing each module
 
@@ -415,7 +537,21 @@ Every module has a small self-test at the bottom. Run from the project root:
 | LLM | `python -X utf8 src/generation/llm.py` | A one-sentence answer from Llama |
 
 Modules run with `-m` import from other packages, so they must run as a module from
-the project root. The `tests/` folder is reserved for automated tests.
+the project root.
+
+### Automated tests
+
+```powershell
+python -m pip install -r requirements-dev.txt         # once: pytest
+python -X utf8 -m pytest                              # unit + integration: no models, no Ollama, ~10 s
+python -X utf8 -m pytest tests/test_e2e.py --e2e      # real models + Ollama on data/raw/eval (~2 min)
+python -X utf8 -m pytest tests/test_e2e.py --benchmark -s   # retrieval latency with the real models
+```
+
+The fast suite replaces the embedding model, the reranker and Ollama with deterministic
+fakes (see [tests/conftest.py](tests/conftest.py)), so it runs anywhere in seconds. It
+covers ingestion, chunking, retrieval, reranking, citations, the four Phase 3 features
+alone and in all 16 on/off combinations, and every API status code.
 
 ### Evaluation
 
@@ -424,7 +560,19 @@ python -X utf8 evaluation/download_corpus.py         # once: 5 arXiv papers into
 python -X utf8 evaluation/evaluate.py --check        # check every question's evidence is found
 python -X utf8 evaluation/evaluate.py                # retrieval: about 15 min -> results.md
 python -X utf8 evaluation/evaluate_answers.py        # answers with the LLM: about 40 min -> answer_results.md
+python -X utf8 evaluation/evaluate_phase3.py         # Phase 3 ablation + threshold tuning -> phase3_results.md
+python -X utf8 evaluation/evaluate_corrective.py     # corrective on vs off -> corrective_results.md
+python -X utf8 evaluation/evaluate_decompose.py      # two-part questions -> decompose_results.md
+python -X utf8 evaluation/evaluate_routing.py        # routing accuracy -> routing_results.md
+python -X utf8 evaluation/evaluate_memory.py         # follow-up questions -> memory_results.md
 ```
+
+`evaluate_answers.py` saves every answer and resumes after an interruption. It stores a
+fingerprint of everything that affects an answer (model, settings, prompt, questions, PDFs),
+and starts a setup again if any of them changed. Answers saved before the fingerprint existed
+are reused only with `--adopt-legacy`. LLM replies of the Phase 3 scripts are cached in
+`evaluation/llm_cache.json` and `rewrite_cache.json` so that reruns are reproducible.
+Delete the caches to ask the model again.
 
 `evaluate.py` caches the LLM rewrites in `evaluation/rewrite_cache.json`, so later
 runs reuse exactly the same rewrites.
@@ -436,6 +584,12 @@ researchlens/
 │
 ├── src/
 │   ├── __init__.py
+│   ├── agent/                 # Phase 3
+│   │   ├── __init__.py
+│   │   ├── corrective.py
+│   │   ├── decompose.py
+│   │   ├── router.py
+│   │   └── memory.py
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── pdf_loader.py
@@ -481,20 +635,26 @@ researchlens/
 │
 ├── evaluation/
 │   ├── download_corpus.py
-│   ├── questions.json
-│   ├── evaluate.py
-│   ├── evaluate_answers.py
-│   ├── rewrite_cache.json
-│   ├── results.md
-│   ├── answer_results.md
-│   └── answer_details.json
+│   ├── questions.json             # 68 questions
+│   ├── questions_multi.json       # 10 two-part questions (decomposition)
+│   ├── questions_followup.json    # 9 follow-ups + 3 controls (memory)
+│   ├── common.py                  # shared corpus, metrics, LLM cache
+│   ├── evaluate.py                # Phase 2 retrieval -> results.md
+│   ├── evaluate_answers.py        # answers -> answer_results.md
+│   ├── evaluate_phase3.py         # Phase 3 ablation + threshold tuning -> phase3_results.md
+│   ├── evaluate_corrective.py / evaluate_decompose.py / evaluate_routing.py / evaluate_memory.py
+│   ├── phase3_report.md           # the Phase 3 write-up
+│   ├── rewrite_cache.json, llm_cache.json
+│   └── *_results.md, *_details.json
 │
 ├── notebooks/
-├── tests/
+├── tests/                         # pytest suite (conftest.py has the fake models)
 ├── docs/
 │
 ├── main.py
+├── pytest.ini
 ├── requirements.txt
+├── requirements-dev.txt
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -522,8 +682,12 @@ The core RAG engine, independent of the API and the user interface.
 | generation/compressor.py | Keeps only the sentences of each chunk closest to the question |
 | generation/prompt_builder.py | Rules, labelled chunks (file, page, section) and question in one prompt |
 | generation/llm.py | Sends the prompt to Ollama and returns the answer |
-| pipeline/rag_pipeline.py | `add_pdf()`, `ask()`, `save()`, `load()`, `sync_folder()`; cut-offs and citation checks |
-| utils/logger.py | Placeholder for logging (empty) |
+| pipeline/rag_pipeline.py | `add_pdf()`, `ask()`, `retrieve_context()`, `save()`, `load()`, `sync_folder()`; cut-offs, citation checks, Phase 3 orchestration, trace and stats |
+| agent/corrective.py | Phase 3: retry with multi-query, then HyDE, while the best reranker score is weak; pools all attempts |
+| agent/decompose.py | Phase 3: splits many-part questions, searches each part, interleaves the evidence |
+| agent/router.py | Phase 3: compares the question with each paper's first page and narrows the search to a clear winner |
+| agent/memory.py | Phase 3: rewrites follow-ups into standalone questions; per-session history (in-process) |
+| utils/logger.py | JSON logging with a request id; no document text unless enabled |
 
 All `__init__.py` files make the folders regular Python packages.
 
@@ -531,21 +695,21 @@ All `__init__.py` files make the folders regular Python packages.
 
 | File | Purpose |
 |---|---|
-| main.py | Creates the FastAPI app and one shared pipeline; loads or builds the index at startup |
-| routes.py | `/health`, `/upload` (saves the index), `/ask` (optional `sources` filter) |
+| main.py | Creates the FastAPI app, one shared pipeline and the session store; request-id middleware |
+| routes.py | `/health`, `/upload` (saves the index), `/ask` (optional `sources`, `session_id`), `DELETE /session/{id}` |
 | schemas.py | Pydantic request and response models |
 
 ### Other folders
 
 | Path | Purpose |
 |---|---|
-| config/settings.py | Placeholder for central settings (empty) |
+| config/settings.py | Every tunable value, overridable with `RESEARCHLENS_*` environment variables |
 | data/raw/ | Your PDFs (ignored by Git) |
 | data/processed/ | Reserved for processed text (not used yet) |
 | data/indexes/ | The saved index: FAISS vectors, chunks, parents, manifest (ignored by Git) |
 | notebooks/ | Experiments |
 | evaluation/ | Question set, retrieval and answer benchmarks, and their results |
-| tests/ | Automated tests |
+| tests/ | pytest suite: unit, integration (fake models), end-to-end and benchmark (real models) |
 | docs/ | Design notes |
 
 ### Root files
@@ -554,6 +718,8 @@ All `__init__.py` files make the folders regular Python packages.
 |---|---|
 | main.py | Command-line chat |
 | requirements.txt | Pinned Python dependencies |
+| requirements-dev.txt | Adds pytest |
+| pytest.ini | Test paths and markers |
 | .env / .env.example | Local settings (`.env` is ignored by Git) |
 | .gitignore | Keeps the virtual environment, documents, indexes and caches out of Git |
 
@@ -570,6 +736,8 @@ All `__init__.py` files make the folders regular Python packages.
 | `UnicodeEncodeError` in the terminal | Run with `python -X utf8 ...` |
 | `No module named 'src'` | Run commands from the project root, and use `-m` for `src.retrieval.retriever` |
 | `/upload` returns 400 for a real PDF | The file does not start with `%PDF`, or does not end with `.pdf` |
+| `/upload` returns 422 | The PDF can't be opened, or has no extractable text (scanned); nothing is saved |
+| A follow-up question is answered as if it were new | Send the same `session_id` each time; history is in memory and is lost when the server restarts |
 | "I don't know" for a question that should work | The reranker scored every candidate below `RERANK_MIN`, or the PDF has no extractable text (scanned) |
 | Old results after changing chunking code | The saved index only rebuilds when a PDF or a setting changes. Delete `data/indexes/*` (keep `.gitkeep`) to force a rebuild |
 
@@ -585,15 +753,23 @@ All `__init__.py` files make the folders regular Python packages.
 - **Requests run one at a time**, because a lock protects the store; adding a PDF
   rebuilds the whole BM25 index.
 - **English text only**, because the embedding and reranker models are English.
-- The evaluation set is small (68 questions); differences of 1-2 questions are noise.
+- The evaluation set is small (68 questions, plus 10 two-part and 9 follow-up ones);
+  differences of 1-2 questions are noise.
+- **Most retrieval misses are confident and wrong**: the top chunk scores high but comes
+  from another page. No score-based step (refusal, corrective retrieval) can catch these.
+- **Conversation memory is in-process**: lost on restart, not shared between server
+  processes, at most 100 sessions. Short standalone questions are sometimes reworded
+  needlessly (one extra LLM call).
+- **Decomposition can still add a paper name** to a part ("which variant *of BERT*...")
+  because its faithfulness check compares words, not meaning.
+- With a 3B model on a CPU, every extra LLM step costs 3-5 s.
 
 ## Roadmap
 
 Next steps, in order:
 
-1. **Phase 3, agentic RAG**: query decomposition for multi-paper questions
-   ("compare DPR and BM25"), routing, and corrective retrieval (rewrite and search
-   again only when the first search looks weak)
-2. Automated tests in `tests/`
-3. LLM-as-judge faithfulness checks and a larger question set (Phase 5)
-4. Qdrant, Docker and a frontend (Phase 6)
+1. LLM-as-judge faithfulness checks and a larger question set (Phase 5)
+2. A fix for confident-wrong retrieval (e.g. a stronger reranker, or a check that the
+   chunk answers the question) before revisiting corrective retrieval
+3. A tool-calling agent or LangGraph only if a larger local model makes tool choice reliable
+4. Multimodal (Phase 4), then Qdrant, Docker and a frontend (Phase 6)

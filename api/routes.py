@@ -6,16 +6,18 @@ import urllib.request
 import threading
 from pathlib import Path
 
+import pymupdf
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 
+from config import settings
 from api.schemas import AskRequest, AskResponse, HealthResponse, UploadResponse
 from src.generation.llm import MODEL_NAME, OLLAMA_URL
 from src.pipeline.rag_pipeline import INDEX_DIR
 
 router = APIRouter()
 
-RAW_DIR = Path("data/raw")
-MAX_UPLOAD_MB = 50
+RAW_DIR = Path(settings.RAW_DIR)
+MAX_UPLOAD_MB = settings.MAX_UPLOAD_MB
 
 # The store isn't safe to change while it's being searched
 lock = threading.Lock()
@@ -62,13 +64,22 @@ def upload(request: Request, file: UploadFile = File(...)):
         raise HTTPException(400, "Only .pdf files are accepted.")
 
     # Read at most the limit plus one byte, to detect files that are too big
-    data = file.file.read(MAX_UPLOAD_MB * 1024 * 1024 + 1)
-    if len(data) > MAX_UPLOAD_MB * 1024 * 1024:
+    limit = int(MAX_UPLOAD_MB * 1024 * 1024)
+    data = file.file.read(limit + 1)
+    if len(data) > limit:
         raise HTTPException(413, f"File is larger than {MAX_UPLOAD_MB} MB.")
 
     # Real PDFs start with %PDF
     if not data.startswith(b"%PDF"):
         raise HTTPException(400, "This file is not a valid PDF.")
+
+    # Check it opens BEFORE writing it to disk: on Windows a PDF that fails to open stays
+    # locked, so it could not be deleted again (this used to give a 500 and leave the file)
+    try:
+        with pymupdf.open(stream=data, filetype="pdf") as doc:
+            doc.page_count
+    except Exception as e:
+        raise HTTPException(422, f"Could not read this PDF: {e}")
 
     with lock:
         if name in documents(pipeline):
@@ -81,8 +92,11 @@ def upload(request: Request, file: UploadFile = File(...)):
         try:
             added = pipeline.add_pdf(str(path))
         except Exception as e:
-            # Don't keep a file we couldn't index
-            path.unlink(missing_ok=True)
+            # Don't keep a file we couldn't index (e.g. a scanned PDF with no text)
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
             raise HTTPException(422, f"Could not read this PDF: {e}")
 
         # Save the index, so a restart doesn't embed this file again
@@ -104,9 +118,26 @@ def ask(request: Request, body: AskRequest):
         if unknown:
             raise HTTPException(404, f"Not added yet: {', '.join(sorted(unknown))}")
 
+    sessions = request.app.state.sessions
+
     try:
         with lock:
-            return pipeline.ask(body.question, body.k, body.sources)
+            history = sessions.history(body.session_id) if body.session_id else None
+            result = pipeline.ask(body.question, body.k, body.sources, history)
+            # Remember the turn for the next follow-up (not refusals: nothing to refer to).
+            # The resolved question is stored, so a chain of follow-ups stays resolvable
+            if body.session_id and result["context"]:
+                sessions.add(body.session_id, result["standalone_question"], result["answer"])
+            return result
     except RuntimeError as e:
         # Ollama isn't running or the model is missing
         raise HTTPException(503, str(e))
+
+
+# Forget a conversation
+@router.delete("/session/{session_id}")
+def clear_session(request: Request, session_id: str):
+    with lock:
+        if not request.app.state.sessions.clear(session_id):
+            raise HTTPException(404, "No such session.")
+    return {"cleared": session_id}

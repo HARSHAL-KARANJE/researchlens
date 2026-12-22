@@ -3,7 +3,16 @@ import re
 
 # For saving the index to disk
 import json
+import time
 from pathlib import Path
+
+import config.settings as cfg
+
+# Agent (Phase 3): memory, routing, decomposition, corrective retrieval
+from src.agent.corrective import corrective_retrieve
+from src.agent.decompose import decompose_retrieve
+from src.agent.memory import rewrite_follow_up
+from src.agent.router import Router
 
 # Ingestion: PDF -> clean chunks
 from src.ingestion.chunking import chunk_pages, chunk_parent_child, search_text
@@ -22,25 +31,27 @@ from src.retrieval.vector_store import VectorStore
 
 # Generation: chunks + question -> answer
 from src.generation.compressor import compress, split_sentences
+from src.generation import llm
 from src.generation.llm import generate
+from src.utils.logger import get_logger
+
+log = get_logger("pipeline")
 from src.generation.prompt_builder import build_prompt
 
 
 # Reranker off: chunks with a vector similarity below this are dropped (tuned on sample.pdf)
-MIN_SCORE = 0.55
+MIN_SCORE = cfg.MIN_SCORE
 
 # Reranker on (the default): chunks the cross-encoder scores below this are dropped.
-# Tuned for the default setup (parent-child + sections) in evaluation/results.md:
-# split-half tuning gave 0.082 and 0.127, and every value from 0.10 to 0.15 answers
-# 94% of answerable and refuses 87% of unanswerable questions, so 0.12 sits in the
-# middle. This model scores academic text low, so 0.5 would be far too strict
-RERANK_MIN = 0.12
+# Measured for the default setup (parent-child + sections) in evaluation/phase3_results.md.
+# This model scores academic text low, so 0.5 would be far too strict
+RERANK_MIN = cfg.RERANK_MIN
 
 # Matches citations like [sample.pdf, page 4]
 CITATION = re.compile(r"\[([^\[\]]+?),\s*page\s*(\d+)\]", re.IGNORECASE)
 
 # Where the index is saved, and its format (bump it when the saved data changes)
-INDEX_DIR = "data/indexes"
+INDEX_DIR = cfg.INDEX_DIR
 INDEX_FORMAT = 1
 
 
@@ -114,6 +125,9 @@ class RAGPipeline:
     # sections=True:     cut at the paper's headings and search with the section title
     # compress=True:     send the LLM only the most relevant sentences of each chunk
     # rewrite:           None, "multi" (multi-query) or "hyde"; costs one extra LLM call
+    # corrective=True:   rewrite and search again, but only when the first search looks weak
+    # decompose=True:    split a many-part question, search each part, combine the evidence
+    # route=True:        search only the document a question is about (falls back to all)
     # Defaults chosen from evaluation/results.md and evaluation/answer_results.md
     def __init__(
         self,
@@ -123,9 +137,19 @@ class RAGPipeline:
         sections: bool = True,
         compress: bool = False,
         rewrite: str | None = None,
+        corrective: bool = cfg.CORRECTIVE,
+        decompose: bool = cfg.DECOMPOSE,
+        route: bool = cfg.ROUTE,
     ):
         if rewrite not in (None, "multi", "hyde"):
             raise ValueError("rewrite must be None, 'multi' or 'hyde'")
+        if corrective and not rerank:
+            raise ValueError("corrective retrieval needs rerank=True")
+        self.corrective = corrective
+        self.decompose = decompose
+        self.routing = route
+        self._router = None
+        self._router_key = None
 
         self.store = VectorStore()
         self.bm25 = BM25Store() if hybrid else None
@@ -218,6 +242,15 @@ class RAGPipeline:
         self.files = data["files"]
         return True
 
+    # The router, rebuilt whenever the indexed documents change. Built from the parents
+    # when there are any (they don't overlap), else from the chunks
+    def get_router(self) -> Router:
+        key = (len(self.store.chunks), tuple(sorted(self.files.items())))
+        if self._router is None or self._router_key != key:
+            self._router = Router(self.parents or self.store.chunks)
+            self._router_key = key
+        return self._router
+
     # Empty everything (used when the saved index no longer matches the folder)
     def reset(self) -> None:
         self.store.index.reset()
@@ -259,34 +292,35 @@ class RAGPipeline:
     # --- Answering ---
 
     # Run for every question. sources: only search these files (None = all)
-    def ask(self, question: str, k: int = 3, sources: list[str] | None = None) -> dict:
-        # 1. Optional query rewriting (only widens the search)
-        extra_queries, extra_passages = [], []
-        try:
-            if self.rewrite == "multi":
-                extra_queries = multi_query(question)
-            elif self.rewrite == "hyde":
-                extra_passages = [hyde(question)]
-        except RuntimeError:
-            # LLM unavailable: search with the original question only
-            pass
-
-        # 2. Retrieve
-        # Weak chunks are dropped: by RERANK_MIN, or MIN_SCORE if the reranker is off
-        chunks = self.retriever.retrieve(
-            question, k, MIN_SCORE, RERANK_MIN, extra_queries, extra_passages,
-            set(sources) if sources else None,
-        )
+    # history: earlier [(question, answer), ...] of this conversation, oldest first.
+    # It is used for one thing: turning a follow-up ("what about its dropout?") into a
+    # question that stands alone. Search and reranking never see the history itself
+    #
+    # Order of the steps (each optional step only runs when its flag is on):
+    #   memory -> rewrite -> [decompose -> per part: route -> retrieve (corrective)]
+    #   -> cut-off -> compress -> prompt -> LLM -> citation check
+    def ask(
+        self,
+        question: str,
+        k: int = cfg.TOP_K,
+        sources: list[str] | None = None,
+        history: list[tuple[str, str]] | None = None,
+    ) -> dict:
+        started = time.perf_counter()
+        calls_before = llm.calls
+        found = self.retrieve_context(question, k, sources, history)
+        question, chunks, trace = found["question"], found["chunks"], found["trace"]
+        retrieval_ms = found["stats"]["retrieval_ms"]
 
         # Nothing useful found, so don't call the LLM
         if not chunks:
-            return {
+            return self._finish({
                 "answer": "I don't know based on the given documents.",
                 "sources": [],
                 "retrieved": [],
                 "cited": False,
                 "context": [],
-            }
+            }, trace, question, started, calls_before, retrieval_ms, 0.0)
 
         # 3. Optional compression: keep only the sentences about the question
         if self.compress:
@@ -296,7 +330,9 @@ class RAGPipeline:
         prompt = build_prompt(question, chunks)
 
         # 5. Generate
+        generate_start = time.perf_counter()
         answer = generate(prompt)
+        generation_ms = 1000 * (time.perf_counter() - generate_start)
 
         # 6. Verify: remove citations that don't match a retrieved page
         answer, cited = check_citations(answer, chunks)
@@ -313,11 +349,122 @@ class RAGPipeline:
             sources_out = build_sources(pages, chunks, answer)
             retrieved = []
 
-        return {
+        return self._finish({
             "answer": answer,
             "sources": sources_out,
             "retrieved": retrieved,
             "cited": bool(cited),
             # The chunks the LLM read (for evaluation; the API doesn't send them)
             "context": chunks,
+        }, trace, question, started, calls_before, retrieval_ms, generation_ms)
+
+    # Steps 0-2 of ask(): everything up to the chunks the LLM would read, no answer.
+    # Returns {"question": the question searched, "chunks": [...] (after the cut-off),
+    #          "trace": [...], "stats": {"llm_calls", "retrieval_ms", "rerank_ms"}}
+    # Used by ask() and by the evaluations (to measure retrieval without generating)
+    def retrieve_context(
+        self,
+        question: str,
+        k: int = cfg.TOP_K,
+        sources: list[str] | None = None,
+        history: list[tuple[str, str]] | None = None,
+    ) -> dict:
+        started = time.perf_counter()
+        calls_before = llm.calls
+        self.retriever.rerank_ms = 0.0
+        asked = question
+        trace = []
+
+        # 0. Memory: a follow-up becomes a standalone question (others pass unchanged)
+        question, calls = rewrite_follow_up(question, history)
+        if history:
+            trace.append({"step": "memory", "rewritten": question != asked, "llm_calls": calls})
+
+        # 1. Optional query rewriting (only widens the search)
+        extra_queries, extra_passages = [], []
+        try:
+            if self.rewrite == "multi":
+                extra_queries = multi_query(question)
+            elif self.rewrite == "hyde":
+                extra_passages = [hyde(question)]
+        except RuntimeError:
+            # LLM unavailable: search with the original question only
+            pass
+
+        # 2. Retrieve
+        # Weak chunks are dropped: by RERANK_MIN, or MIN_SCORE if the reranker is off
+        allowed = set(sources) if sources else None
+
+        # Search the given files (None = all) for one question: (chunks, trace)
+        def search_in(text: str, count: int, files: set[str] | None):
+            if self.corrective:
+                return corrective_retrieve(self.retriever, text, count, MIN_SCORE, RERANK_MIN, files)
+            # Rewrites were made for the user's question, not for its parts
+            own = text == question
+            chunks = self.retriever.retrieve(
+                text, count, MIN_SCORE, RERANK_MIN,
+                extra_queries if own else None, extra_passages if own else None, files,
+            )
+            return chunks, [{"step": "retrieve", "chunks": len(chunks)}]
+
+        # Search for one question. Used once, or once per part when the question is
+        # decomposed. The router may narrow the search to one document, but only ever
+        # among the files the user allowed; if that finds nothing, the allowed files
+        # are searched again (never more than the user allowed)
+        def search(text: str, count: int):
+            routed = self.get_router().route(text, allowed) if self.routing else None
+            if not routed:
+                return search_in(text, count, allowed)
+            chunks, inner = search_in(text, count, routed)
+            steps = [{"step": "route", "documents": sorted(routed)}] + inner
+            if chunks:
+                return chunks, steps
+            chunks, more = search_in(text, count, allowed)
+            return chunks, steps + [{"step": "route-fallback", "documents": sorted(allowed) if allowed else "all"}] + more
+
+        if self.decompose:
+            chunks, steps = decompose_retrieve(question, search, k)
+        else:
+            chunks, steps = search(question, k)
+        trace += steps
+
+        return {
+            "question": question,
+            "chunks": chunks,
+            "trace": trace,
+            "stats": {
+                "llm_calls": llm.calls - calls_before,
+                # Everything before generation: memory, rewrites, searches, reranking
+                "retrieval_ms": 1000 * (time.perf_counter() - started),
+                "rerank_ms": self.retriever.rerank_ms,
+            },
         }
+
+    # Adds what every result carries (trace, the searched question, stats) and logs it
+    def _finish(self, result, trace, question, started, calls_before, retrieval_ms, generation_ms) -> dict:
+        stats = {
+            "llm_calls": llm.calls - calls_before,
+            "retrieval_ms": round(retrieval_ms, 1),
+            "rerank_ms": round(self.retriever.rerank_ms, 1),
+            "generation_ms": round(generation_ms, 1),
+            "total_ms": round(1000 * (time.perf_counter() - started), 1),
+        }
+        result.update(
+            # What ran, in order: memory, decompose, route, retrieve, retries, fallbacks
+            trace=trace,
+            # The question that was really searched (differs from the user's for follow-ups)
+            standalone_question=question,
+            stats=stats,
+        )
+        log.info("ask", extra={"fields": {
+            **stats,
+            "refused": not result["context"],
+            "chunks": len(result["context"]),
+            "cited": result["cited"],
+            "strategy": {
+                "corrective": self.corrective, "decompose": self.decompose,
+                "route": self.routing, "rewrite": self.rewrite, "compress": self.compress,
+            },
+            "steps": [s["step"] for s in trace],
+        }})
+        return result

@@ -1,3 +1,5 @@
+import time
+
 # Turn questions (and passages, for HyDE) into vectors
 from src.embeddings.embedding_model import embed_chunks, embed_query
 
@@ -9,11 +11,9 @@ from src.retrieval.bm25_store import BM25Store
 from src.retrieval.reranker import Reranker
 from src.retrieval.vector_store import VectorStore
 
-# RRF constant: bigger = lower ranks matter more (60 is the usual value)
-RRF_K = 60
-
-# How many candidates each search contributes before merging
-POOL = 20
+# RRF_K: bigger = lower ranks matter more (60 is the usual value)
+# POOL: how many candidates each search contributes before merging
+from config.settings import POOL, RRF_K  # noqa: E402
 
 
 # Reciprocal Rank Fusion: merges ranked lists using only the positions
@@ -42,6 +42,8 @@ class Retriever:
         self.bm25 = bm25
         self.reranker = reranker
         self.parents = parents
+        # Time spent in the cross-encoder, added up until reset (the pipeline resets it)
+        self.rerank_ms = 0.0
 
     # Question in, top k matching chunks out
     #
@@ -123,7 +125,9 @@ class Retriever:
         if self.reranker is not None:
             candidates = order[:POOL]
             texts = [search_text(self.store.chunks[position]) for position in candidates]
+            rerank_start = time.perf_counter()
             rerank_scores = dict(zip(candidates, self.reranker.score(question, texts)))
+            self.rerank_ms += 1000 * (time.perf_counter() - rerank_start)
             order = sorted(candidates, key=lambda position: rerank_scores[position], reverse=True)
 
         # 5. Take the first k chunks that are relevant enough

@@ -28,8 +28,11 @@ import faiss
 import numpy as np
 
 
+from config.settings import EMBEDDING_DIM
+
+
 class VectorStore:
-    def __init__(self, dim: int = 384):
+    def __init__(self, dim: int = EMBEDDING_DIM):
         # IP = inner product (dot product) = cosine similarity for normalized vectors
         self.index = faiss.IndexFlatIP(dim)
         # chunks[i] belongs to the vector at position i

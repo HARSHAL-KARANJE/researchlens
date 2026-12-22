@@ -1,5 +1,5 @@
 # Pydantic checks that requests and responses have the right shape
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # What the client sends to /ask
@@ -8,6 +8,17 @@ class AskRequest(BaseModel):
     k: int = Field(default=3, ge=1, le=10)  # how many chunks to retrieve
     # Only search these files, e.g. ["bert.pdf"] (leave out to search all)
     sources: list[str] | None = Field(default=None, max_length=50)
+    # Same id on every question of one conversation, so follow-ups work
+    # ("What about its dropout rate?"). Leave out for a single question
+    session_id: str | None = Field(default=None, min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+
+    # "   " is not a question
+    @field_validator("question")
+    @classmethod
+    def not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("question must not be blank")
+        return value.strip()
 
 
 # One supporting page, with the sentence as proof
@@ -25,6 +36,12 @@ class AskResponse(BaseModel):
     cited: bool  # True if the answer cites a real page itself
     sources: list[Source]
     retrieved: list[Source]  # found, but not cited
+    # The question that was really searched; differs from yours for a follow-up
+    standalone_question: str | None = None
+    # What ran (memory, decompose, route, retrieve, retries, fallbacks), in order
+    trace: list[dict] = []
+    # LLM calls and timings (ms) for this question
+    stats: dict | None = None
 
 
 # What /upload sends back
