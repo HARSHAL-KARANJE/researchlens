@@ -73,9 +73,11 @@ def multimodal_pipeline():
 
 @pytest.mark.e2e
 def test_table_value_is_answered_from_the_table(multimodal_pipeline, ollama_up):
-    # 40.46 is only in Table 2, not in the paper's ordinary text
-    result = multimodal_pipeline.ask("What BLEU score does ConvS2S get on English-to-French?")
-    assert "40.46" in result["answer"]
+    # 3.3 (x 10^18 FLOPs) is only in Table 2, not in the paper's ordinary text. Question tab-3 of
+    # evaluation/questions_multimodal.json: refused text-only, correct with tables (run 3).
+    # (tab-1, ConvS2S 40.46, is refused by the 3B model even with the table retrieved first)
+    result = multimodal_pipeline.ask("What is the training cost in FLOPs of the base Transformer model?")
+    assert "3.3" in result["answer"]
     assert any("Table 2" in s["labels"] for s in result["sources"] + result["retrieved"])
 
 

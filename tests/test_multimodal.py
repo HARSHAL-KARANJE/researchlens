@@ -307,10 +307,14 @@ def build(folder, **flags):
 
 
 def test_defaults_index_text_only_as_before(mm_papers):
+    # Default: OCR on, tables and figures off. Text PDFs give exactly the Phase 3 chunks
     pipeline = build(mm_papers)
-    assert not pipeline.multimodal
-    assert all("kind" not in c for c in pipeline.store.chunks)
-    assert "multimodal" not in pipeline.settings()
+    assert pipeline.ocr and not pipeline.tables and not pipeline.figures
+    assert all("kind" not in c and "ocr" not in c for c in pipeline.store.chunks)
+    assert pipeline.settings()["multimodal"] == {"tables": False, "figures": False, "ocr": True}
+    plain = build(mm_papers, ocr=False)
+    assert "multimodal" not in plain.settings()
+    assert [c["text"] for c in plain.store.chunks] == [c["text"] for c in pipeline.store.chunks]
 
 
 def test_tables_on_adds_table_chunks_and_finds_a_table_value(mm_papers):
@@ -368,7 +372,7 @@ def test_scanned_pdf_without_ocr_is_refused_with_a_hint(tmp_path):
     from src.pipeline.rag_pipeline import RAGPipeline
     scan = scanned_pdf(tmp_path / "s.pdf")
     with pytest.raises(ValueError, match="RESEARCHLENS_OCR"):
-        RAGPipeline().add_pdf(str(scan))
+        RAGPipeline(ocr=False).add_pdf(str(scan))
 
 
 def test_scanned_pdf_with_ocr_can_be_searched(tmp_path, monkeypatch):
