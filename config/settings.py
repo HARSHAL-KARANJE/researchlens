@@ -75,6 +75,17 @@ MEMORY_USE_TURNS = _env("MEMORY_USE_TURNS", 2)          # read by the rewriter
 MEMORY_MAX_SESSIONS = _env("MEMORY_MAX_SESSIONS", 100)  # least recently used dropped beyond this
 MEMORY_ANSWER_CHARS = _env("MEMORY_ANSWER_CHARS", 1000) # stored per answer
 
+# --- Phase 4: multimodal ingestion (see evaluation/multimodal_results.md) ---
+# Changing any of these rebuilds the saved index on the next start
+TABLES = _env("TABLES", False)          # index each table as Markdown with its caption
+FIGURES = _env("FIGURES", False)        # index each figure's caption and the words inside it
+OCR = _env("OCR", False)                # read scanned pages (and figure images) with local OCR
+# Resolution pages are rendered at for OCR. 100, not higher: at 150-200 dpi the OCR model
+# drops most spaces between words (word accuracy ~55% vs 79-98% at 100 dpi, characters
+# ~99% either way), and it is not faster. Measured in evaluation/multimodal_results.md
+OCR_DPI = _env("OCR_DPI", 100)
+OCR_MIN_CHARS = _env("OCR_MIN_CHARS", 50)  # a page with less text than this (and an image) is OCR'd
+
 # --- Storage and API ---
 INDEX_DIR = _env("INDEX_DIR", "data/indexes")
 RAW_DIR = _env("RAW_DIR", "data/raw")

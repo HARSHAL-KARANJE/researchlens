@@ -7,3 +7,4 @@ rank-bm25==0.2.2              # BM25 keyword search (hybrid retrieval)
 fastapi==0.168.3              # REST API framework
 uvicorn==0.58.0               # runs the FastAPI server
 python-multipart==0.0.36      # needed by FastAPI for PDF uploads
+rapidocr-onnxruntime==1.4.4   # local OCR for scanned pages and figure images (Phase 4)

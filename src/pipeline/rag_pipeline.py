@@ -16,6 +16,7 @@ from src.agent.router import Router
 
 # Ingestion: PDF -> clean chunks
 from src.ingestion.chunking import chunk_pages, chunk_parent_child, search_text
+from src.ingestion.multimodal import item_chunks, load_pdf_multimodal
 from src.ingestion.pdf_loader import load_pdf
 from src.ingestion.preprocessing import clean_text
 from src.ingestion.sections import split_sections
@@ -108,12 +109,22 @@ def build_sources(pairs: list[tuple], chunks: list[dict], answer: str = "") -> l
     for source, page in pairs:
         # All retrieved chunks from this page, best first
         on_page = [c for c in chunks if (c["source"], c["page"]) == (source, page)]
+        # A table is quoted by its best row, not by "sentences" cut out of Markdown
+        texts = []
+        for c in on_page:
+            if c.get("kind") == "table":
+                texts += [line for line in c["text"].splitlines() if line.startswith("|") and "---" not in line]
+            else:
+                texts.append(c["text"])
+        labels = list(dict.fromkeys(c["label"] for c in on_page if c.get("label")))
         sources.append({
             "source": source,
             "page": page,
-            "quote": best_sentence(answer, [c["text"] for c in on_page]),
+            "quote": best_sentence(answer, texts),
             "score": on_page[0]["score"],
             "section": on_page[0].get("section") or None,
+            # Tables / figures among the evidence on this page, e.g. ["Table 2"]
+            "labels": labels,
         })
     return sources
 
@@ -128,6 +139,10 @@ class RAGPipeline:
     # corrective=True:   rewrite and search again, but only when the first search looks weak
     # decompose=True:    split a many-part question, search each part, combine the evidence
     # route=True:        search only the document a question is about (falls back to all)
+    # Phase 4, multimodal ingestion (changes what is indexed, so the index is rebuilt):
+    # tables=True:       also index every table as Markdown with its caption
+    # figures=True:      also index every figure's caption and the words inside it
+    # ocr=True:          read scanned pages (and the words in figure images) with local OCR
     # Defaults chosen from evaluation/results.md and evaluation/answer_results.md
     def __init__(
         self,
@@ -140,11 +155,17 @@ class RAGPipeline:
         corrective: bool = cfg.CORRECTIVE,
         decompose: bool = cfg.DECOMPOSE,
         route: bool = cfg.ROUTE,
+        tables: bool = cfg.TABLES,
+        figures: bool = cfg.FIGURES,
+        ocr: bool = cfg.OCR,
     ):
         if rewrite not in (None, "multi", "hyde"):
             raise ValueError("rewrite must be None, 'multi' or 'hyde'")
         if corrective and not rerank:
             raise ValueError("corrective retrieval needs rerank=True")
+        self.tables = tables
+        self.figures = figures
+        self.ocr = ocr
         self.corrective = corrective
         self.decompose = decompose
         self.routing = route
@@ -163,27 +184,60 @@ class RAGPipeline:
         self.files = {}
         self.retriever = Retriever(self.store, self.bm25, self.reranker, self.parents)
 
+    @property
+    def multimodal(self) -> bool:
+        return self.tables or self.figures or self.ocr
+
     # Run once per PDF. Returns how many chunks were added
     def add_pdf(self, path: str) -> int:
-        # 1. Read
-        pages = load_pdf(path)
+        # 1. Read (with the multimodal parts: tables, figures, OCR of scanned pages)
+        items = []
+        if self.multimodal:
+            try:
+                pages, items = load_pdf_multimodal(path, self.tables, self.figures, self.ocr)
+            except RuntimeError as e:
+                # The OCR model is missing: index without OCR rather than not at all
+                log.warning("ocr unavailable", extra={"fields": {"error": str(e)}})
+                pages, items = load_pdf_multimodal(path, self.tables, self.figures, False)
+            # Mark only the pages that were OCR'd, so other chunks look as before
+            for page in pages:
+                if not page["ocr"]:
+                    del page["ocr"]
+        else:
+            pages = load_pdf(path)
 
         # 2. Split at section headings (needs the raw line breaks), then clean
         if self.sections:
             pages = split_sections(pages)
+        size = cfg.PARENT_SIZE if self.parents is not None else cfg.CHUNK_SIZE
+        item_pages = [
+            chunk for item in items
+            for chunk in item_chunks(item, self._section_of(item, pages) if self.sections else "", size)
+        ]
         for page in pages:
             page["text"] = clean_text(page["text"])
+        pages = [p for p in pages if p["text"]]
 
         # 3. Chunk (parent-child: the children are what gets searched)
         if self.parents is not None:
             parents, chunks = chunk_parent_child(pages)
+            # A table or figure is a parent of its own (its Markdown kept whole), and its
+            # children are cut from it like from any parent
+            for item in item_pages:
+                parent_id = len(parents)
+                parents.append(item)
+                for child in chunk_pages([item], cfg.CHILD_SIZE, cfg.CHILD_OVERLAP):
+                    child["parent_id"] = parent_id
+                    chunks.append(child)
             # parent_id counts from 0 for each PDF; shift it past the parents already stored
             for chunk in chunks:
                 chunk["parent_id"] += len(self.parents)
         else:
-            parents, chunks = [], chunk_pages(pages)
+            # Tables and figures are already cut to CHUNK_SIZE, in whole rows
+            parents, chunks = [], chunk_pages(pages) + item_pages
         if not chunks:
-            raise ValueError(f"No text found in {path}. Is it a scanned PDF?")
+            hint = "" if self.ocr else " Is it a scanned PDF? Turn on OCR (RESEARCHLENS_OCR=true)."
+            raise ValueError(f"No text found in {path}.{hint}")
 
         # 4. Embed (with the section title, if any) and store
         vectors = embed_chunks([search_text(chunk) for chunk in chunks])
@@ -198,16 +252,33 @@ class RAGPipeline:
         self.files[Path(path).name] = fingerprint(path)
         return len(chunks)
 
+    # The section a table or figure belongs to: the segment of its page whose text
+    # contains its caption, else the section the page starts in
+    @staticmethod
+    def _section_of(item: dict, segments: list[dict]) -> str:
+        on_page = [s for s in segments if s["source"] == item["source"] and s["page"] == item["page"]]
+        if not on_page:
+            return ""
+        start = " ".join(item.get("caption", "").split()[:6])
+        for segment in on_page:
+            if start and start in " ".join(segment["text"].split()):
+                return segment.get("section", "")
+        return on_page[0].get("section", "")
+
     # --- Saving the index, so a restart doesn't re-embed every PDF ---
 
     # A saved index only fits a pipeline built the same way
     def settings(self) -> dict:
-        return {
+        settings = {
             "format": INDEX_FORMAT,
             "embedding_model": EMBEDDING_MODEL,
             "parent_child": self.parents is not None,
             "sections": self.sections,
         }
+        # Only when used, so an index saved before Phase 4 still loads with the defaults
+        if self.multimodal:
+            settings["multimodal"] = {"tables": self.tables, "figures": self.figures, "ocr": self.ocr}
+        return settings
 
     def save(self, folder: str = INDEX_DIR) -> None:
         path = Path(folder)

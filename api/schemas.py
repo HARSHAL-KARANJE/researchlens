@@ -28,6 +28,7 @@ class Source(BaseModel):
     quote: str
     score: float
     section: str | None = None  # e.g. "3.2 Attention", if the PDF has headings
+    labels: list[str] = []      # tables / figures among the evidence, e.g. ["Table 2"] (Phase 4)
 
 
 # What /ask sends back

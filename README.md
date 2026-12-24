@@ -212,7 +212,9 @@ PDFs are not stored in Git (`data/raw/*` is ignored), so add your own:
 copy "C:\path\to\your\paper.pdf" data\raw\sample.pdf
 ```
 
-Use PDFs with selectable text. Scanned PDFs need OCR, which is not built yet.
+PDFs with selectable text work as they are. A scanned PDF (pages that are pictures) needs
+OCR: start with `$env:RESEARCHLENS_OCR = "true"`. It runs locally but is slow on a CPU:
+about 10-20 s per page (measured on this laptop), so a 15-page scan takes a few minutes once.
 
 ## Running the project
 
@@ -482,6 +484,12 @@ $env:RESEARCHLENS_CORRECTIVE = "true"      # turn a Phase 3 feature on for the A
 | `corrective` | `False` (`RESEARCHLENS_CORRECTIVE`) | Phase 3: rewrite and search again only when the first search looks weak |
 | `decompose` | `False` (`RESEARCHLENS_DECOMPOSE`) | Phase 3: split many-part questions, search each part, combine the evidence |
 | `route` | `False` (`RESEARCHLENS_ROUTE`) | Phase 3: search only the paper a question is clearly about |
+| `tables` | `False` (`RESEARCHLENS_TABLES`) | Phase 4: also index every table as Markdown with its caption |
+| `figures` | `False` (`RESEARCHLENS_FIGURES`) | Phase 4: also index every figure's caption and the words inside it |
+| `ocr` | `False` (`RESEARCHLENS_OCR`) | Phase 4: read scanned pages and the words in figure images with local OCR |
+
+Changing a Phase 4 switch changes what is indexed, so the saved index is rebuilt on the
+next start (once).
 
 Memory has no switch: it is used whenever a `history` (CLI) or `session_id` (API) is given.
 The defaults are what the evaluation supported (see [Phase 3 results](#phase-3-agentic-features)).
@@ -504,6 +512,7 @@ The defaults are what the evaluation supported (see [Phase 3 results](#phase-3-a
 | `ROUTER_MIN_SIMILARITY` / `ROUTER_MARGIN` | `0.65` / `0.03` | A paper is chosen only if this similar and this far ahead (0.45 routed wrongly 2 times in 19) |
 | `MEMORY_MAX_TURNS` / `MEMORY_USE_TURNS` / `MEMORY_MAX_SESSIONS` | `4` / `2` / `100` | Turns kept, turns read by the rewriter, sessions kept |
 | `INDEX_DIR` / `RAW_DIR` / `MAX_UPLOAD_MB` | `data/indexes` / `data/raw` / `50` | Storage and upload limit |
+| `OCR_DPI` / `OCR_MIN_CHARS` | `150` / `50` | Page resolution for OCR; a page with less text than this and an image is OCR'd |
 | `LOG_LEVEL` / `LOG_CONTENT` | `INFO` / `false` | Logging; content logging is off by default |
 
 The saved index is rebuilt automatically when a PDF changes or the chunking settings change.
@@ -523,6 +532,7 @@ Every module has a small self-test at the bottom. Run from the project root:
 | Module | Command | Expected |
 |---|---|---|
 | PDF loader | `python -X utf8 src/ingestion/pdf_loader.py` | Page count and the first page |
+| Multimodal | `python -X utf8 -m src.ingestion.multimodal data/raw/eval/attention.pdf` | Every table (Markdown) and figure found in a paper |
 | Preprocessing | `python -X utf8 src/ingestion/preprocessing.py` | A cleaned sentence |
 | Sections | `python -X utf8 -m src.ingestion.sections` | Segments with their section, a table row ignored |
 | Chunking | `python -X utf8 src/ingestion/chunking.py` | Overlapping chunks, then parents with their children |
@@ -565,6 +575,7 @@ python -X utf8 evaluation/evaluate_corrective.py     # corrective on vs off -> c
 python -X utf8 evaluation/evaluate_decompose.py      # two-part questions -> decompose_results.md
 python -X utf8 evaluation/evaluate_routing.py        # routing accuracy -> routing_results.md
 python -X utf8 evaluation/evaluate_memory.py         # follow-up questions -> memory_results.md
+python -X utf8 evaluation/evaluate_multimodal.py     # Phase 4: tables, figures, OCR -> multimodal_results.md
 ```
 
 `evaluate_answers.py` saves every answer and resumes after an interruption. It stores a
@@ -595,7 +606,8 @@ researchlens/
 │   │   ├── pdf_loader.py
 │   │   ├── sections.py
 │   │   ├── preprocessing.py
-│   │   └── chunking.py
+│   │   ├── chunking.py
+│   │   └── multimodal.py      # Phase 4: tables, figures, OCR
 │   ├── embeddings/
 │   │   ├── __init__.py
 │   │   └── embedding_model.py
@@ -638,6 +650,8 @@ researchlens/
 │   ├── questions.json             # 68 questions
 │   ├── questions_multi.json       # 10 two-part questions (decomposition)
 │   ├── questions_followup.json    # 9 follow-ups + 3 controls (memory)
+│   ├── questions_multimodal.json  # 23 table + 6 figure questions (Phase 4)
+│   ├── evaluate_multimodal.py     # Phase 4 ablation + OCR on scans -> multimodal_results.md
 │   ├── common.py                  # shared corpus, metrics, LLM cache
 │   ├── evaluate.py                # Phase 2 retrieval -> results.md
 │   ├── evaluate_answers.py        # answers -> answer_results.md
@@ -672,7 +686,8 @@ The core RAG engine, independent of the API and the user interface.
 | ingestion/pdf_loader.py | Reads a PDF and returns text per page with page number and filename |
 | ingestion/preprocessing.py | Fixes ligatures (`ﬁ` to `fi`), line breaks and extra whitespace |
 | ingestion/sections.py | Finds section headings (`3.2 Attention`) and splits pages there |
-| ingestion/chunking.py | Sliding-window chunks; parent-child chunks; `search_text()` = section title + text |
+| ingestion/chunking.py | Sliding-window chunks; parent-child chunks; `search_text()` = section title (or a table's caption and columns) + text |
+| ingestion/multimodal.py | Phase 4: tables rebuilt from word positions into Markdown with their caption; figures as caption + the words inside (OCR for images); OCR of scanned pages (RapidOCR, local) |
 | embeddings/embedding_model.py | Loads bge once; `embed_chunks()` for text, `embed_query()` for questions |
 | retrieval/vector_store.py | FAISS index plus the chunk list; add, rank, save, load |
 | retrieval/bm25_store.py | BM25 keyword index over the same chunks, in the same order |
@@ -736,14 +751,21 @@ All `__init__.py` files make the folders regular Python packages.
 | `UnicodeEncodeError` in the terminal | Run with `python -X utf8 ...` |
 | `No module named 'src'` | Run commands from the project root, and use `-m` for `src.retrieval.retriever` |
 | `/upload` returns 400 for a real PDF | The file does not start with `%PDF`, or does not end with `.pdf` |
-| `/upload` returns 422 | The PDF can't be opened, or has no extractable text (scanned); nothing is saved |
+| `/upload` returns 422 | The PDF can't be opened, or has no extractable text (scanned) and OCR is off; nothing is saved |
+| `OCR needs the rapidocr_onnxruntime package` in the log | `python -m pip install -r requirements.txt`. Without it, text PDFs are still indexed and scanned pages are skipped |
+| A table's numbers are in the wrong columns | Tables are rebuilt from the positions of their words. Tables without ruling lines, or two tables side by side, can still come out misaligned; check with `python -X utf8 -m src.ingestion.multimodal your.pdf` |
 | A follow-up question is answered as if it were new | Send the same `session_id` each time; history is in memory and is lost when the server restarts |
 | "I don't know" for a question that should work | The reranker scored every candidate below `RERANK_MIN`, or the PDF has no extractable text (scanned) |
 | Old results after changing chunking code | The saved index only rebuilds when a PDF or a setting changes. Delete `data/indexes/*` (keep `.gitkeep`) to force a rebuild |
 
 ## Known limitations
 
-- **Scanned PDFs are not supported** (no OCR), and tables are read as plain text.
+- **Tables and scans need a switch** (`tables`, `ocr`), and are only as good as their
+  extraction: table detection misses some tables (rules-free, side-by-side), and OCR
+  sometimes drops spaces ("connectedlayers"). Tables on a scanned page are read as text.
+- **Images are not understood.** A figure is found by its caption and the words inside
+  it; what a plot *shows* (a curve going up) is not read. A local vision model would be
+  needed, and is too slow on a CPU.
 - **Section detection uses numbered headings** (`3.2 Title`). Lettered appendix
   headings (`A.1`) and unnumbered papers fall back to page-based chunks.
 - **Citations prove origin, not truth.** The model can still state something the
