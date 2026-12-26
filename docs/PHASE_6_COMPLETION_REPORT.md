@@ -236,9 +236,6 @@ Details are in `docs/security.md`.
 - **Secrets:** the scan of all 129 untracked files found no secrets, PDFs, database files,
   weights or indexes. `.env.example` has placeholders only.
 
-**Reminder:** a Supabase database password was pasted earlier in this project's conversations.
-It is in no file. Please reset it in the Supabase dashboard.
-
 ## 12. Docker readiness
 
 The images, compose file (core plus minio / monitoring / ollama profiles, volumes,
