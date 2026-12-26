@@ -59,7 +59,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements-dev.txt
-      - run: python -m pytest tests -q --cov=src --cov=api --cov-report=term --cov-report=xml
+      - run: python -m pytest tests -o addopts="" -q -rs --cov=src --cov=api --cov-report=term --cov-report=xml
       - uses: actions/upload-artifact@v4
         with: { name: coverage, path: coverage.xml }
 
@@ -105,7 +105,7 @@ jobs:
         run: |
           for i in $(seq 60); do curl -s -o /dev/null http://localhost:6333/readyz && curl -s -o /dev/null http://localhost:9000/ && break; sleep 1; done
           curl -s http://localhost:6333/readyz; echo; curl -s -o /dev/null -w "s3 HTTP %{http_code}\n" http://localhost:9000/
-      - run: python -m pytest tests -q -m integration --integration -rs
+      - run: python -m pytest tests -o addopts="" -q -m integration --integration -rs
 
   frontend:
     runs-on: ubuntu-latest
