@@ -31,8 +31,9 @@ class BM25Store:
     # Add chunks (in the same order as the VectorStore)
     def add(self, chunks: list[dict]) -> None:
         self.chunks.extend(chunks)
-        # BM25 can't add one by one, so rebuild the index over all chunks
-        self.index = BM25Okapi([tokenize(search_text(c)) for c in self.chunks])
+        # BM25 can't add one by one, so rebuild the index over all chunks.
+        # No chunks (an empty saved index): no index; rank_bm25 divides by the corpus size
+        self.index = BM25Okapi([tokenize(search_text(c)) for c in self.chunks]) if self.chunks else None
 
     # Positions of the best keyword matches, best first
     def search(self, question: str, k: int = 20) -> list[int]:
