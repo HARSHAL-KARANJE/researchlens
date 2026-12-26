@@ -31,6 +31,7 @@ OLLAMA_URL = _env("OLLAMA_URL", "http://localhost:11434/api/generate")
 LLM_TEMPERATURE = _env("LLM_TEMPERATURE", 0.1)
 LLM_NUM_CTX = _env("LLM_NUM_CTX", 4096)     # tokens the model can see
 LLM_TIMEOUT = _env("LLM_TIMEOUT", 300)      # seconds; a laptop CPU can be slow
+LLM_SCHEMA_MAX_TOKENS = _env("LLM_SCHEMA_MAX_TOKENS", 1200)  # output cap for structured (JSON) calls
 
 # --- Chunking ---
 CHUNK_SIZE = _env("CHUNK_SIZE", 200)        # fixed chunks (parent_child=False)
@@ -85,6 +86,22 @@ OCR = _env("OCR", False)                # read scanned pages (and figure images)
 # ~99% either way), and it is not faster. Measured in evaluation/multimodal_results.md
 OCR_DPI = _env("OCR_DPI", 100)
 OCR_MIN_CHARS = _env("OCR_MIN_CHARS", 50)  # a page with less text than this (and an image) is OCR'd
+
+# --- Phase 5: research mode (opt-in: only the /research routes and src.research.cli use it) ---
+RESEARCH_DIR = _env("RESEARCH_DIR", "data/research")      # extraction cache, knowledge base, local graph
+RESEARCH_EXTRACTOR = _env("RESEARCH_EXTRACTOR", "llm")    # "llm" (local model, JSON schema) or "rules"
+EXTRACT_MAX_RETRIES = _env("EXTRACT_MAX_RETRIES", 2)      # extra attempts after malformed JSON
+EXTRACT_MAX_UNITS = _env("EXTRACT_MAX_UNITS", 0)          # parents extracted per document (0 = all)
+GRAPH_BACKEND = _env("GRAPH_BACKEND", "local")            # "local" (JSON file), "neo4j" or "none"
+GRAPH_MAX_DEPTH = _env("GRAPH_MAX_DEPTH", 2)              # relationships followed from a question's entities
+NEO4J_URI = _env("NEO4J_URI", "bolt://localhost:7687")
+NEO4J_USER = _env("NEO4J_USER", "neo4j")
+NEO4J_PASSWORD = _env("NEO4J_PASSWORD", "")               # never in code: set RESEARCHLENS_NEO4J_PASSWORD
+NEO4J_DATABASE = _env("NEO4J_DATABASE", "neo4j")
+RESEARCH_MAX_HOPS = _env("RESEARCH_MAX_HOPS", 3)
+RESEARCH_MAX_RETRIES = _env("RESEARCH_MAX_RETRIES", 1)    # per hop, with another query (e.g. an alias)
+RESEARCH_MAX_CONTEXT = _env("RESEARCH_MAX_CONTEXT", 6)    # passages kept across all hops
+RESEARCH_TIME_BUDGET_S = _env("RESEARCH_TIME_BUDGET_S", 180.0)
 
 # --- Storage and API ---
 INDEX_DIR = _env("INDEX_DIR", "data/indexes")

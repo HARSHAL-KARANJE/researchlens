@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 
+from api.research_routes import router as research_router
 from api.routes import RAW_DIR, router
 from src.agent.memory import Sessions
 from src.pipeline.rag_pipeline import INDEX_DIR, RAGPipeline
@@ -26,11 +27,15 @@ async def lifespan(app: FastAPI):
     app.state.pipeline = pipeline
     # Chat history of each session (for follow-up questions)
     app.state.sessions = Sessions()
+    # Research mode is created on first use (api/research_routes.py)
+    app.state.research = None
     yield
 
 
 app = FastAPI(title="ResearchLens", lifespan=lifespan)
 app.include_router(router)
+# Research mode (Phase 5): opt-in, only runs when /research/* is called
+app.include_router(research_router)
 
 
 # Every request gets an id: it appears in every log line and in the X-Request-ID header

@@ -1,0 +1,3 @@
+# Optional: the Neo4j graph backend for research mode (Phase 5).
+# Without it research mode uses the local JSON graph, or none.
+neo4j==6.4.1

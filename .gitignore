@@ -59,3 +59,6 @@ logs/
 # Operating system
 .DS_Store
 Thumbs.db
+# Research mode: extracted facts, local graph, generated reports
+data/research/*
+!data/research/.gitkeep
