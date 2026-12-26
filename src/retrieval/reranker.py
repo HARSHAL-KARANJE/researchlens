@@ -8,17 +8,20 @@ from config.settings import RERANKER_MODEL
 
 MODEL_NAME = RERANKER_MODEL
 
+# One loaded model per name for the whole process. A Reranker is cheap to create (the
+# multi-user API builds one view per user), the model behind it is loaded once
+_MODELS: dict[str, CrossEncoder] = {}
+
 
 class Reranker:
     def __init__(self, model_name: str = MODEL_NAME):
         self.model_name = model_name
-        # Loaded on first use, so starting the app stays fast
-        self._model = None
 
+    # Loaded on first use, so starting the app stays fast
     def _load(self) -> CrossEncoder:
-        if self._model is None:
-            self._model = CrossEncoder(self.model_name)
-        return self._model
+        if self.model_name not in _MODELS:
+            _MODELS[self.model_name] = CrossEncoder(self.model_name)
+        return _MODELS[self.model_name]
 
     # One relevance score per chunk, between 0 and 1 (higher = answers the question)
     def score(self, question: str, texts: list[str]) -> list[float]:

@@ -34,10 +34,10 @@ from src.retrieval.vector_store import VectorStore
 from src.generation.compressor import compress, split_sentences
 from src.generation import llm
 from src.generation.llm import generate
+from src.generation.prompt_builder import build_prompt
 from src.utils.logger import get_logger
 
 log = get_logger("pipeline")
-from src.generation.prompt_builder import build_prompt
 
 
 # Reranker off: chunks with a vector similarity below this are dropped (tuned on sample.pdf)
@@ -190,6 +190,31 @@ class RAGPipeline:
 
     # Run once per PDF. Returns how many chunks were added
     def add_pdf(self, path: str) -> int:
+        parents, chunks = self.extract(path)
+
+        # Parent-child: parent_id counts from 0 for each PDF; shift it past the parents stored
+        if self.parents is not None:
+            for chunk in chunks:
+                chunk["parent_id"] += len(self.parents)
+
+        # 4. Embed (with the section title, if any) and store
+        vectors = embed_chunks([search_text(chunk) for chunk in chunks])
+        self.store.add(vectors, chunks)
+        if self.parents is not None:
+            self.parents.extend(parents)
+
+        # Same chunks, same order, so positions match in both stores
+        if self.bm25 is not None:
+            self.bm25.add(chunks)
+
+        self.files[Path(path).name] = fingerprint(path)
+        return len(chunks)
+
+    # Steps 1-3 of add_pdf (read, split into sections, chunk), without embedding or storing.
+    # Returns (parents, chunks); a chunk's parent_id is the position of its parent in this
+    # PDF's parents (from 0). Used by add_pdf and by the multi-user ingestion worker
+    # (src/services/ingestion.py), so both index a PDF in exactly the same way
+    def extract(self, path: str) -> tuple[list[dict], list[dict]]:
         # 1. Read (with the multimodal parts: tables, figures, OCR of scanned pages)
         items = []
         if self.multimodal:
@@ -229,28 +254,13 @@ class RAGPipeline:
                 for child in chunk_pages([item], cfg.CHILD_SIZE, cfg.CHILD_OVERLAP):
                     child["parent_id"] = parent_id
                     chunks.append(child)
-            # parent_id counts from 0 for each PDF; shift it past the parents already stored
-            for chunk in chunks:
-                chunk["parent_id"] += len(self.parents)
         else:
             # Tables and figures are already cut to CHUNK_SIZE, in whole rows
             parents, chunks = [], chunk_pages(pages) + item_pages
         if not chunks:
             hint = "" if self.ocr else " Is it a scanned PDF? Turn on OCR (RESEARCHLENS_OCR=true)."
             raise ValueError(f"No text found in {path}.{hint}")
-
-        # 4. Embed (with the section title, if any) and store
-        vectors = embed_chunks([search_text(chunk) for chunk in chunks])
-        self.store.add(vectors, chunks)
-        if self.parents is not None:
-            self.parents.extend(parents)
-
-        # Same chunks, same order, so positions match in both stores
-        if self.bm25 is not None:
-            self.bm25.add(chunks)
-
-        self.files[Path(path).name] = fingerprint(path)
-        return len(chunks)
+        return parents, chunks
 
     # The section a table or figure belongs to: the segment of its page whose text
     # contains its caption, else the section the page starts in
