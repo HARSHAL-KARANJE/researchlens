@@ -105,6 +105,9 @@ RESEARCH_MAX_HOPS = _env("RESEARCH_MAX_HOPS", 3)
 RESEARCH_MAX_RETRIES = _env("RESEARCH_MAX_RETRIES", 1)    # per hop, with another query (e.g. an alias)
 RESEARCH_MAX_CONTEXT = _env("RESEARCH_MAX_CONTEXT", 6)    # passages kept across all hops
 RESEARCH_TIME_BUDGET_S = _env("RESEARCH_TIME_BUDGET_S", 180.0)
+# The extractor research mode uses in the multi-user web app (Phase 6). "rules" is fast and
+# deterministic; "llm" is better on real papers but takes about a minute per passage on a CPU
+RESEARCH_WEB_EXTRACTOR = _env("RESEARCH_WEB_EXTRACTOR", "rules")
 
 # --- Storage and API ---
 INDEX_DIR = _env("INDEX_DIR", "data/indexes")
@@ -115,3 +118,84 @@ MAX_UPLOAD_MB = _env("MAX_UPLOAD_MB", 50)
 LOG_LEVEL = _env("LOG_LEVEL", "INFO")
 # Off by default: questions and document text are not written to logs
 LOG_CONTENT = _env("LOG_CONTENT", False)
+
+# --- Phase 6: production platform (multi-user API under /api/v1) ---
+# Every value is environment-driven; secrets have NO default that would work in production.
+ENVIRONMENT = _env("ENVIRONMENT", "development")          # development | test | production
+# The single-user Phase 1-5 routes (/ask, /upload, /research/*) have no login. They stay on for
+# local use and the existing tests; docker-compose and production turn them off.
+LEGACY_API = _env("LEGACY_API", True)
+
+# Relational database (SQLAlchemy URL). SQLite for a laptop, PostgreSQL in Docker / production
+DATABASE_URL = _env("DATABASE_URL", "sqlite:///data/app/researchlens.db")
+DB_POOL_SIZE = _env("DB_POOL_SIZE", 5)
+DB_ECHO = _env("DB_ECHO", False)
+DB_MIGRATE_ON_START = _env("DB_MIGRATE_ON_START", True)   # run Alembic upgrade head at startup
+
+# Authentication (JWT). JWT_SECRET must be set in production (the app refuses to start)
+JWT_SECRET = _env("JWT_SECRET", "")
+JWT_ALGORITHM = _env("JWT_ALGORITHM", "HS256")
+ACCESS_TOKEN_MINUTES = _env("ACCESS_TOKEN_MINUTES", 15)
+REFRESH_TOKEN_DAYS = _env("REFRESH_TOKEN_DAYS", 7)
+COOKIE_SECURE = _env("COOKIE_SECURE", False)               # true behind HTTPS
+ALLOW_REGISTRATION = _env("ALLOW_REGISTRATION", True)
+PASSWORD_MIN_LENGTH = _env("PASSWORD_MIN_LENGTH", 10)
+# Optional OAuth / OpenID Connect login (any provider with a discovery document)
+OIDC_ISSUER = _env("OIDC_ISSUER", "")                      # e.g. https://accounts.google.com
+OIDC_CLIENT_ID = _env("OIDC_CLIENT_ID", "")
+OIDC_CLIENT_SECRET = _env("OIDC_CLIENT_SECRET", "")
+OIDC_PROVIDER_NAME = _env("OIDC_PROVIDER_NAME", "oidc")
+PUBLIC_URL = _env("PUBLIC_URL", "http://localhost:8080")   # where the frontend is served
+CORS_ORIGINS = _env("CORS_ORIGINS", "http://localhost:5173")  # comma-separated, for the Vite dev server
+
+# Vector database: "faiss" (local files, one process) or "qdrant" (server or embedded)
+VECTOR_BACKEND = _env("VECTOR_BACKEND", "faiss")
+VECTOR_DIR = _env("VECTOR_DIR", "data/vectors")            # FAISS files, or embedded Qdrant
+QDRANT_URL = _env("QDRANT_URL", "")                        # empty = embedded Qdrant in VECTOR_DIR/qdrant
+QDRANT_API_KEY = _env("QDRANT_API_KEY", "")
+QDRANT_COLLECTION = _env("QDRANT_COLLECTION", "researchlens_chunks")
+QDRANT_EXACT = _env("QDRANT_EXACT", True)                  # exact search (same results as FAISS flat)
+
+# Object storage: "local" (a folder) or "s3" (MinIO / Amazon S3 / any S3-compatible store)
+STORAGE_BACKEND = _env("STORAGE_BACKEND", "local")
+STORAGE_DIR = _env("STORAGE_DIR", "data/objects")
+S3_ENDPOINT_URL = _env("S3_ENDPOINT_URL", "")              # http://minio:9000 for MinIO; empty for AWS
+S3_BUCKET = _env("S3_BUCKET", "researchlens")
+S3_REGION = _env("S3_REGION", "us-east-1")
+S3_ACCESS_KEY = _env("S3_ACCESS_KEY", "")
+S3_SECRET_KEY = _env("S3_SECRET_KEY", "")
+
+# Redis: cache, rate limits and the Celery broker. Empty = in-process fallbacks (one process only)
+REDIS_URL = _env("REDIS_URL", "")
+CACHE_ENABLED = _env("CACHE_ENABLED", True)
+CACHE_TTL_S = _env("CACHE_TTL_S", 3600)
+EMBED_CACHE_TTL_S = _env("EMBED_CACHE_TTL_S", 86400)
+
+# Rate limits: "name:requests/seconds", comma-separated. Per user when logged in, else per IP
+RATE_LIMITS = _env("RATE_LIMITS", "auth:10/60,ask:30/60,upload:20/3600,search:60/60")
+RATE_LIMIT_ENABLED = _env("RATE_LIMIT_ENABLED", True)
+TRUSTED_PROXIES = _env("TRUSTED_PROXIES", "127.0.0.1")     # whose X-Forwarded-For is believed
+
+# Background processing: "inline" (a thread in the API process) or "celery" (separate workers)
+INGEST_MODE = _env("INGEST_MODE", "inline")
+CELERY_BROKER_URL = _env("CELERY_BROKER_URL", "")          # default: REDIS_URL
+CELERY_TASK_TIME_LIMIT = _env("CELERY_TASK_TIME_LIMIT", 1800)
+CELERY_MAX_RETRIES = _env("CELERY_MAX_RETRIES", 3)
+
+# Concurrency: models are loaded once per process; these cap simultaneous use
+RETRIEVAL_CONCURRENCY = _env("RETRIEVAL_CONCURRENCY", 2)   # embedding + reranking at once
+LLM_CONCURRENCY = _env("LLM_CONCURRENCY", 1)               # Ollama generations at once
+LLM_QUEUE_TIMEOUT_S = _env("LLM_QUEUE_TIMEOUT_S", 120.0)   # wait this long for a slot, then 503
+TORCH_THREADS = _env("TORCH_THREADS", 0)                   # 0 = library default
+WARMUP_MODELS = _env("WARMUP_MODELS", False)               # load models at startup, not on first use
+SCOPED_CORPUS_CACHE = _env("SCOPED_CORPUS_CACHE", 32)      # per-user BM25 views kept in memory
+
+# Observability
+METRICS_ENABLED = _env("METRICS_ENABLED", True)
+WORKER_METRICS_PORT = _env("WORKER_METRICS_PORT", 9808)
+# Langfuse (self-hosted by default). Off unless both keys are set. Prompts, questions and
+# document text are NOT sent unless TRACE_CONTENT=true: only timings, counts, ids and hashes
+LANGFUSE_HOST = _env("LANGFUSE_HOST", "http://localhost:3000")
+LANGFUSE_PUBLIC_KEY = _env("LANGFUSE_PUBLIC_KEY", "")
+LANGFUSE_SECRET_KEY = _env("LANGFUSE_SECRET_KEY", "")
+TRACE_CONTENT = _env("TRACE_CONTENT", False)
