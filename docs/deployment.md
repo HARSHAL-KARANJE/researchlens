@@ -22,7 +22,7 @@ account you register becomes the admin.
 cp .env.example .env          # set POSTGRES_PASSWORD and RESEARCHLENS_JWT_SECRET
 docker compose up -d --build  # http://localhost:8080
 docker compose --profile monitoring up -d   # + Prometheus :9090, Grafana :3001
-docker compose --profile minio up -d        # + MinIO (set STORAGE_BACKEND=s3 in .env)
+docker compose --profile s3 up -d           # + S3-compatible storage (RustFS; set STORAGE_BACKEND=s3 in .env)
 docker compose --profile ollama up -d       # Ollama in Docker instead of on the host
 docker compose up -d --scale api=2          # two API replicas behind nginx
 ```
@@ -35,7 +35,7 @@ docker compose up -d --scale api=2          # two API replicas behind nginx
 | postgres | postgres:17-alpine | internal | pg-data | `pg_isready` |
 | redis | redis:8-alpine (AOF on) | internal | redis-data | `redis-cli ping` |
 | qdrant | qdrant/qdrant:v1.15.0 | internal | qdrant-data | - |
-| minio (profile) | minio/minio | 9001 console (localhost only) | minio-data | `mc ready local` |
+| s3 (profile) | rustfs/rustfs:1.1.0 (S3 API; MinIO images are no longer publicly pullable) | internal | s3-data | - |
 | prometheus / grafana (profile) | prom/prometheus, grafana/grafana | 9090 / 3001 (localhost only) | prometheus-data, grafana-data | - |
 | ollama (profile) | ollama/ollama | internal | ollama-models | - |
 

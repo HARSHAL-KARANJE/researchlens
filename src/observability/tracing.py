@@ -51,7 +51,7 @@ class Span:
         self.data.update(fields)
         if self.handle is not None:
             try:
-                kwargs = {}
+                kwargs: dict[str, Any] = {}
                 for key in ("input", "output"):
                     if key in fields:
                         kwargs[key] = redact(fields.pop(key))

@@ -2,7 +2,7 @@
 #   lint        ruff (format check on the Phase 6 packages, lint everywhere)
 #   typecheck   mypy on the Phase 6 packages
 #   unit        the pytest suite with fakes (no models, no Ollama, no services)
-#   integration the same code against real PostgreSQL, Redis, Qdrant and MinIO containers
+#   integration the same code against real PostgreSQL, Redis, Qdrant and S3 (RustFS) containers
 #   frontend    TypeScript strict type-check, lint and production build
 #   docker      both images build
 #   audit       known-vulnerability check of the Python and npm dependencies
@@ -78,6 +78,12 @@ jobs:
       qdrant:
         image: qdrant/qdrant:v1.15.0
         ports: ["6333:6333"]
+      s3:
+        # S3-compatible storage, the same image as the compose "s3" profile
+        # (MinIO's images are no longer published for anonymous pulls)
+        image: rustfs/rustfs:1.1.0
+        env: { RUSTFS_ACCESS_KEY: rlci, RUSTFS_SECRET_KEY: rl-ci-only-secret, RUSTFS_VOLUMES: /data, RUSTFS_ADDRESS: ":9000" }
+        ports: ["9000:9000"]
 
     env:
       # Throwaway credentials of the CI containers above; never used anywhere else
@@ -95,10 +101,10 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements-dev.txt
-      - name: Start MinIO (service containers cannot pass its 'server' command)
+      - name: Wait for the services (Qdrant and S3 have no container healthcheck)
         run: |
-          docker run -d --name minio -p 9000:9000 -e MINIO_ROOT_USER=rlci -e MINIO_ROOT_PASSWORD=rl-ci-only-secret minio/minio server /data
-          for i in $(seq 30); do curl -fs http://localhost:9000/minio/health/ready && break; sleep 1; done
+          for i in $(seq 60); do curl -s -o /dev/null http://localhost:6333/readyz && curl -s -o /dev/null http://localhost:9000/ && break; sleep 1; done
+          curl -s http://localhost:6333/readyz; echo; curl -s -o /dev/null -w "s3 HTTP %{http_code}\n" http://localhost:9000/
       - run: python -m pytest tests -q -m integration --integration -rs
 
   frontend:
@@ -132,20 +138,25 @@ jobs:
         run: |
           printf 'POSTGRES_PASSWORD=x\nRESEARCHLENS_JWT_SECRET=%s\n' "$(openssl rand -hex 32)" > .env
           docker compose config --quiet
+          docker compose --profile s3 --profile monitoring --profile ollama config --quiet   # every profile
 
   audit:
     runs-on: ubuntu-latest
-    # Reports, does not block yet: pip-audit flags advisories in the pinned ML stack that
-    # predates Phase 6 (transformers 4.57, sentence-transformers 5.1, pillow, pytest).
-    # Upgrading them changes retrieval, so it needs its own evaluation run first (see the
-    # Phase 6 report, technical debt). Make this blocking once that upgrade is done.
-    continue-on-error: true
+    # Blocking. The advisories listed in KNOWN below are accepted debt: they are in the
+    # pinned ML stack that predates Phase 6 (transformers 4.57.6, sentence-transformers
+    # 5.1.2, pillow 13.0.0). Upgrading them changes retrieval, so it needs its own
+    # evaluation run first (docs/PHASE_6_COMPLETION_REPORT.md, technical debt). Any NEW
+    # advisory fails this job. Remove an id from KNOWN once its package is upgraded.
+    env:
+      KNOWN: >-
+        PYSEC-2026-4164 PYSEC-2025-217 PYSEC-2026-2288 PYSEC-2026-2289 PYSEC-2026-2290
+        PYSEC-2026-3929 PYSEC-2026-4174 CVE-2026-145808 CVE-2026-137940
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.txt --progress-spinner off
+      - run: pip-audit -r requirements.txt --progress-spinner off $(printf -- '--ignore-vuln %s ' $KNOWN)
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm audit --audit-level=high

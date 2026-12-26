@@ -21,6 +21,7 @@ from __future__ import annotations
 import tempfile
 import time
 import uuid
+from concurrent.futures import Future
 from pathlib import Path
 
 import config.settings as cfg
@@ -243,7 +244,7 @@ class InlineDispatcher:
         self.pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ingest")
         self.retries = retries
         self.backoff = backoff
-        self.futures = {}
+        self.futures: dict[uuid.UUID, Future] = {}
 
     def submit(self, job_id: uuid.UUID) -> str:
         future = self.pool.submit(self._run, job_id)

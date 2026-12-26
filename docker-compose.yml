@@ -4,7 +4,7 @@
 #   docker compose up -d --build    # core: nginx + api + worker + postgres + redis + qdrant
 #
 # Optional profiles (add any of them with --profile NAME):
-#   minio       S3-compatible object storage; also set STORAGE_BACKEND=s3 in .env
+#   s3          S3-compatible object storage (RustFS); also set STORAGE_BACKEND=s3 in .env
 #   monitoring  Prometheus (http://localhost:9090) and Grafana (http://localhost:3001)
 #   ollama      Ollama in a container; also set OLLAMA_URL=http://ollama:11434/api/generate
 #               (default: the Ollama already running on the host, which keeps the 2 GB
@@ -35,9 +35,9 @@ x-app: &app
     RESEARCHLENS_VECTOR_DIR: /app/data/vectors
     RESEARCHLENS_STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
     RESEARCHLENS_STORAGE_DIR: /app/data/objects
-    RESEARCHLENS_S3_ENDPOINT_URL: http://minio:9000
-    RESEARCHLENS_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-researchlens}
-    RESEARCHLENS_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-}
+    RESEARCHLENS_S3_ENDPOINT_URL: http://s3:9000
+    RESEARCHLENS_S3_ACCESS_KEY: ${S3_ACCESS_KEY:-researchlens}
+    RESEARCHLENS_S3_SECRET_KEY: ${S3_SECRET_KEY:-}
     RESEARCHLENS_RESEARCH_DIR: /app/data/research
     RESEARCHLENS_OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/api/generate}
     RESEARCHLENS_PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
@@ -133,21 +133,21 @@ services:
     volumes: [qdrant-data:/qdrant/storage]
     expose: ["6333"]
 
-  minio:
-    profiles: ["minio"]
-    image: minio/minio:latest           # pin a RELEASE tag in production
+  # S3-compatible storage. RustFS instead of MinIO: MinIO's images are no longer published
+  # for anonymous pulls (Docker Hub and Quay both refuse). The same image runs in CI.
+  # Optional profiles must not block `docker compose up` without them, so the keys have
+  # defaults here: set S3_ACCESS_KEY / S3_SECRET_KEY in .env before using --profile s3.
+  s3:
+    profiles: ["s3"]
+    image: rustfs/rustfs:1.1.0
     restart: unless-stopped
-    command: ["server", "/data", "--console-address", ":9001"]
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-researchlens}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env for the minio profile}
-    ports: ["127.0.0.1:9001:9001"]      # console, local only
-    volumes: [minio-data:/data]
-    healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-researchlens}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+    expose: ["9000"]
+    volumes: [s3-data:/data]
 
   ollama:
     profiles: ["ollama"]
@@ -172,7 +172,8 @@ services:
     image: grafana/grafana:12.1.0
     restart: unless-stopped
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env for the monitoring profile}
+      # Port bound to localhost only; set GRAFANA_ADMIN_PASSWORD in .env (the default is for a first look)
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -187,7 +188,7 @@ volumes:
   pg-data:
   redis-data:
   qdrant-data:
-  minio-data:
+  s3-data:
   ollama-models:
   prometheus-data:
   grafana-data:
