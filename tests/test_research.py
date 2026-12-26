@@ -536,7 +536,9 @@ def test_graph_unavailable_keeps_hybrid_and_says_so(tmp_path):
 
 def test_neo4j_unavailable_is_reported():
     graph, reason = open_graph("neo4j", "x", "bolt://localhost:1", "neo4j", "")
-    assert graph is None and "PASSWORD" in reason
+    # No password, and maybe no neo4j package (optional: requirements-graph.txt). Either
+    # way the graph is off with a readable reason, never a crash
+    assert graph is None and ("PASSWORD" in reason or "not installed" in reason)
     graph, reason = open_graph("off", "x")
     assert graph is None and "disabled" in reason
 

@@ -40,3 +40,14 @@ files = [
     "src/core", "src/db", "src/security", "src/storage", "src/vectors", "src/cache",
     "src/observability", "src/services", "src/workers", "api/v1",
 ]
+
+# The Phase 1-5 modules predate type checking. mypy reaches them through imports; their
+# 79 findings (missing annotations, Optional handling) are typing debt, listed in
+# docs/PHASE_6_COMPLETION_REPORT.md. Remove modules from this list as they get annotated.
+[[tool.mypy.overrides]]
+module = [
+    "src.research.*", "src.agent.*", "src.ingestion.*", "src.retrieval.*", "src.pipeline.*",
+    "src.embeddings.*", "src.utils.*", "src.generation.llm", "src.generation.compressor",
+    "src.generation.prompt_builder",
+]
+ignore_errors = true

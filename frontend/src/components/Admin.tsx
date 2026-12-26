@@ -8,20 +8,36 @@ export default function Admin({ me }: { me: User }) {
   const [jobs, setJobs] = useState<Job[]>([])
   const [error, setError] = useState<string | null>(null)
 
+  type Loaded = [Record<string, unknown>, User[], Job[]]
+  const show = useCallback(([s, u, j]: Loaded) => {
+    setStats(s)
+    setUsers(u)
+    setJobs(j)
+  }, [])
+  const fail = useCallback((e: unknown) => setError(e instanceof Error ? e.message : 'Could not load'), [])
+
   const load = useCallback(async () => {
     try {
-      const [s, u, j] = await Promise.all([api.adminStats(), api.adminUsers(), api.adminJobs()])
-      setStats(s)
-      setUsers(u)
-      setJobs(j)
+      show(await Promise.all([api.adminStats(), api.adminUsers(), api.adminJobs()]))
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not load')
+      fail(e)
     }
-  }, [])
+  }, [show, fail])
 
+  // First load: state is set in the promise callback, and skipped if the page was left
   useEffect(() => {
-    void load()
-  }, [load])
+    let alive = true
+    Promise.all([api.adminStats(), api.adminUsers(), api.adminJobs()])
+      .then((result) => {
+        if (alive) show(result)
+      })
+      .catch((e) => {
+        if (alive) fail(e)
+      })
+    return () => {
+      alive = false
+    }
+  }, [show, fail])
 
   async function patch(user: User, change: Partial<Pick<User, 'role' | 'is_active'>>) {
     try {

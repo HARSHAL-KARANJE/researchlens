@@ -108,6 +108,8 @@ class S3ObjectStore:
         from botocore.config import Config
 
         self.bucket = bucket
+        # Amazon S3 itself (no custom endpoint): ask for encryption at rest on every put
+        self.encrypt = not endpoint_url
         self.client = client or boto3.client(
             "s3",
             endpoint_url=endpoint_url or None,
@@ -133,8 +135,9 @@ class S3ObjectStore:
 
     def put(self, key: str, data: bytes, content_type: str = "application/pdf") -> None:
         extra = {}
-        if not cfg.S3_ENDPOINT_URL:
-            # Amazon S3: encrypt at rest (MinIO needs a KMS set up for this, so not there)
+        if self.encrypt:
+            # Decided by THIS store's endpoint, not the global setting: S3-compatible servers
+            # (MinIO, RustFS) need their own KMS / master key for SSE, so it is not requested there
             extra["ServerSideEncryption"] = "AES256"
         self.client.put_object(Bucket=self.bucket, Key=_check(key), Body=data, ContentType=content_type, **extra)
 

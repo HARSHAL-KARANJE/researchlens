@@ -19,6 +19,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
+from typing import Any
 
 import config.settings as cfg
 from src.agent.memory import CITATION as HISTORY_CITATION
@@ -84,7 +85,7 @@ def scoped_pipeline(corpus: ScopedCorpus, bm25: BM25Store | None) -> RAGPipeline
     """A RAGPipeline whose store is the user's ScopedCorpus. Built per request (cheap: the
     models behind it are process-wide singletons), so concurrent requests share nothing
     mutable."""
-    flags = dict(FLAGS)
+    flags: dict[str, Any] = dict(FLAGS)
     pipeline = RAGPipeline(
         hybrid=flags["hybrid"],
         rerank=flags["rerank"],

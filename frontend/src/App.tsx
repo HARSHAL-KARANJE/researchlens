@@ -32,9 +32,23 @@ export default function App() {
     }
   }, [])
 
+  // Load the library after login. State is set only in the promise callback, and not at
+  // all if the user logged out (or the view went away) before the answer arrived
   useEffect(() => {
-    if (user) void reloadDocs()
-  }, [user, reloadDocs])
+    if (!user) return
+    let alive = true
+    api
+      .documents()
+      .then((list) => {
+        if (alive) setDocs(list)
+      })
+      .catch(() => {
+        /* shown by the Library view */
+      })
+    return () => {
+      alive = false
+    }
+  }, [user])
 
   // Poll while something is being processed, so statuses update without a reload
   useEffect(() => {

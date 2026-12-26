@@ -70,7 +70,7 @@ class QdrantVectorIndex:
     def _filter(owner_id: str, document_ids: Sequence[str] | None = None):
         from qdrant_client import models as m
 
-        must = [m.FieldCondition(key="owner_id", match=m.MatchValue(value=str(owner_id)))]
+        must: list = [m.FieldCondition(key="owner_id", match=m.MatchValue(value=str(owner_id)))]
         if document_ids is not None:
             must.append(m.FieldCondition(key="document_id", match=m.MatchAny(any=[str(d) for d in document_ids])))
         return m.Filter(must=must)

@@ -10,7 +10,10 @@ import uuid
 from collections.abc import Iterable, Sequence
 from datetime import datetime, timezone
 
+from typing import cast
+
 from sqlalchemy import delete, func, select, update
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
 from src.core.errors import Conflict, NotFound
@@ -92,18 +95,24 @@ class TokenRepository:
         token.revoked_at = utcnow()
 
     def revoke_family(self, family_id: uuid.UUID) -> int:
-        result = self.s.execute(
-            update(RefreshToken)
-            .where(RefreshToken.family_id == family_id, RefreshToken.revoked_at.is_(None))
-            .values(revoked_at=utcnow())
+        result = cast(
+            CursorResult,
+            self.s.execute(
+                update(RefreshToken)
+                .where(RefreshToken.family_id == family_id, RefreshToken.revoked_at.is_(None))
+                .values(revoked_at=utcnow())
+            ),
         )
         return result.rowcount or 0
 
     def revoke_user(self, user_id: uuid.UUID) -> int:
-        result = self.s.execute(
-            update(RefreshToken)
-            .where(RefreshToken.user_id == user_id, RefreshToken.revoked_at.is_(None))
-            .values(revoked_at=utcnow())
+        result = cast(
+            CursorResult,
+            self.s.execute(
+                update(RefreshToken)
+                .where(RefreshToken.user_id == user_id, RefreshToken.revoked_at.is_(None))
+                .values(revoked_at=utcnow())
+            ),
         )
         return result.rowcount or 0
 
@@ -155,14 +164,12 @@ class DocumentRepository:
         return self.s.scalar(select(Document).where(Document.owner_id == owner_id, Document.sha256 == sha256))
 
     def name_taken(self, owner_id: uuid.UUID, filename: str) -> bool:
-        return (
-            self.s.scalar(
-                select(func.count())
-                .select_from(Document)
-                .where(Document.owner_id == owner_id, Document.filename == filename)
-            )
-            > 0
+        count = self.s.scalar(
+            select(func.count())
+            .select_from(Document)
+            .where(Document.owner_id == owner_id, Document.filename == filename)
         )
+        return (count or 0) > 0
 
     def unique_name(self, owner_id: uuid.UUID, filename: str) -> str:
         # "paper.pdf" -> "paper (2).pdf" when the name is used by a different file
@@ -365,5 +372,5 @@ class EvaluationRepository:
 
 
 def purge_expired_tokens(session: Session) -> int:
-    result = session.execute(delete(RefreshToken).where(RefreshToken.expires_at < utcnow()))
+    result = cast(CursorResult, session.execute(delete(RefreshToken).where(RefreshToken.expires_at < utcnow())))
     return result.rowcount or 0
