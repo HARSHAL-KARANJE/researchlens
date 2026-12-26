@@ -244,7 +244,7 @@ class InlineDispatcher:
         self.pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ingest")
         self.retries = retries
         self.backoff = backoff
-        self.futures: dict[uuid.UUID, Future] = {}
+        self.futures: dict[str, Future] = {}
 
     def submit(self, job_id: uuid.UUID) -> str:
         future = self.pool.submit(self._run, job_id)

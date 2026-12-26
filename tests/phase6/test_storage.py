@@ -59,6 +59,23 @@ def test_s3_store_makes_the_expected_calls():
         stub.assert_no_pending_responses()
 
 
+def test_s3_compatible_endpoint_gets_no_sse_request():
+    # Found by the first CI run against a real S3-compatible server: requesting SSE-S3 there
+    # fails without a server-side master key. The decision follows THIS store's endpoint.
+    import boto3
+    from botocore.stub import Stubber
+
+    client = boto3.client("s3", region_name="us-east-1", aws_access_key_id="x", aws_secret_access_key="y")
+    store = S3ObjectStore("bucket", endpoint_url="http://s3:9000", client=client)
+    key = document_key(OWNER, DOC)
+    with Stubber(client) as stub:
+        stub.add_response(
+            "put_object", {}, {"Bucket": "bucket", "Key": key, "Body": b"%PDF", "ContentType": "application/pdf"}
+        )
+        store.put(key, b"%PDF")
+        stub.assert_no_pending_responses()
+
+
 def test_s3_presigned_urls_are_short_lived():
     import boto3
 
