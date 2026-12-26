@@ -104,7 +104,7 @@ def build_pdf(data: dict, path: str) -> str:
         story.append(_p(_finding_line(f), body))
 
     section("Findings", [_finding_line(f) for f in by_kind("bridge", "result")]
-            + [f"Answer written by the local model (each sentence checked):"] * bool(data.get("prose"))
+            + ["Answer written by the local model (each sentence checked):"] * bool(data.get("prose"))
             + [f"{s['text']} ({LABEL.get(s['verification'], s['verification'])})" for s in (data.get("prose") or [])])
     section("Disagreements", [_finding_line(f) for f in by_kind("conflict", "distinction")])
     section("Gaps", [_finding_line(f) for f in by_kind("gap")]

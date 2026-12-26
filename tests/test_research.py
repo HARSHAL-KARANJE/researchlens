@@ -431,7 +431,7 @@ def test_updated_paper_replaces_its_facts(tmp_path):
 
 
 def test_changed_pdf_reuses_extractions_of_unchanged_text(tmp_path):
-    svc = build_service(tmp_path, names=["paper_a.pdf"])
+    build_service(tmp_path, names=["paper_a.pdf"])
     # Same text, new bytes (a re-saved PDF): new version id, nothing re-extracted
     raw = tmp_path / "raw"
     doc = pymupdf.open(raw / "paper_a.pdf")
@@ -566,7 +566,7 @@ def test_neo4j_adapter_uses_fixed_parameterized_queries(svc):
         Neo4jGraph.WRITE_EDGE.format(type=t) for t in
         ("PROPOSES", "EXTENDS", "VARIANT_OF", "USES", "EVALUATED_ON", "ALIAS_OF", "HAS_RESULT", "REPORTED_IN", "MENTIONED_IN")
     } | {Neo4jGraph.START, Neo4jGraph.TRAVERSE.format(depth=4)}
-    for query, params in driver.calls:
+    for query, _params in driver.calls:
         assert query in fixed                                      # nothing from a paper in the Cypher
         assert "Ignore" not in query and "Leaf" not in query and "89" not in query
     # the remove runs before the writes (repeatable), with the document's own prefix
@@ -656,7 +656,6 @@ def test_report_tables_repeat_their_header_across_pages(tmp_path):
 @pytest.fixture
 def client(svc, monkeypatch, tmp_path):
     import api.main
-    import api.research_routes as rr
     from config import settings
     monkeypatch.setattr(settings, "RESEARCH_DIR", str(tmp_path / "research"))
     app = api.main.app

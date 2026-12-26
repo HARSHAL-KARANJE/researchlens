@@ -62,3 +62,16 @@ Thumbs.db
 # Research mode: extracted facts, local graph, generated reports
 data/research/*
 !data/research/.gitkeep
+
+# Phase 6: application database, vector store, object store (local backends)
+data/app/
+data/vectors/
+data/objects/
+# Frontend build output and dependencies
+frontend/node_modules/
+frontend/dist/
+# Tool caches and load-test output
+.ruff_cache/
+.mypy_cache/
+loadtest/results/
+coverage.xml

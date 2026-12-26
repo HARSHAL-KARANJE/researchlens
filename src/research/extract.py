@@ -29,7 +29,7 @@ from config.settings import EXTRACT_MAX_RETRIES
 from src.research.documents import evidence_for
 from src.research.schemas import (
     JSON_SCHEMA, RELATION_TYPES, Extraction, Fact, RawAlias, RawEntity, RawExperiment,
-    RawExtraction, RawRelation, RawStatement, normalize_name, short_hash,
+    RawRelation, RawStatement, normalize_name, short_hash,
 )
 
 # EXTRACTOR_VERSION: bump when what is ASKED changes (prompt, schema, rules): cached

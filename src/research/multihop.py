@@ -109,7 +109,7 @@ class MultiHop:
         if len(self.hops) > self.max_hops:
             record["stop_reason"] = "hop limit reached"
             return [], record
-        for attempt, q in enumerate([query, *retry_queries][: self.max_retries + 1]):
+        for q in [query, *retry_queries][: self.max_retries + 1]:
             if self._expired():
                 record["stop_reason"] = "time budget exhausted"
                 return [], record

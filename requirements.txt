@@ -10,3 +10,20 @@ python-multipart==0.0.36      # needed by FastAPI for PDF uploads
 rapidocr-onnxruntime==1.4.4   # local OCR for scanned pages and figure images (Phase 4)
 pandas==3.1.2                 # evidence matrix for comparisons (Phase 5 research mode)
 reportlab==5.2.0              # PDF research reports (Phase 5)
+# --- Phase 6: production platform ---
+sqlalchemy==2.1.10            # ORM and database layer (PostgreSQL in production, SQLite locally)
+alembic==1.20.1               # versioned database migrations
+psycopg[binary]==3.3.11       # PostgreSQL driver
+pyjwt==2.15.1                 # signed access tokens
+pwdlib[argon2]==0.4.2         # Argon2id password hashing
+authlib==1.10.0               # OAuth 2 / OpenID Connect login
+itsdangerous==2.2.0           # signed session cookie for the OIDC state (Starlette SessionMiddleware)
+email-validator==2.4.0        # e-mail validation in the Pydantic schemas
+redis==8.2.1                  # cache, rate limits, Celery broker
+celery==5.7.0                 # background document processing
+qdrant-client==1.21.0         # vector database (FAISS stays the default)
+boto3==1.45.8                 # S3 / MinIO object storage
+prometheus-client==0.27.0     # /metrics
+psutil==7.2.2                 # process CPU / memory metrics
+langfuse==5.3.0               # optional self-hosted LLM tracing
+httpx==0.29.0                 # async streaming client for Ollama

@@ -1,2 +1,6 @@
 -r requirements.txt
 pytest==8.4.2                 # automated tests (tests/)
+pytest-cov==7.1.0             # coverage report
+fakeredis==2.42.0             # Redis in tests without a server
+ruff==0.17.8                  # format + lint
+mypy==2.5.0                   # type checks

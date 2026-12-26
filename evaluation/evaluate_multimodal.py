@@ -22,7 +22,6 @@ import re
 import sys
 import time
 from datetime import date
-from pathlib import Path
 
 from common import (  # noqa: E402  (also puts the project root on sys.path)
     ROOT, CachedLLM, first_hit, main_questions, pdfs, percentile, timed_retrieve,

@@ -4,6 +4,10 @@ A Retrieval-Augmented Generation (RAG) application that answers questions about
 your PDF documents, **with citations**, using a locally hosted language model.
 Your documents never leave your machine.
 
+Since Phase 6 it is also a multi-user web application: a React frontend, accounts with
+roles, PostgreSQL, Redis, Qdrant or FAISS, S3/MinIO storage, Celery workers, streaming
+answers, Prometheus/Grafana and Docker Compose. See [Phase 6 platform](#phase-6-platform).
+
 ```
 You:          Why do chunks overlap?
 
@@ -19,19 +23,20 @@ Sources:
 
 1. [Features](#features)
 2. [Project status](#project-status)
-3. [Results](#results)
-4. [Requirements](#requirements)
-5. [Setup](#setup)
-6. [Running the project](#running-the-project)
-7. [REST API](#rest-api)
-8. [How it works](#how-it-works)
-9. [Configuration](#configuration)
-10. [Testing each module](#testing-each-module)
-11. [Project structure](#project-structure)
-12. [Directory and file responsibilities](#directory-and-file-responsibilities)
-13. [Troubleshooting](#troubleshooting)
-14. [Known limitations](#known-limitations)
-15. [Roadmap](#roadmap)
+3. [Phase 6 platform](#phase-6-platform)
+4. [Results](#results)
+5. [Requirements](#requirements)
+6. [Setup](#setup)
+7. [Running the project](#running-the-project)
+8. [REST API](#rest-api)
+9. [How it works](#how-it-works)
+10. [Configuration](#configuration)
+11. [Testing each module](#testing-each-module)
+12. [Project structure](#project-structure)
+13. [Directory and file responsibilities](#directory-and-file-responsibilities)
+14. [Troubleshooting](#troubleshooting)
+15. [Known limitations](#known-limitations)
+16. [Roadmap](#roadmap)
 
 ## Features
 
@@ -56,7 +61,7 @@ Sources:
 - Optional Phase 3 steps, each measured: **query decomposition**, **document routing**
   and **corrective retrieval** (off by default, see [Phase 3 results](#phase-3-agentic-features))
 - A per-request `trace` and `stats` (LLM calls, timings), JSON logs with a request id
-- 225 automated tests that run in seconds without models
+- 395 automated tests that run in about a minute without models (plus integration tests for PostgreSQL, Redis, Qdrant and MinIO, and end-to-end tests with the real models)
 - Command-line chat and a FastAPI REST API
 - **Research mode** (Phase 5, opt-in): facts extracted from every passage with their exact
   quote, entity resolution across papers, a citation graph (local JSON or Neo4j), multi-hop
@@ -73,7 +78,44 @@ Sources:
 | **3. Agentic RAG** | Conversation memory, query decomposition, routing, corrective retrieval, all measured; tests, settings, logging | **Done** (rule-driven; tool-calling agent and LangGraph not built, see [what kind of system](evaluation/phase3_report.md#5-what-kind-of-system-this-is)) |
 | **4. Multimodal RAG** | OCR of scanned pages, tables as Markdown, figure captions and words, all measured | **Done** (OCR on by default; tables and figures are switches, see [Phase 4 results](#phase-4-multimodal-ingestion)) |
 | **5. Research mode** | Structured extraction, evidence records, entity resolution, graph (local / Neo4j), multi-hop and graph-assisted retrieval, comparisons, contradictions, gaps, verification, PDF reports | **Done** (see [Phase 5 results](#phase-5-research-mode)) |
-| 6. Production | React frontend, PostgreSQL, Redis, Qdrant, auth, Docker, CI/CD | Planned |
+| **6. Production platform** | React + TypeScript frontend, JWT/OIDC auth, RBAC, PostgreSQL + SQLAlchemy + Alembic, Qdrant/FAISS, Redis cache and rate limits, Celery, SSE streaming, S3/MinIO, nginx, Docker Compose, CI/CD, Prometheus/Grafana, Langfuse, load tests | **Done** (backend verified live; the Docker stack, CI and frontend build are not yet run, see [the report](docs/PHASE_6_COMPLETION_REPORT.md#19-remaining-tasks)) |
+
+## Phase 6 platform
+
+The RAG pipeline of Phases 1-5 is unchanged. Phase 6 puts a multi-user platform around it.
+
+| Area | What | Where |
+|---|---|---|
+| Frontend | React 19 + TypeScript (strict): login/register, library with drag-and-drop upload and live processing status, chat with streamed draft tokens and a verified final answer, clickable citations that open the PDF at the cited page, evidence panel, source selection, history, feedback, research mode, admin page | `frontend/` |
+| Accounts | Argon2id passwords, 15-minute JWT access tokens, a rotating httpOnly refresh cookie with reuse detection, optional OpenID Connect login, roles `user` / `admin` | `src/security`, `api/v1/auth.py` |
+| Data | PostgreSQL (SQLite locally) through SQLAlchemy 2 repositories; Alembic migrations | `src/db`, `migrations/` |
+| Vectors | One `VectorIndex` interface: FAISS (default) or Qdrant, every point tagged with its owner and document | `src/vectors` |
+| Files | Local folder, S3 or MinIO, keys under `users/{owner}/` | `src/storage` |
+| Speed and safety | Redis answer and embedding cache (per-user keys, purged on change), Redis rate limits (429 + Retry-After), CPU and LLM concurrency slots | `src/cache`, `src/services/resources.py` |
+| Background work | Celery + Redis (retries with backoff, idempotent tasks, time limits), or an in-process thread pool without Redis | `src/workers`, `src/services/ingestion.py` |
+| Streaming | Server-Sent Events: `meta`, `progress`, `evidence`, `token` (draft), `final` (citation-checked), `error`, `done`; generation stops when the browser disconnects | `api/v1/chat.py`, `src/services/qa.py` |
+| Operations | nginx (reverse proxy and load balancer), Dockerfiles, Docker Compose profiles, GitHub Actions CI, Prometheus metrics, Grafana dashboard, optional self-hosted Langfuse with content redacted | `deploy/`, `.github/`, `src/observability` |
+
+```bash
+# Local (no Docker): SQLite, FAISS, inline processing
+uvicorn api.main:app --reload
+cd frontend && npm ci && npm run dev            # http://localhost:5173
+
+# Docker Compose: nginx + API + worker + PostgreSQL + Redis + Qdrant
+cp .env.example .env                            # set POSTGRES_PASSWORD and RESEARCHLENS_JWT_SECRET
+docker compose up -d --build                    # http://localhost:8080
+```
+
+The old routes (`/ask`, `/upload`, ...) still work locally. The new ones are under `/api/v1`
+(OpenAPI at `/docs`). The first account registered becomes the admin.
+
+Details: [architecture](docs/architecture.md) · [deployment and cloud](docs/deployment.md) ·
+[operations, tests, metrics](docs/operations.md) · [security](docs/security.md) ·
+[Phase 6 report](docs/PHASE_6_COMPLETION_REPORT.md)
+
+Measured: the multi-user path retrieves exactly what Phases 1-5 did on all 68 evaluation
+questions, with FAISS and with Qdrant (Recall@3 0.83, MRR 0.678, identical top-3 on 68/68:
+[evaluation/vector_backends_results.md](evaluation/vector_backends_results.md)).
 
 ## Results
 

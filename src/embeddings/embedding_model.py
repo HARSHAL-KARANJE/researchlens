@@ -27,9 +27,27 @@ def embed_chunks(texts: list[str]):
     return get_model().encode(texts, normalize_embeddings=True)
 
 
+# Optional cache for question vectors (Phase 6: Redis or in-memory, see src/cache/cache.py).
+# An object with get_vector(model, text) -> array | None and set_vector(model, text, array).
+# None (the default) = no cache, exactly as before
+query_cache = None
+
+
+def set_query_cache(cache) -> None:
+    global query_cache
+    query_cache = cache
+
+
 # One question in, one vector out
 def embed_query(question: str):
-    return get_model().encode(QUERY_PREFIX + question, normalize_embeddings=True)
+    if query_cache is not None:
+        cached = query_cache.get_vector(MODEL_NAME, question)
+        if cached is not None:
+            return cached
+    vector = get_model().encode(QUERY_PREFIX + question, normalize_embeddings=True)
+    if query_cache is not None:
+        query_cache.set_vector(MODEL_NAME, question, vector)
+    return vector
 
 
 # Quick test, runs only when executed directly

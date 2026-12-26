@@ -1,4 +1,4 @@
-#vector_store.py saves your embeddings and searches through them. 
+#vector_store.py saves your embeddings and searches through them.
 # It's like a small database, but for vectors.
 
 #You don't read every book to answer one question. Someone organised the books once, and you go to the right shelf.
