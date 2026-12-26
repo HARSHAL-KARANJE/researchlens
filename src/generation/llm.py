@@ -7,6 +7,7 @@ import urllib.request
 
 
 from config.settings import LLM_MODEL, LLM_NUM_CTX, LLM_TEMPERATURE, LLM_TIMEOUT
+from config.settings import LLM_SCHEMA_MAX_TOKENS
 from config.settings import OLLAMA_URL  # noqa: F401  (re-exported for api/routes.py)
 
 MODEL_NAME = LLM_MODEL
@@ -16,7 +17,9 @@ calls = 0
 
 
 # Prompt in, answer out
-def generate(prompt: str) -> str:
+# schema: optional JSON schema. Ollama then constrains the output to JSON of that shape
+# (structured outputs); the caller still validates it, a small model can get values wrong
+def generate(prompt: str, schema: dict | None = None) -> str:
     global calls
     calls += 1
     # What we send to Ollama
@@ -29,6 +32,12 @@ def generate(prompt: str) -> str:
             "num_ctx": LLM_NUM_CTX,  # max tokens the model can see
         },
     }
+    if schema is not None:
+        payload["format"] = schema
+        payload["options"]["temperature"] = 0.0
+        # A small model can loop inside a schema (the same item again and again): cap the
+        # output, so the call ends; cut-off JSON is invalid and the caller retries
+        payload["options"]["num_predict"] = LLM_SCHEMA_MAX_TOKENS
 
     request = urllib.request.Request(
         OLLAMA_URL,
@@ -47,6 +56,9 @@ def generate(prompt: str) -> str:
     except urllib.error.URLError as e:
         # Nothing answered at all
         raise RuntimeError("Can't reach Ollama. Is it installed and running?") from e
+    except TimeoutError as e:
+        # Connected, but no answer within the timeout (a read timeout is not a URLError)
+        raise RuntimeError(f"Ollama did not answer within {LLM_TIMEOUT} s") from e
 
     # The generated text is in the "response" field
     return data["response"].strip()

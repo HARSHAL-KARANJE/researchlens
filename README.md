@@ -56,8 +56,13 @@ Sources:
 - Optional Phase 3 steps, each measured: **query decomposition**, **document routing**
   and **corrective retrieval** (off by default, see [Phase 3 results](#phase-3-agentic-features))
 - A per-request `trace` and `stats` (LLM calls, timings), JSON logs with a request id
-- 149 automated tests that run in seconds without models
+- 225 automated tests that run in seconds without models
 - Command-line chat and a FastAPI REST API
+- **Research mode** (Phase 5, opt-in): facts extracted from every passage with their exact
+  quote, entity resolution across papers, a citation graph (local JSON or Neo4j), multi-hop
+  questions ("the model that extends X ... on Y"), comparisons computed in code, conflicts
+  vs different experiments, gaps, verified findings and a PDF report. See
+  [docs/research_mode.md](docs/research_mode.md)
 
 ## Project status
 
@@ -67,7 +72,7 @@ Sources:
 | **2. Advanced RAG** | BM25, hybrid search, RRF, reranking, query rewriting, parent-child and section-aware chunking, compression, metadata filtering, saved index, evaluation | **Done** |
 | **3. Agentic RAG** | Conversation memory, query decomposition, routing, corrective retrieval, all measured; tests, settings, logging | **Done** (rule-driven; tool-calling agent and LangGraph not built, see [what kind of system](evaluation/phase3_report.md#5-what-kind-of-system-this-is)) |
 | **4. Multimodal RAG** | OCR of scanned pages, tables as Markdown, figure captions and words, all measured | **Done** (OCR on by default; tables and figures are switches, see [Phase 4 results](#phase-4-multimodal-ingestion)) |
-| 5. Evaluation | Retrieval and answer metrics are in place; next: LLM-as-judge faithfulness, larger question set | Started |
+| **5. Research mode** | Structured extraction, evidence records, entity resolution, graph (local / Neo4j), multi-hop and graph-assisted retrieval, comparisons, contradictions, gaps, verification, PDF reports | **Done** (see [Phase 5 results](#phase-5-research-mode)) |
 | 6. Production | React frontend, PostgreSQL, Redis, Qdrant, auth, Docker, CI/CD | Planned |
 
 ## Results
@@ -176,6 +181,47 @@ one table question is about 4 points, one figure question about 17.
   figure answers are usually in the body text too, and the main questions lose more (80%).
 - "Changed main questions": only the 21 main questions whose retrieved context Phase 4 changes
   are asked again; the other 47 get the identical prompt, so the identical answer.
+
+### Phase 5 research mode
+
+Full tables, traces and what was not measured: [evaluation/research_results.md](evaluation/research_results.md).
+Design: [docs/research_mode.md](docs/research_mode.md). Two kinds of numbers, kept apart:
+
+**Fixture papers** (five synthetic one-page papers written for the tests; they show the
+mechanism works, not how well it does on real papers). Real embeddings, reranker and
+llama3.2:3b extraction:
+
+| Extraction by llama3.2:3b | Precision | Recall | F1 |
+|---|---|---|---|
+| Entities | 0.42 | 1.00 | 0.59 |
+| Relations (PROPOSES / EXTENDS / VARIANT_OF) | 1.00 | 1.00 | 1.00 |
+| Experiments (model, value, language, attribution) | 1.00 | 1.00 | 1.00 |
+| Entity resolution (Leaf+ = Leaf Plus; Leaf, Leaf++ apart) | 4/4 correct | | |
+
+| Configuration | Questions correct (of 5) | Evidence recall | Contradiction F1 | Mean s |
+|---|---|---|---|---|
+| Plain hybrid | 3 | 0.6 | 1.0 | 0.8 |
+| + multi-hop | 5 | 0.8 | 1.0 | 0.1 |
+| **+ multi-hop + graph** | **5** | **1.0** | 1.0 | 0.2 |
+
+**Real corpus** (the 5 arXiv papers; llama3.2:3b on the first 6 passages of each paper, 5 of
+30 passages failed to give valid JSON in time; 10 two-part and 2 dependent questions):
+
+| Configuration | Two-part: parts' evidence found | Both parts found | Dependent: bridge found | Mean s |
+|---|---|---|---|---|
+| Plain hybrid | 10/20 | 1/10 | 0/2 | 1.1 |
+| + multi-hop | **14/20** | **5/10** | 0/2 | 5.1 |
+| + multi-hop + graph | 13/20 | 5/10 | **1/2** | 6.7 |
+
+- **Regression:** research mode's plain hybrid search returns the identical chunks as the
+  pipeline on all 68 main questions (Recall@3 0.74), so ordinary retrieval is unchanged.
+- **Multi-hop** helps two-part questions (it splits them, with one LLM call) at about 4 s per
+  question. **The graph** found the "model that extends BERT" bridge (Sentence-BERT, from an
+  extracted EXTENDS fact); the Transformer bridge was missed because BERT's paper says
+  "based on", which was not extracted.
+- **Small samples**: one real question is 10-50 points. These are not benchmark claims.
+- Not measured: faithfulness of free text (no grounding model), and extraction or
+  contradiction accuracy on real papers (no labels).
 
 ## Requirements
 
@@ -290,6 +336,10 @@ Run it from the project root, because paths like `data/raw` are relative.
 | POST | `/upload` | Upload a PDF and add it to the store |
 | POST | `/ask` | Ask a question; returns the answer, sources and quotes |
 | DELETE | `/session/{session_id}` | Forget a conversation (404 if there is none) |
+| GET | `/research/status` | Research mode: documents with facts, stale ones, graph size, missing capabilities |
+| POST | `/research/backfill` | Extract facts for new or changed PDFs (`sources`, `max_units`) |
+| POST | `/research/ask` | Multi-document question: hops, findings with verification labels, references, uncertainty |
+| POST | `/research/report` | The same as a PDF report |
 
 ### Examples (PowerShell)
 
@@ -606,6 +656,7 @@ python -X utf8 evaluation/evaluate_decompose.py      # two-part questions -> dec
 python -X utf8 evaluation/evaluate_routing.py        # routing accuracy -> routing_results.md
 python -X utf8 evaluation/evaluate_memory.py         # follow-up questions -> memory_results.md
 python -X utf8 evaluation/evaluate_multimodal.py     # Phase 4: tables, figures, OCR -> multimodal_results.md
+python -X utf8 evaluation/evaluate_research.py --corpus-extractor llm --llm-units 6   # Phase 5 -> research_results.md (~40 min)
 ```
 
 `evaluate_answers.py` saves every answer and resumes after an interruption. It stores a
@@ -631,6 +682,21 @@ researchlens/
 │   │   ├── decompose.py
 │   │   ├── router.py
 │   │   └── memory.py
+│   ├── research/              # Phase 5 research mode (docs/research_mode.md)
+│   │   ├── schemas.py         # Pydantic records: raw extraction, facts, evidence
+│   │   ├── documents.py       # doc / version / chunk ids, quote location
+│   │   ├── extract.py         # LLM (JSON schema) and rule extractors, validation
+│   │   ├── resolve.py         # entity resolution
+│   │   ├── graph.py           # local JSON graph and Neo4j adapter
+│   │   ├── knowledge.py       # facts on disk, incremental backfill
+│   │   ├── multihop.py        # independent parts, dependent hops, limits, trace
+│   │   ├── graph_retrieval.py # hybrid and graph-assisted search
+│   │   ├── compare.py         # evidence matrix, changes, conflicts, gaps (pandas)
+│   │   ├── verify.py          # source / quote / number / entity checks
+│   │   ├── synthesis.py       # findings and the optional checked LLM answer
+│   │   ├── report.py          # ReportLab PDF
+│   │   ├── service.py         # one service for CLI and API
+│   │   └── cli.py             # python -m src.research.cli
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── pdf_loader.py
@@ -682,6 +748,7 @@ researchlens/
 │   ├── questions_followup.json    # 9 follow-ups + 3 controls (memory)
 │   ├── questions_multimodal.json  # 23 table + 6 figure questions (Phase 4)
 │   ├── evaluate_multimodal.py     # Phase 4 ablation + OCR on scans -> multimodal_results.md
+│   ├── evaluate_research.py       # Phase 5 research mode -> research_results.md
 │   ├── common.py                  # shared corpus, metrics, LLM cache
 │   ├── evaluate.py                # Phase 2 retrieval -> results.md
 │   ├── evaluate_answers.py        # answers -> answer_results.md
@@ -733,6 +800,7 @@ The core RAG engine, independent of the API and the user interface.
 | agent/router.py | Phase 3: compares the question with each paper's first page and narrows the search to a clear winner |
 | agent/memory.py | Phase 3: rewrites follow-ups into standalone questions; per-session history (in-process) |
 | utils/logger.py | JSON logging with a request id; no document text unless enabled |
+| research/*.py | Phase 5 research mode, one module per step; see [docs/research_mode.md](docs/research_mode.md) |
 
 All `__init__.py` files make the folders regular Python packages.
 
@@ -742,6 +810,7 @@ All `__init__.py` files make the folders regular Python packages.
 |---|---|
 | main.py | Creates the FastAPI app, one shared pipeline and the session store; request-id middleware |
 | routes.py | `/health`, `/upload` (saves the index), `/ask` (optional `sources`, `session_id`), `DELETE /session/{id}` |
+| research_routes.py | `/research/status`, `/research/backfill`, `/research/ask`, `/research/report` (Phase 5, created on first use) |
 | schemas.py | Pydantic request and response models |
 
 ### Other folders
@@ -752,6 +821,7 @@ All `__init__.py` files make the folders regular Python packages.
 | data/raw/ | Your PDFs (ignored by Git) |
 | data/processed/ | Reserved for processed text (not used yet) |
 | data/indexes/ | The saved index: FAISS vectors, chunks, parents, manifest (ignored by Git) |
+| data/research/ | Research mode: extracted facts, manifest, local graph (ignored by Git) |
 | notebooks/ | Experiments |
 | evaluation/ | Question set, retrieval and answer benchmarks, and their results |
 | tests/ | pytest suite: unit, integration (fake models), end-to-end and benchmark (real models) |
@@ -764,6 +834,7 @@ All `__init__.py` files make the folders regular Python packages.
 | main.py | Command-line chat |
 | requirements.txt | Pinned Python dependencies |
 | requirements-dev.txt | Adds pytest |
+| requirements-graph.txt | Optional: the Neo4j driver for research mode |
 | pytest.ini | Test paths and markers |
 | .env / .env.example | Local settings (`.env` is ignored by Git) |
 | .gitignore | Keeps the virtual environment, documents, indexes and caches out of Git |
@@ -815,12 +886,23 @@ All `__init__.py` files make the folders regular Python packages.
 - **Decomposition can still add a paper name** to a part ("which variant *of BERT*...")
   because its faithfulness check compares words, not meaning.
 - With a 3B model on a CPU, every extra LLM step costs 3-5 s.
+- **Research mode extraction is slow and partial**: about 60 s per passage with llama3.2:3b on
+  this laptop (a full 5-paper backfill is about 2.5 hours), and some passages fail to give
+  valid JSON in time (5 of 30 measured); they are retried on the next backfill. Its entity
+  types are often wrong (corrected only where the text says a name is a model).
+- **Research findings cover structured facts**: results, extensions, aliases, conflicts and
+  gaps. A question whose answer is plain text ("which pooling strategy") gets the right
+  evidence but no finding unless `--generate` asks the LLM, whose sentences are then only
+  checked by source, quote, number and name, not by meaning (no grounding model).
+- **Dependent questions** are recognized in a few phrasings ("the model that extends X",
+  "the paper that introduced X"); others run as a single search.
 
 ## Roadmap
 
 Next steps, in order:
 
-1. LLM-as-judge faithfulness checks and a larger question set (Phase 5)
+1. A grounding (NLI) model for research-mode verification, and labelled real-paper sets
+   for extraction and contradiction metrics (Phase 5 measures these on fixtures only)
 2. A fix for confident-wrong retrieval (e.g. a stronger reranker, or a check that the
    chunk answers the question) before revisiting corrective retrieval
 3. A tool-calling agent or LangGraph only if a larger local model makes tool choice reliable

@@ -59,3 +59,63 @@ class HealthResponse(BaseModel):
     documents: list[str]
     ollama: bool  # is Ollama reachable
     model_ready: bool  # is the model downloaded
+
+
+# --- Research mode (Phase 5, opt-in: /research/*) ---
+
+class ResearchRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=1000)
+    # The documents to use (leave out for all). Nothing outside them is searched or shown
+    sources: list[str] | None = Field(default=None, max_length=50)
+    graph: bool = True            # graph-assisted retrieval, if a graph is available
+    multihop: bool = True         # plan independent / dependent searches
+    require_graph: bool = False   # fail (503) instead of falling back to hybrid search
+    generate: bool = False        # also let the local LLM write an answer (each sentence checked)
+
+    @field_validator("question")
+    @classmethod
+    def not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("question must not be blank")
+        return value.strip()
+
+
+class BackfillRequest(BaseModel):
+    sources: list[str] | None = Field(default=None, max_length=50)
+    max_units: int = Field(default=0, ge=0, le=10000)   # 0 = every passage
+
+
+class Finding(BaseModel):
+    kind: str                     # bridge, result, comparison, conflict, distinction, gap
+    text: str
+    refs: list[int]
+    verification: str             # supported, unsupported, unverified
+    checks: list[dict] = []
+
+
+class Reference(BaseModel):
+    n: int
+    source: str
+    page: int
+    quote: str
+    doc_id: str | None = None
+    chunk_id: str | None = None
+
+
+class ResearchResponse(BaseModel):
+    question: str
+    scope: list[str]
+    status: str                   # complete, partial
+    plan: dict
+    hops: list[dict]
+    findings: list[Finding]
+    references: list[Reference]
+    uncertainty: str | None = None
+    missing: list[str] = []
+    warnings: list[str] = []
+    entities: dict
+    prose: dict | None = None
+    searcher: str
+    capabilities: dict
+    seconds: float
+    cached: bool = False
