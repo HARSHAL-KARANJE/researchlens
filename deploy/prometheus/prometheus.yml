@@ -1,0 +1,30 @@
+# Prometheus scrapes every API replica and the worker inside the Docker network.
+# DNS service discovery: "api" resolves to one address per replica (docker compose --scale),
+# so new replicas are picked up without editing this file.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: researchlens-api
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["api"]
+        type: A
+        port: 8000
+        refresh_interval: 30s
+
+  - job_name: researchlens-worker
+    dns_sd_configs:
+      - names: ["worker"]
+        type: A
+        port: 9808
+        refresh_interval: 30s
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

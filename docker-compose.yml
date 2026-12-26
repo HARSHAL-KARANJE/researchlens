@@ -1,0 +1,193 @@
+# ResearchLens with Docker Compose.
+#
+#   cp .env.example .env            # then fill in the three secrets (see .env.example)
+#   docker compose up -d --build    # core: nginx + api + worker + postgres + redis + qdrant
+#
+# Optional profiles (add any of them with --profile NAME):
+#   minio       S3-compatible object storage; also set STORAGE_BACKEND=s3 in .env
+#   monitoring  Prometheus (http://localhost:9090) and Grafana (http://localhost:3001)
+#   ollama      Ollama in a container; also set OLLAMA_URL=http://ollama:11434/api/generate
+#               (default: the Ollama already running on the host, which keeps the 2 GB
+#               model out of Docker and works with the host's GPU)
+#
+# Load balancing: docker compose up -d --scale api=2   (nginx spreads requests, see
+# deploy/nginx/nginx.conf). Use VECTOR_BACKEND=qdrant (the default here) with more than one
+# API replica: FAISS files on a shared volume are not meant for several writers.
+#
+# Memory: core stack about 3 GB (each api / worker process holds the embedding and reranker
+# models, ~1 GB); Ollama with llama3.2:3b about 3 GB more. See docs/deployment.md.
+
+name: researchlens
+
+x-app: &app
+  build: .
+  image: ${IMAGE_REGISTRY:-}researchlens-api:${IMAGE_TAG:-latest}   # IMAGE_REGISTRY e.g. ghcr.io/you/
+  restart: unless-stopped
+  env_file: .env
+  environment: &app-env
+    RESEARCHLENS_ENVIRONMENT: production
+    RESEARCHLENS_LEGACY_API: "false"
+    RESEARCHLENS_DATABASE_URL: postgresql+psycopg://researchlens:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/researchlens
+    RESEARCHLENS_REDIS_URL: redis://redis:6379/0
+    RESEARCHLENS_INGEST_MODE: celery
+    RESEARCHLENS_VECTOR_BACKEND: ${VECTOR_BACKEND:-qdrant}
+    RESEARCHLENS_QDRANT_URL: http://qdrant:6333
+    RESEARCHLENS_VECTOR_DIR: /app/data/vectors
+    RESEARCHLENS_STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+    RESEARCHLENS_STORAGE_DIR: /app/data/objects
+    RESEARCHLENS_S3_ENDPOINT_URL: http://minio:9000
+    RESEARCHLENS_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-researchlens}
+    RESEARCHLENS_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-}
+    RESEARCHLENS_RESEARCH_DIR: /app/data/research
+    RESEARCHLENS_OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/api/generate}
+    RESEARCHLENS_PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+    RESEARCHLENS_CORS_ORIGINS: ${PUBLIC_URL:-http://localhost:8080}
+    # Docker's private ranges: X-Forwarded-For is believed only from nginx inside the network
+    RESEARCHLENS_TRUSTED_PROXIES: 172.16.0.0/12,192.168.0.0/16,10.0.0.0/8
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - app-data:/app/data
+    - hf-cache:/home/app/.cache/huggingface
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    qdrant: { condition: service_started }
+
+services:
+  web:
+    build: ./frontend
+    image: ${IMAGE_REGISTRY:-}researchlens-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-8080}:8080"]
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/security_headers.conf:/etc/nginx/security_headers.conf:ro
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    <<: *app
+    # Every replica runs 'alembic upgrade head' at start; a PostgreSQL advisory lock in
+    # migrations/env.py makes them take turns, so two replicas never migrate at once
+    environment:
+      <<: *app-env
+      RESEARCHLENS_DB_MIGRATE_ON_START: "true"
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health/ready"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+    deploy:
+      resources:
+        limits: { memory: 2g }
+
+  worker:
+    <<: *app
+    command: ["celery", "-A", "src.workers.celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
+    environment:
+      <<: *app-env
+      RESEARCHLENS_DB_MIGRATE_ON_START: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A src.workers.celery_app inspect ping -d celery@$$HOSTNAME --timeout 10 || exit 1"]
+      interval: 60s
+      timeout: 20s
+      start_period: 60s
+      retries: 3
+    deploy:
+      resources:
+        limits: { memory: 2g }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: researchlens
+      POSTGRES_DB: researchlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U researchlens -d researchlens"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # AOF so queued ingestion tasks survive a Redis restart. noeviction: Redis must never drop
+    # a queued task to make room; cache entries leave by their TTL, and a full cache fails safe
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.0
+    restart: unless-stopped
+    volumes: [qdrant-data:/qdrant/storage]
+    expose: ["6333"]
+
+  minio:
+    profiles: ["minio"]
+    image: minio/minio:latest           # pin a RELEASE tag in production
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-researchlens}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env for the minio profile}
+    ports: ["127.0.0.1:9001:9001"]      # console, local only
+    volumes: [minio-data:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest         # pin a version in production
+    restart: unless-stopped
+    volumes: [ollama-models:/root/.ollama]
+    expose: ["11434"]
+    # First run: docker compose exec ollama ollama pull llama3.2:3b
+
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    profiles: ["monitoring"]
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env for the monitoring profile}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  app-data:
+  hf-cache:
+  pg-data:
+  redis-data:
+  qdrant-data:
+  minio-data:
+  ollama-models:
+  prometheus-data:
+  grafana-data:

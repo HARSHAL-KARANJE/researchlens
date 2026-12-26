@@ -1,0 +1,34 @@
+# Alert rules. No Alertmanager is configured: they show on the Prometheus "Alerts" page and
+# in Grafana. Thresholds are starting points for a CPU-only single host.
+
+groups:
+  - name: researchlens
+    rules:
+      - alert: ApiDown
+        expr: up{job="researchlens-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "An API replica is not answering /metrics" }
+
+      - alert: HighErrorRate
+        expr: sum(rate(researchlens_http_errors_total[5m])) / clamp_min(sum(rate(researchlens_http_requests_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "More than 5% of requests fail with a server error" }
+
+      - alert: SlowAnswers
+        expr: histogram_quantile(0.95, sum by (le) (rate(researchlens_generation_duration_seconds_bucket[10m]))) > 120
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "p95 generation time above 2 minutes" }
+
+      - alert: IngestionFailures
+        expr: increase(researchlens_tasks_total{status="failed"}[30m]) > 3
+        labels: { severity: warning }
+        annotations: { summary: "Several documents failed to process in 30 minutes" }
+
+      - alert: JobsStuck
+        expr: researchlens_jobs{status="queued"} > 20
+        for: 30m
+        labels: { severity: warning }
+        annotations: { summary: "Processing queue is not draining (is the worker running?)" }
