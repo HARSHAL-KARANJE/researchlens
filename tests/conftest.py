@@ -38,15 +38,20 @@ def words(text: str) -> list[str]:
 def pytest_addoption(parser):
     parser.addoption("--e2e", action="store_true", help="run end-to-end tests with the real models and Ollama")
     parser.addoption("--benchmark", action="store_true", help="run performance benchmarks (real models)")
+    parser.addoption("--integration", action="store_true",
+                     help="run Phase 6 integration tests against real PostgreSQL / Redis / Qdrant / MinIO")
 
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "e2e: needs the real embedding/reranker models and Ollama")
     config.addinivalue_line("markers", "benchmark: performance measurement with the real models")
+    config.addinivalue_line("markers", "integration: needs the Docker services (run with --integration)")
 
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
+        if "integration" in item.keywords and not config.getoption("--integration"):
+            item.add_marker(pytest.mark.skip(reason="integration test: run with --integration"))
         if "e2e" in item.keywords and not config.getoption("--e2e"):
             item.add_marker(pytest.mark.skip(reason="end-to-end test: run with --e2e"))
         if "benchmark" in item.keywords and not config.getoption("--benchmark"):
