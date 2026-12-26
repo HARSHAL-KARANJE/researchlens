@@ -69,6 +69,10 @@ def fingerprint(settings: dict, pdfs: list[Path]) -> dict:
         "top_k": cfg.TOP_K,
         "chunking": [cfg.CHUNK_SIZE, cfg.CHUNK_OVERLAP, cfg.PARENT_SIZE, cfg.CHILD_SIZE, cfg.CHILD_OVERLAP],
         "phase3_flags": {"corrective": cfg.CORRECTIVE, "decompose": cfg.DECOMPOSE, "route": cfg.ROUTE},
+        # Phase 4 changes what is indexed. Only recorded when on, so answers saved with
+        # it off (all of them so far) keep matching
+        **({"phase4_flags": {"tables": cfg.TABLES, "figures": cfg.FIGURES, "ocr": cfg.OCR}}
+           if cfg.TABLES or cfg.FIGURES or cfg.OCR else {}),
         "setup": settings,
         "prompt": sha(INSTRUCTIONS.encode("utf-8")),
         "questions": sha(QUESTIONS.read_bytes()),

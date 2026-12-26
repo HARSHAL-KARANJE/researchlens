@@ -61,6 +61,32 @@ def test_follow_up_is_resolved_by_memory(pipeline, ollama_up):
     assert "0.1" in result["answer"]
 
 
+@pytest.fixture(scope="module")
+def multimodal_pipeline():
+    if not (CORPUS / "attention.pdf").exists():
+        pytest.skip("no evaluation corpus: run evaluation/download_corpus.py")
+    from src.pipeline.rag_pipeline import RAGPipeline
+    rag = RAGPipeline(tables=True, figures=True, ocr=True)
+    rag.add_pdf(str(CORPUS / "attention.pdf"))
+    return rag
+
+
+@pytest.mark.e2e
+def test_table_value_is_answered_from_the_table(multimodal_pipeline, ollama_up):
+    # 3.3 (x 10^18 FLOPs) is only in Table 2, not in the paper's ordinary text. Question tab-3 of
+    # evaluation/questions_multimodal.json: refused text-only, correct with tables (run 3).
+    # (tab-1, ConvS2S 40.46, is refused by the 3B model even with the table retrieved first)
+    result = multimodal_pipeline.ask("What is the training cost in FLOPs of the base Transformer model?")
+    assert "3.3" in result["answer"]
+    assert any("Table 2" in s["labels"] for s in result["sources"] + result["retrieved"])
+
+
+@pytest.mark.e2e
+def test_figure_image_words_are_read_by_ocr(multimodal_pipeline):
+    figure = [c for c in multimodal_pipeline.store.chunks if c.get("label") == "Figure 1"]
+    assert figure and "Feed Forward" in " ".join(c["text"] for c in figure)
+
+
 @pytest.mark.benchmark
 def test_retrieval_latency(pipeline):
     questions = ["How many attention heads does the Transformer use?", "Which library does DPR use to index?",

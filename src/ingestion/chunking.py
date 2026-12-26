@@ -54,8 +54,12 @@ def chunk_parent_child(
 
 # The text used for SEARCHING a chunk: its section title + its text
 # ("3.5 Positional Encoding: Since our model contains no recurrence ...")
-# The title adds the topic words a chunk from the middle of a section is missing
+# The title adds the topic words a chunk from the middle of a section is missing.
+# A piece of a table or figure (Phase 4) gets its caption and column names instead
+# ("Table 2: ... BLEU EN-DE | EN-FR: | Transformer (big) | 28.4 | 41.8 |")
 def search_text(chunk: dict) -> str:
+    if chunk.get("context"):
+        return f"{chunk['context']}: {chunk['text']}"
     if chunk.get("section"):
         return f"{chunk['section']}: {chunk['text']}"
     return chunk["text"]

@@ -10,7 +10,10 @@ def build_context(chunks: list[dict]) -> str:
     parts = []
     for chunk in chunks:
         label = f"[{chunk['source']}, page {chunk['page']}]"
-        if chunk.get("section"):
+        if chunk.get("label"):
+            # A table or figure (Phase 4): "[bert.pdf, page 6] (Table 1)"
+            label += f" ({chunk['label']})"
+        elif chunk.get("section"):
             label += f" (section {chunk['section']})"
         parts.append(f"{label}\n{chunk['text']}")
 
