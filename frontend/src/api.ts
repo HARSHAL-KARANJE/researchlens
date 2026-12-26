@@ -39,9 +39,58 @@ export interface Job {
   progress: number
   attempts: number
   error: string | null
+  trace?: WorkflowStep[] | null
   created_at: string
   started_at: string | null
   finished_at: string | null
+}
+
+/** One step of the workflow trace (src/services/workflow.py). */
+export interface WorkflowItem {
+  source: string
+  page: number
+  section: string | null
+  score?: number | null
+  passed?: boolean
+}
+
+export interface WorkflowStep {
+  id: string
+  title: string
+  tech: string
+  what: string
+  status: 'done' | 'running' | 'skipped' | 'failed' | 'hit' | 'miss'
+  ms: number | null
+  details: Record<string, unknown>
+  items?: WorkflowItem[]
+}
+
+export interface Confidence {
+  level: 'high' | 'medium' | 'low' | 'unknown'
+  top_rerank: number | null
+  mean_rerank: number | null
+  threshold: number
+  passages_above_threshold: number
+  passages: number
+  cited: boolean
+  citations_removed: number
+  rule: string
+}
+
+export interface Benchmark {
+  label: string
+  note: string
+  retrieval: { source: string; recall_at_1: number; recall_at_3: number; recall_at_5: number; mrr: number; meaning: string }
+  answers: {
+    source: string
+    answered: number
+    correct: number
+    correct_when_answered: number
+    unanswerable_refused: number
+    refusal_accuracy: number
+    invented_number: number
+    meaning: string
+  }
 }
 
 export interface Source {
@@ -104,6 +153,9 @@ export interface FinalEvent {
   standalone_question?: string
   verification: Verification | null
   stats: Record<string, unknown>
+  workflow?: WorkflowStep[]
+  confidence?: Confidence | null
+  benchmark?: Benchmark | null
 }
 
 export class ApiError extends Error {
@@ -272,6 +324,7 @@ export interface StreamHandlers {
   progress?: (data: { stage: string }) => void
   evidence?: (data: { standalone_question: string; passages: Passage[] }) => void
   token?: (data: { text: string; draft: boolean }) => void
+  workflow?: (data: { steps: WorkflowStep[] }) => void
   final?: (data: FinalEvent) => void
   error?: (data: { code: string; message: string }) => void
 }
