@@ -433,3 +433,32 @@ cp .env.example .env && docker compose up -d --build
 - `git diff --check`: clean. Only LF→CRLF notices.
 - Ignored: caches and `frontend/node_modules`. No `data/app`, `data/vectors` or `data/objects`
   were created in the repo.
+
+## Update: first CI runs (2026-12-26)
+
+The first GitHub Actions run after the merge failed in 6 of 7 jobs. They were fixed in
+`fix/ci` (PR #14), and every job now passes:
+
+| Job | Result | What it now verifies |
+|---|---|---|
+| unit | 396 passed, 13 skipped | the suite on Linux |
+| integration | **6 passed** | real PostgreSQL 17, Redis 8, a Qdrant server and an S3-compatible server (RustFS): cache and rate limits shared across replicas, owner-filtered vector search, object round trip and presigned URLs, and the whole API flow on all four |
+| typecheck | mypy clean on the Phase 6 packages | Phase 1-5 modules excluded (`ignore_errors`; typing debt) |
+| frontend | oxlint clean, TypeScript strict, **production build succeeds** | |
+| docker | **both images build**; `docker compose config` is valid for every profile | |
+| audit | passes; blocking | the known pre-Phase-6 ML advisories are listed explicitly in ci.yml; any new one fails |
+| lint | ruff clean | |
+
+Bugs these runs found, all fixed with tests:
+- The S3 store requested AWS encryption (SSE-S3) based on the global setting instead of its
+  own endpoint. A real S3-compatible server rejected the uploads.
+- A Phase 5 test depended on the optional `neo4j` package being installed.
+- Two React effects set state synchronously.
+
+Changed:
+- MinIO's images are no longer pullable anonymously, so the compose profile is now `s3`,
+  using RustFS.
+- Optional profiles no longer require their passwords for a plain `docker compose up`.
+
+Still not run: the compose stack as a whole (`up`), nginx with live traffic, a Celery worker
+against Redis, and the frontend in a browser.
