@@ -1,0 +1,42 @@
+# Tool settings only (the project is run from the repository, not installed as a package)
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks", "frontend", "data"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle errors, bugbear, bandit-style security checks
+select = ["F", "E", "W", "B", "S"]
+ignore = [
+    "E501",    # long lines: the formatter's line length is a guideline here
+    "S101",    # assert is how pytest works
+    "B008",    # FastAPI's Depends(...) in defaults is the framework's pattern
+    "B023",    # closures called inside the same loop iteration (reviewed: all false positives)
+    "B904",    # `raise HTTPException(...)` inside except is the FastAPI idiom; the cause is logged
+    "B905",    # zip(strict=) on lists built side by side from the same source
+    "E731",    # small lambdas in evaluation scripts
+    "E741",    # `l` as a loop name
+    "S110",    # deliberate fail-safe `except: pass` (metrics / tracing / cache must never break a request)
+    "S310",    # urllib to the configured Ollama URL (http only, from settings)
+    "S324",    # sha1 / md5 used for stable ids and cache keys, not for security
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311", "B017"]   # fake passwords, temp paths, random
+"evaluation/**" = ["S311", "F841"]
+"api/routes.py" = ["B018"]      # `doc.page_count` forces PyMuPDF to parse the file (legacy API)
+"loadtest/**" = ["S311", "S105"]   # passwords of throwaway test accounts
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
+# Checked in CI: the Phase 6 packages (the older pipeline code predates type checking)
+files = [
+    "src/core", "src/db", "src/security", "src/storage", "src/vectors", "src/cache",
+    "src/observability", "src/services", "src/workers", "api/v1",
+]

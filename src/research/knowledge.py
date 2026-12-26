@@ -107,7 +107,7 @@ class KnowledgeBase:
     # Documents whose PDF has changed since its facts were extracted
     def stale(self, raw_dir: str | Path) -> list[str]:
         out = []
-        for doc_id, entry in self.docs().items():
+        for entry in self.docs().values():
             path = Path(raw_dir) / entry["source"]
             if not path.exists() or version_of(path) != entry["version_id"]:
                 out.append(entry["source"])
