@@ -71,8 +71,8 @@ Sources:
 | **1. Basic RAG** | Ingestion, embeddings, FAISS, Ollama, citations, FastAPI | **Done** |
 | **2. Advanced RAG** | BM25, hybrid search, RRF, reranking, query rewriting, parent-child and section-aware chunking, compression, metadata filtering, saved index, evaluation | **Done** |
 | **3. Agentic RAG** | Conversation memory, query decomposition, routing, corrective retrieval, all measured; tests, settings, logging | **Done** (rule-driven; tool-calling agent and LangGraph not built, see [what kind of system](evaluation/phase3_report.md#5-what-kind-of-system-this-is)) |
-| 4. Multimodal RAG | OCR, tables, images | Planned (optional) |
-| **5. Research mode** | Structured extraction, evidence records, entity resolution, graph (local / Neo4j), multi-hop and graph-assisted retrieval, comparisons, contradictions, gaps, verification, PDF reports | **Built, under review** (see [Phase 5 results](#phase-5-research-mode)) |
+| **4. Multimodal RAG** | OCR of scanned pages, tables as Markdown, figure captions and words, all measured | **Done** (OCR on by default; tables and figures are switches, see [Phase 4 results](#phase-4-multimodal-ingestion)) |
+| **5. Research mode** | Structured extraction, evidence records, entity resolution, graph (local / Neo4j), multi-hop and graph-assisted retrieval, comparisons, contradictions, gaps, verification, PDF reports | **Done** (see [Phase 5 results](#phase-5-research-mode)) |
 | 6. Production | React frontend, PostgreSQL, Redis, Qdrant, auth, Docker, CI/CD | Planned |
 
 ## Results
@@ -151,6 +151,36 @@ Why corrective retrieval does not help here: the misses are *confident and wrong
 scores high but comes from the wrong page, so a weak-score trigger never fires, while most
 questions that do trigger it are unanswerable ones. The features that are off stay in the code and
 are tested, so they can be switched on per deployment (`RESEARCHLENS_DECOMPOSE=true`, ...).
+
+### Phase 4 multimodal ingestion
+
+Measured on the same 5 papers with 23 table questions, 6 figure questions, the 68 main
+questions as a regression check, and 2 of the papers turned into image-only scans. Full
+tables: [evaluation/multimodal_results.md](evaluation/multimodal_results.md). Small samples:
+one table question is about 4 points, one figure question about 17.
+
+| Configuration | Table questions correct | Figure questions correct | Changed main questions correct | Main Recall@3 | Index time |
+|---|---|---|---|---|---|
+| **Text only (+ OCR, the default)** | **35%** | **50%** | **95%** | **0.74** | **43 s** |
+| + tables | 57% | 33% | 85% | 0.74 | 64-71 s |
+| + tables + figures | 57% | 67% | 80% | 0.74 | 69 s |
+
+| Scanned papers (21 questions) | Recall@3 | Answerable answered |
+|---|---|---|
+| Text PDFs (upper bound) | 0.62 | 90% |
+| Scans, OCR off | 0.00 (files skipped) | 43% |
+| **Scans, OCR on (default)** | **0.57** | **90%** |
+
+- **OCR is on** because it costs nothing on text PDFs (checked: the extracted text of all 5
+  papers is identical, no page is OCR'd) and turns unreadable scans into searchable ones.
+  OCR word accuracy is 83% on average (worst page 31%), at about 10 s per page.
+- **Tables are a switch, off.** All 23 table answers are in the extracted tables, and table
+  questions go from 35% to 57% correct, but 2 of the 20 main questions whose context changes
+  are lost (95% → 85%). For table-heavy questions, turn it on (`RESEARCHLENS_TABLES=true`).
+- **Figures are a switch, off.** The figure chunk is retrieved for 4 of 6 figure questions, but
+  figure answers are usually in the body text too, and the main questions lose more (80%).
+- "Changed main questions": only the 21 main questions whose retrieved context Phase 4 changes
+  are asked again; the other 47 get the identical prompt, so the identical answer.
 
 ### Phase 5 research mode
 
@@ -258,9 +288,9 @@ PDFs are not stored in Git (`data/raw/*` is ignored), so add your own:
 copy "C:\path\to\your\paper.pdf" data\raw\sample.pdf
 ```
 
-PDFs with selectable text work as they are. A scanned PDF (pages that are pictures) needs
-OCR: start with `$env:RESEARCHLENS_OCR = "true"`. It runs locally but is slow on a CPU:
-about 10-20 s per page (measured on this laptop), so a 15-page scan takes a few minutes once.
+PDFs with selectable text work as they are. A scanned PDF (pages that are pictures) is read
+with local OCR, which is on by default. It is slow on a CPU: about 10 s per page (measured on
+this laptop), so a 15-page scan takes a few minutes once. Pages that have text are never OCR'd.
 
 ## Running the project
 
@@ -536,7 +566,7 @@ $env:RESEARCHLENS_CORRECTIVE = "true"      # turn a Phase 3 feature on for the A
 | `route` | `False` (`RESEARCHLENS_ROUTE`) | Phase 3: search only the paper a question is clearly about |
 | `tables` | `False` (`RESEARCHLENS_TABLES`) | Phase 4: also index every table as Markdown with its caption |
 | `figures` | `False` (`RESEARCHLENS_FIGURES`) | Phase 4: also index every figure's caption and the words inside it |
-| `ocr` | `False` (`RESEARCHLENS_OCR`) | Phase 4: read scanned pages and the words in figure images with local OCR |
+| `ocr` | `True` (`RESEARCHLENS_OCR`) | Phase 4: read scanned pages (and, with `figures`, the words in figure images) with local OCR |
 
 Changing a Phase 4 switch changes what is indexed, so the saved index is rebuilt on the
 next start (once).
@@ -562,7 +592,7 @@ The defaults are what the evaluation supported (see [Phase 3 results](#phase-3-a
 | `ROUTER_MIN_SIMILARITY` / `ROUTER_MARGIN` | `0.65` / `0.03` | A paper is chosen only if this similar and this far ahead (0.45 routed wrongly 2 times in 19) |
 | `MEMORY_MAX_TURNS` / `MEMORY_USE_TURNS` / `MEMORY_MAX_SESSIONS` | `4` / `2` / `100` | Turns kept, turns read by the rewriter, sessions kept |
 | `INDEX_DIR` / `RAW_DIR` / `MAX_UPLOAD_MB` | `data/indexes` / `data/raw` / `50` | Storage and upload limit |
-| `OCR_DPI` / `OCR_MIN_CHARS` | `150` / `50` | Page resolution for OCR; a page with less text than this and an image is OCR'd |
+| `OCR_DPI` / `OCR_MIN_CHARS` | `100` / `50` | Page resolution for OCR; a page with less text than this and an image is OCR'd |
 | `LOG_LEVEL` / `LOG_CONTENT` | `INFO` / `false` | Logging; content logging is off by default |
 
 The saved index is rebuilt automatically when a PDF changes or the chunking settings change.
@@ -831,7 +861,7 @@ All `__init__.py` files make the folders regular Python packages.
 
 ## Known limitations
 
-- **Tables and scans need a switch** (`tables`, `ocr`), and are only as good as their
+- **Tables need a switch** (`tables`), and tables and scans are only as good as their
   extraction: table detection misses some tables (rules-free, side-by-side), and OCR
   sometimes drops spaces ("connectedlayers"). Tables on a scanned page are read as text.
 - **Images are not understood.** A figure is found by its caption and the words inside
@@ -876,4 +906,4 @@ Next steps, in order:
 2. A fix for confident-wrong retrieval (e.g. a stronger reranker, or a check that the
    chunk answers the question) before revisiting corrective retrieval
 3. A tool-calling agent or LangGraph only if a larger local model makes tool choice reliable
-4. Multimodal (Phase 4), then Qdrant, Docker and a frontend (Phase 6)
+4. Qdrant, Docker and a frontend (Phase 6)

@@ -80,7 +80,10 @@ MEMORY_ANSWER_CHARS = _env("MEMORY_ANSWER_CHARS", 1000) # stored per answer
 # Changing any of these rebuilds the saved index on the next start
 TABLES = _env("TABLES", False)          # index each table as Markdown with its caption
 FIGURES = _env("FIGURES", False)        # index each figure's caption and the words inside it
-OCR = _env("OCR", False)                # read scanned pages (and figure images) with local OCR
+OCR = _env("OCR", True)                 # read scanned pages (and figure images) with local OCR
+# Defaults from evaluation/multimodal_results.md (run 3): OCR is on because it leaves text PDFs
+# exactly as before (no page is OCR'd) and lifts Recall@3 on scans from 0.00 to 0.57. Tables and
+# figures stay off: they help table / figure questions but cost some ordinary questions
 # Resolution pages are rendered at for OCR. 100, not higher: at 150-200 dpi the OCR model
 # drops most spaces between words (word accuracy ~55% vs 79-98% at 100 dpi, characters
 # ~99% either way), and it is not faster. Measured in evaluation/multimodal_results.md

@@ -298,5 +298,557 @@
  "8c8f622b3ac71726894a006887b79475ec9ff23c7bacfa1bc9fe992b568e7d2d": {
   "reply": "What does the anchor do in the BERT model?\nWhat does the positive and negative training setup try to achieve in the BERT model?\nWhat does the BERT model try to achieve?",
   "ms": 3309.5
+ },
+ "f7d9194ba96f920a15e25cb9214d65ef3d21813bc6d0a908c35fb6ea2f65b7be": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 28120.5
+ },
+ "8daa3e33d069c9993c8a259bc1f116ee1df6e2e570c86c71c85b6f9b2b4ec083": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 9832.7
+ },
+ "8eb1a47c88303e0cd8a78f655be11c1c5114601cff436d877257377bfaf9d66f": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 4083.8
+ },
+ "afd8ecc66a0cfa5d1e838a2eea1897fa7668b9fc3c7bd0f65a2fc0c84d4b54c3": {
+  "reply": "According to Table 3, row (E) of the big Transformer model has a development-set perplexity of 4.33.",
+  "ms": 15628.0
+ },
+ "eab7c4b4206d899e4189049f260effda046e43bb421c0af89e3d396544f1b97d": {
+  "reply": "The big Transformer (BERTLARGE) has 340M parameters. [bert.pdf, page 5]",
+  "ms": 12911.3
+ },
+ "cb3bf36e9303510c4acbf25cae292cbac15a15f463be332a245159d17cb48aec": {
+  "reply": "According to the context, the 4-layer Transformer gets a WSJ 23 F1 score of 91.3 with semi-supervised training. [Table 4, section 6.3 English Constituency Parsing]",
+  "ms": 12416.4
+ },
+ "4526e64bae696f814491106bbdc192d78dacb2de1740595472ea19c81c6ea28e": {
+  "reply": "According to Table 1 in the context, BERTLARGE achieves a score of 89.3 on the CoLA task.",
+  "ms": 16947.7
+ },
+ "5ad5fbe535cb30291f549c36eff73573368cfe9fb4ee661e62776b05596cb189": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 14482.8
+ },
+ "6718f0c41ca62e5505ce2b88f170d7548d7c9f4aa6a88445aadfc6f665cc09f9": {
+  "reply": "According to Table 5 in the context, the MNLI-m accuracy of BERTBASE without the next sentence prediction (NSP) task is 83.9.",
+  "ms": 16562.7
+ },
+ "77e8748a78ab5ce9055e5865e08210ede4936c81e59858ccb2cceb13fea9d939": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 13449.3
+ },
+ "19907a970be80811bf58f025f6cd0721833593e3510f55a6558f63a470a11db3": {
+  "reply": "According to Table 7 in the context, the feature-based approach gets a Dev F1 of 95.5 by concatenating the last four hidden layers.",
+  "ms": 8723.2
+ },
+ "310b4df0f2b809c9687b525a0b5b0d01bf178a7ff5420a7e36603145bf722aee": {
+  "reply": "According to Table 1 in the context, the TriviaQA dataset has 11,313 test questions.",
+  "ms": 14563.7
+ },
+ "0a5af7cc90820dcb28ae9373c91b801d5157d75749628cae7e47fdf2cfd876ff": {
+  "reply": "According to Table 6 in the context, BM25 reaches a top-20 retrieval accuracy of 59.1% on Natural Questions.",
+  "ms": 15859.5
+ },
+ "496d015ce0f59c4867715cc6901bafeef3a2de7b6cd76a6ff229efd098fef702": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 15474.1
+ },
+ "5482dcc3596face3efe7271dd9272791b7b6a37437bfa4a8818578d4cb98f768": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 10957.6
+ },
+ "458ea6c1c1454f81f38dfd3b129620a903992a7cc82d6675f0854d1b1c24d54d": {
+  "reply": "The MS-MARCO dataset has 153726 training instances. [file.pdf, page 3]",
+  "ms": 8936.0
+ },
+ "6f50e33a1bc3370527e45cf873c3fe438e0083637ceecee9f9d3cbd320c85bfc": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 17978.7
+ },
+ "4c1fcc8b162ea6d884187b178a49b98c7b8976359f7076d0ea30e5f52f7dd302": {
+  "reply": "According to Table 4, in the human assessment, RAG was judged better than BART for factuality in 42.7% of cases.",
+  "ms": 18410.4
+ },
+ "fc9083133bdc8b702fec3e8ff205fbd2c2d757dd2d33e92504b8a6a2639c84a9": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 14840.1
+ },
+ "0722e7632a4c3021553e273759d42a8fd464d8309b555496207e5ad4b46f8a12": {
+  "reply": "According to the context, on a GPU, SBERT-base with smart batching is about 55% faster than Universal Sentence Encoder, and the computation speed of Universal Sentence Encoder on a GPU is not provided. However, we can infer that the computation speed of SBERT-base with smart batching on a GPU is higher than that of Universal Sentence Encoder on a GPU.\n\nUnfortunately, the exact number of sentences per second that SBERT-base with smart batching encodes on a GPU is not provided in the context.",
+  "ms": 23661.1
+ },
+ "e69bbc9cc37a56e258335266a5c4afe75e8a0de0ebe67978210a83d1301f90ee": {
+  "reply": "According to the context, SBERT-WikiSec-large reaches an accuracy of 0.8078 on the Wikipedia section triplets dataset. [sbert.pdf, page 5]",
+  "ms": 17484.2
+ },
+ "b7bd2e1487cf0b65fffb35cc55ea0f0226b190105bbec749929819a48293e946": {
+  "reply": "SBERT-NLI-STSb-large reaches a Spearman correlation of 86.10 ± 0.13 on the STS benchmark. [sbert.pdf, page 2]",
+  "ms": 7861.8
+ },
+ "824e174ad2db397ecedc82eafc8ab2b5e7bcfc5f888910ceaec52987e43c1c18": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 15292.2
+ },
+ "7619a56ecb1f411bbaec9bb1c836b0519ed9f5a1d43095e01a398e3550ae6a93": {
+  "reply": "According to the context, the sub-layers drawn inside an encoder block in the Transformer architecture diagram are:\n\n1. A multi-head self-attention mechanism\n2. A simple, position-wise fully connected feed-forward network\n\nThese sub-layers are described in section 3.1 Encoder and Decoder Stacks of the attention.pdf document, page 3.",
+  "ms": 16218.5
+ },
+ "75c2de9b952d0ab52e2f60e780b89b468f10708245582d8d8083c1c2e8468e5d": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 6919.0
+ },
+ "4f9451cd27d98999e9faf6a5553460d31ed06491fdb5af0abc91f8ba263cf076": {
+  "reply": "The x-axis of the plot comparing DPR trained on different numbers of examples with BM25 is the number of training examples used.",
+  "ms": 18156.1
+ },
+ "3373f323f8630ee9d2fd19403e93dc2c3d169a99b0a913136f42aa06d490012f": {
+  "reply": "According to Figure 2 in the context, the input embeddings are constructed by summing the corresponding token embeddings, segment embeddings, and position embeddings.",
+  "ms": 11505.1
+ },
+ "1513a182b77f00203e3cb6632be5476753118f5dd34dbeaf86a2b13cfcde7630": {
+  "reply": "According to Figure 3 (left) in the context, the retrievers compared in the plot of NQ answer recall as more documents are retrieved are:\n\n1. RAG-Seq\n2. Fixed DPR\n3. BM25",
+  "ms": 20286.3
+ },
+ "90b6cf6366d9e8aaa4881eb31d8d96ecc1ff434769b59cb85d83bfe844e26e0d": {
+  "reply": "The annotation interface for human evaluation asks the annotators to research the topic using the internet, and were given detailed instructions and worked examples in a full instructions tab.",
+  "ms": 20228.6
+ },
+ "7ba937b993af10d9b11f01d9a098e06dd5e137600da43088ffb37f826627ae75": {
+  "reply": "BERT was pre-trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). [bert.pdf, page 3]",
+  "ms": 18056.3
+ },
+ "763dc29b30d690a9d8930473a8c061578dd7b4015008a786d610e00b23a70d25": {
+  "reply": "According to section 5.2 Effect of Model Size [bert.pdf, page 8], the layer count, hidden size, and number of heads of BERT-Base are:\n\n- Layer count (L): 12\n- Hidden size (H): 768\n- Number of heads (A): 12",
+  "ms": 19716.2
+ },
+ "81d98e20a5c77d6a9bd48f085958dbcefd14048bd121c0fdcd8658ac47f5b99d": {
+  "reply": "According to the context, BERT reaches a SQuAD v1.1 test F1 score of 93.2. [bert.pdf, page 3]",
+  "ms": 22297.8
+ },
+ "06d1ddc15ea2aab4f1a11bdaea8a271d9ebc4c3b92a2344ba1863fc902d4f8b1": {
+  "reply": "The closeness between a question and a passage is computed using the dot product of their vectors, specifically the inner product, which is equivalent to cosine similarity for unit vectors. [dpr.pdf, page 1]",
+  "ms": 18432.2
+ },
+ "6ef14913df7a7855d6ddc228c3a2149f6e62a4a21f439b45d37b39dc8f0ffd72": {
+  "reply": "According to Table 2 in the DPR document, DPR beats Lucene-BM25 in top-20 accuracy by 78.4% - 59.1% = 19.3% on Natural Questions.",
+  "ms": 18377.0
+ },
+ "6b27e8d9ad41b78a2a647f8e91911c6829266eae0a6d4adba34ab0a783dfbded": {
+  "reply": "The default pooling strategy for SBERT is MEAN. [sbert.pdf, page 3]",
+  "ms": 16969.3
+ },
+ "619d9f9265dc6359ea95d89d9c6f1e18cd019cac887bc8d1847dc7e0ee0b7cf4": {
+  "reply": "According to the context, SBERT was trained on the NLI datasets, but the specific datasets are not mentioned. However, it is mentioned that SBERT-NLI-base and SBERT-NLI-large were trained on the NLI datasets, and that SBERT-NLI-base was also trained on the STS benchmark dataset.",
+  "ms": 20324.8
+ },
+ "8446c067d139cf216178591435c47d53e36c6f6153cf5a34eee6771227117eeb": {
+  "reply": "The loss function used for the regression objective function in SBERT is mean-squared-error loss. [sbert.pdf, page 3] (section 3 Model)",
+  "ms": 15116.4
+ },
+ "26abe05f1792b1230a4046e789550cd6319da2b1c981759b7ebd12bfe58ed7b0": {
+  "reply": "The toolkit used to evaluate SBERT on transfer tasks is SentEval (Conneau and Kiela, 2018).",
+  "ms": 15369.4
+ },
+ "909c1b9d9c96201427a5d4c20841059881ef7bc55b0814499a51b731f893793f": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 13468.1
+ },
+ "d32b85a0d405d9360a22620a048e37b6fd45ab2b2479f623b7edeecb97f76657": {
+  "reply": "The GNMT + RL ensemble reaches a BLEU score of 26.30 on the English-to-German test. [attention.pdf, page 8]",
+  "ms": 10772.2
+ },
+ "1c756cff0d5602f2fb1f61be38b74c35a7890b107f4880b3feabc318e1ad44d8": {
+  "reply": "The training cost in FLOPs of the base Transformer model is 3.3 · 1018.",
+  "ms": 12504.2
+ },
+ "4de3e83809580f208be82199c76c3c5afec705b94ca942087120f940cb46f38a": {
+  "reply": "The big Transformer reaches a development-set perplexity of 4.33 in the table of architecture variations. [attention.pdf, page 9] (Table 3)",
+  "ms": 16113.7
+ },
+ "6f0c61a5840341cf01b7103683bc93505c24bc7dda67a29d8623bb59352f0403": {
+  "reply": "According to [attention.pdf, page 8] (section 6.1 Machine Translation), the big Transformer model has 100M parameters.",
+  "ms": 12755.6
+ },
+ "b51e92fdf66827e2ebf0c8b9ce463128d0f64b2f1ad8daa01d3b31545fab6c4b": {
+  "reply": "The 4-layer Transformer gets a WSJ 23 F1 of 92.7 with semi-supervised training. [attention.pdf, page 10]",
+  "ms": 14098.4
+ },
+ "f7f447dac5440964cc6acfa3a18b4c4ee0bc2fb2c5a4bcb0233c73e60bed4969": {
+  "reply": "According to Table 1 in the context, BERTLARGE obtains a score of 86.7/85.9 on the CoLA task.",
+  "ms": 18385.0
+ },
+ "983b58be8ca7f879f0b5b3e556f65cc10f9ba4064069dbbaa59e4173c0934a0a": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 18657.1
+ },
+ "077ce4b6f902761e7a13d3c1a8b7e852ff70a3508facb14068374e563ac6502e": {
+  "reply": "According to Table 5 in the context, BERTBASE reaches an MNLI-m accuracy of 84.4 without next sentence prediction. [bert.pdf, page 8]",
+  "ms": 15201.1
+ },
+ "ed3d857d80b13b3932ea02fb123aedddd8bf21d38d31ef83361dc82bf1cbd92d": {
+  "reply": "According to Table 6, the masked LM perplexity of BERT with 3 layers and hidden size 768 is 5.84.",
+  "ms": 14423.2
+ },
+ "264564c8dc951e92f4949fa446f3e672fa3346ddbd3c0f5568592abdd4e48f7b": {
+  "reply": "The feature-based approach gets a Dev F1 of 95.9 by concatenating the last four hidden layers.",
+  "ms": 9464.2
+ },
+ "212c91c611d16c0fd9310aa1dc78110b3441663b8d5d6987e1bd71f8d7b6c761": {
+  "reply": "According to Table 1 in the context, the TriviaQA dataset has 11,313 test questions.",
+  "ms": 11480.6
+ },
+ "6313df43f153eceb24e8935c1e8d60afeab83baeff55353bff743e547a263f0b": {
+  "reply": "According to Table 5 in the context, BM25 reaches a top-20 retrieval accuracy of 65.3 on Natural Questions.",
+  "ms": 14373.5
+ },
+ "7a9c7973d3249028a6f88d2dc474747e0d4b8759fe2b299d84cff286c7d67d5b": {
+  "reply": "ORQA gets 33.3% exact match score on Natural Questions. [dpr.pdf, page 8] (Table 4)",
+  "ms": 10690.2
+ },
+ "9c72f5f69dc4d54f977b16ddcf3d2c3aee61251eaf3f0bbf597db7f09d02e33f": {
+  "reply": "According to Table 7 in the [rag.pdf, page 19], the MS-MARCO dataset has 153726 training instances.",
+  "ms": 7559.9
+ },
+ "5f6ceda542d26ef10a59ca215171feba1b7c7f88a8e00a18e9b4ee7ad42810bc": {
+  "reply": "According to Table 6 in the [rag.pdf, page 8] document, the exact match for RAG-Sequence-BM25 is 44.1.",
+  "ms": 11861.7
+ },
+ "7f8f9cf9948f385e13ffb2577bbc4696e4893099cc490c39893069e526a33bad": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 9818.4
+ },
+ "1fe065c6edaa04af5935948544b57b5a5a8da6b9cfa494bd21322afd1c6e0732": {
+  "reply": "According to Table 7 in the context, SBERT-base with smart batching encodes at 2042 sentences per second on a GPU.",
+  "ms": 6481.0
+ },
+ "fca2176ad52ff074bc8316102a2ac6bedfe634c1c972831b48b4324a8eb71fc4": {
+  "reply": "SBERT-WikiSec-large reaches an accuracy of 0.8078 on the Wikipedia section triplets. [sbert.pdf, page 6]",
+  "ms": 10036.2
+ },
+ "648f301e9cf5d49eeb60f71532704db5d374b00a2ddfa8fd88d6053f4eb93731": {
+  "reply": "SBERT-NLI-STSb-large reaches a Spearman correlation of 86.10 ± 0.13 on the STS benchmark. [sbert.pdf, page 5] (section 4.2 Supervised STS)",
+  "ms": 12571.0
+ },
+ "e5181e73bf26fd861f421af7c1d79a4a99d076edda9bf063450345f770a6d9bd": {
+  "reply": "According to Table 5 in the context, InferSent-GloVe gets a score of 81.57 on the MR task in SentEval.",
+  "ms": 7565.2
+ },
+ "2bea70480b81639e9d03f0dc03612f77a4e9c9675008c078d0f0b3ed13163a0c": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 6864.4
+ },
+ "41d2c580f796f10b4d535930cb3fc4858e2dec9d10dd398a320a19f5fa429fac": {
+  "reply": "The x-axis of the plot comparing DPR trained on different numbers of examples with BM25 represents the number of training examples used in the dense passage retriever.",
+  "ms": 9791.1
+ },
+ "9e35b87cde1c969ffb3609674fe908833e543cdcfa3e8e9d54fb37d549b3360c": {
+  "reply": "According to Figure 2 in the context, the input embeddings are the sum of the token embeddings, the segmentation embeddings, and the position embeddings.",
+  "ms": 7528.5
+ },
+ "c5445100f7bdd8a9ec92429063f1e83cf21e5058249e9a52ce33cadb818c0716": {
+  "reply": "The retrievers compared in the plot of NQ answer recall as more documents are retrieved are:\n\n1. RAG-Tok\n2. RAG-Seq\n3. Fixed DPR\n4. BM25",
+  "ms": 9228.3
+ },
+ "6d676a3718d45000135feb3016a3cf4ce8bc42347de0de9663d6892fd9d8a189": {
+  "reply": "The annotation interface for human evaluation asks the annotators: \"Which sentence is more factually true? View tool guide\" [rag.pdf, page 17].",
+  "ms": 10931.3
+ },
+ "d4c34b2d9324b1a283d222fa6c35e57e6f113f19390445258f62927cb96ccfce": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 8729.3
+ },
+ "4a122ce05458525bcb39b325abc62ab284b199be5455a58533399c0e1c9a473a": {
+  "reply": "According to the context, the hyperparameters for BERT-BASE are:\n\n- #L = 12 (number of layers)\n- #H = 768 (hidden size)\n- #A = 12 (number of attention heads)",
+  "ms": 12451.5
+ },
+ "03b8d4a16cb833e5d287b9e918157042886547eada0facfc6d9ed65310a91083": {
+  "reply": "According to Table 2, BERT reaches a SQuAD v1.1 test F1 score of 83.1. [bert.pdf, page 7]",
+  "ms": 10373.7
+ },
+ "bd7bf6467a919e9422005a5be7d632c5ee8a279cb359e064f4c6c754e1053dce": {
+  "reply": "The closeness between a question and a passage is computed using the dot product of their vectors, specifically the inner product, which is equivalent to cosine similarity for unit vectors. [1]",
+  "ms": 5890.7
+ },
+ "d84fcbaf319a554154cd40ccfae2f90ad9f0164c018df764f82c90f9fc9fb04d": {
+  "reply": "According to the context, DPR beats Lucene-BM25 in top-20 accuracy by 9%-19% absolute.",
+  "ms": 7671.1
+ },
+ "fab38769799088264facf7ceede5c840cdbc7ef7d80c6b9e212144a9804b11df": {
+  "reply": "According to the context, SBERT's default pooling strategy is MEAN. [sbert.pdf, page 3]",
+  "ms": 10695.0
+ },
+ "5c8620382394c301b645dc83bdd3857e3c48773b46721f1cbcb9f265eb8653cf": {
+  "reply": "According to [sbert.pdf, page 5] (section 4.2 Supervised STS), SBERT was pretrained on the NLI datasets.",
+  "ms": 10138.9
+ },
+ "752435ead94a7b04f99cdb1c780a40afcae5fd4e79b6287a7e6348a07ba73273": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 5618.8
+ },
+ "a5162b0e6ced0e7943354ffb9cd800ae3e27c97b3c486d64e2b50e03bea40057": {
+  "reply": "The toolkit used to evaluate SBERT on transfer tasks is SentEval (Conneau and Kiela, 2018).",
+  "ms": 13161.2
+ },
+ "4f1a33a8a57345d3657a64188f06c2b23435aa6000c7fb2defabb98a2062cbe7": {
+  "reply": "The Transformer (big) model achieves a BLEU score of 28.4 on the WMT 2014 English-to-German translation task. [attention.pdf, page 8]",
+  "ms": 18521.8
+ },
+ "2dc9e78df5510c9e5e3cecfcaee18be4149152f530193841e8a28b1d3d0abc2b": {
+  "reply": "According to the context, BERT masks 15% of all WordPiece tokens in each sequence at random during pre-training.",
+  "ms": 11038.8
+ },
+ "688071f1c8ce2f2f0c624244970ab1a086e08135ac7af4dbfd10dce867271a2e": {
+  "reply": "The fill-in-the-blank style task that BERT is trained on is called \"masked language model\" (MLM), also referred to as a Cloze task (Taylor, 1953). [bert.pdf, page 4] (section 3.1 Pre-training BERT)",
+  "ms": 11958.0
+ },
+ "744966b162e30162d2cec3a54405c247a9b87ecc8279e18b15d76ac5b1c7a87a": {
+  "reply": "According to the text, the selected words are not always swapped for the mask symbol because the training data generator chooses 15% of the token positions at random for prediction, and then replaces the i-th token with (1) the [MASK] token 80% of the time, (2) a random token 10% of the time, and (3) the unchanged i-th token 10% of the time. This is done to mitigate the mismatch between pre-training and fine-tuning, as the [MASK] token does not appear during fine-tuning. [bert.pdf, page 4]",
+  "ms": 8611.4
+ },
+ "fdb4d80de32c9b12dcc090fa71ba7096848df00d8f8651c07536ed17cbcf9977": {
+  "reply": "According to the context, [rag.pdf, page 4], each Wikipedia article is split into disjoint 100-word chunks, making a total of 21M documents.",
+  "ms": 9544.6
+ },
+ "e68ec03a585c4b20d0d1d831d4f350e7f27fe326bd76498c502a341d0a379bb6": {
+  "reply": "The model's world knowledge can be updated without retraining it by simply replacing its non-parametric memory.",
+  "ms": 10222.9
+ },
+ "03e0514cc7855c41daaa816c72d148d8b3ae3b5635aa2ed05f8ff8fe5bca91e8": {
+  "reply": "According to the context, Wikipedia is split into 21,015,324 passages, with each passage being 100 words long.",
+  "ms": 6714.1
+ },
+ "ea57721069e1a11ecd8d841f096f973e9c1d68f59614669f5b080e5c2df52b7d": {
+  "reply": "According to section 3.2 Training of the document [dpr.pdf, page 3], in-batch negative training reuses the other examples in a batch as wrong answers by using the same batch to create negative passages for each question. Specifically, for each question, there are B −1 negative passages, where B is the number of passages for each question.",
+  "ms": 8338.0
+ },
+ "14ab2922b95a9c39e9e140593bd12e62bc6021aeb1da41123f99845cc7f171e1": {
+  "reply": "The question and passage encoders in DPR are two independent BERT (Devlin et al., 2019) networks, with the representation at the [CLS] token used as the output. [dpr.pdf, page 4]",
+  "ms": 12365.4
+ },
+ "e3860780595ac75a67e2553aad755ccdeaa8c17d95f5e939cfac4a162d43954d": {
+  "reply": "DPR can process 995.0 questions per second. [file.pdf, page 7]",
+  "ms": 9807.7
+ },
+ "518efeb3f68da19cd21aa53a1b13d223e809767a30f06b2d0d40f565265d4f50": {
+  "reply": "The network setup that lets the model produce comparable sentence vectors is the siamese network architecture, which enables the derivation of fixed-sized vectors for input sentences.",
+  "ms": 11677.8
+ },
+ "41811853d6080b5433c5d05b7779ea3e8153085552ad3946117e241c7ccb19d7": {
+  "reply": "According to [sbert.pdf, page 5] (section 4.2 Supervised STS), the batch size used to fine-tune SBERT is 16.",
+  "ms": 10639.9
+ },
+ "32953b2f91c939458bc290ccafc38f40114b35dd08e16a37dc409d5059f81b26": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 9892.2
+ },
+ "ff37f84a3980a48ea21d72671b933fe94a3c623ad70f5d50cb754180ff429bf1": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 9860.6
+ },
+ "2629371aa3a9227c1fcf786996af2c132cbcaeded471c77fddf9c24577d437ed": {
+  "reply": "The GNMT + RL ensemble reaches a BLEU score of 39.92 on the English-to-German test, as shown in Table 2.",
+  "ms": 8584.2
+ },
+ "4f9c612050f7986972401550e55f4f521662d8e5e0944a2a95323aedbdc792dc": {
+  "reply": "The training cost in FLOPs of the base Transformer model is 3.3 · 1018. [attention.pdf, page 8]",
+  "ms": 5153.3
+ },
+ "d3ae1cf799b4def93d44d65301bea112f5b97512406d35a980d3fd055dfce01b": {
+  "reply": "The big Transformer reaches a development-set perplexity of 4.33 in row (E) of Table 3. [attention.pdf, page 9]",
+  "ms": 10429.2
+ },
+ "2e54cb1d79d1b158cb248325889389d810388562f203406f378b2ce70dbfa3b1": {
+  "reply": "The 4-layer Transformer gets a WSJ 23 F1 of 92.7 with semi-supervised training. [attention.pdf, page 10]",
+  "ms": 7752.6
+ },
+ "a36bd1ba8613a85e7f2db5d18884336edea801599fec5d508c3138acc2784d40": {
+  "reply": "According to Table 1 in the context, BERTLARGE gets a CoLA score of 60.5 on the GLUE test set.",
+  "ms": 11685.4
+ },
+ "27990fe9ea6e5306c1ce043aefe6870570fcd1482065cbfd2df0389b250409b7": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 8132.5
+ },
+ "a9d5c146999be1b244b0b1215d5a33d8d1dbada4f840c0be01c9f66dca9c45cf": {
+  "reply": "According to Table 5 in the context, BERTBASE reaches 84.4% accuracy on MNLI-m without next sentence prediction (NSP).",
+  "ms": 9602.5
+ },
+ "93c8130f2b55c2d50fbc21739e31788e98c21a921a13ef3e194d75949a9396c3": {
+  "reply": "According to Table 6, the masked LM perplexity of the BERT model with 3 layers and hidden size 768 is 5.84.",
+  "ms": 12104.1
+ },
+ "be3e7f43cf3956fb2042645b7d39896006aba0b4dd896155a6aa8452564fc07d": {
+  "reply": "According to Table 7, the feature-based approach gets a Dev F1 score of 91.0 by concatenating the last four hidden layers of BERT.",
+  "ms": 9344.0
+ },
+ "d849dc8a51e24b3554a20fcaa52280e86b32a2f1277fcbe321047a734e2e46a5": {
+  "reply": "According to Table 1 in the context, the TriviaQA dataset has 11,313 test questions. [dpr.pdf, page 4] (Table 1)",
+  "ms": 10244.5
+ },
+ "6e7227f4a2067a51dfa5311782b95d54b8e26c4c45ece1a2732292ccb7a3aa99": {
+  "reply": "According to Table 5, BM25 reaches a top-20 retrieval accuracy of 65.3% on Natural Questions.",
+  "ms": 10467.0
+ },
+ "1f01d66630a01b722f45ff538acf1d12edda9a4ccee8c136b036fd9322375587": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 10502.8
+ },
+ "f969349f7f6c8607ceb1cce331a6721b694ddbcb2c8abe98845633accdbf1ae0": {
+  "reply": "ORQA gets 33.3% exact match score on Natural Questions. [dpr.pdf, page 8] (Table 4)",
+  "ms": 10566.1
+ },
+ "4c006fb6f3c6449a7d3db41b7958c39586062b7f2e513bd8527fda02f4c4c8d6": {
+  "reply": "The MS-MARCO dataset has 153726 training instances. [file.pdf, page 19]",
+  "ms": 5513.0
+ },
+ "8644dfa1d574ef4f0bea2fd128355a8bd5dbad69dbc6d5bcc1914362f014228a": {
+  "reply": "According to Table 6 in the context, RAG-Sequence-BM25 gets an exact match of 44.1 on the dev set.",
+  "ms": 10055.4
+ },
+ "6d785da36d72cab477eb0dde2dfc58b0c8130c514cb2fd41744e041e244ad398": {
+  "reply": "According to Table 4, in the human assessment, RAG was judged better than BART for factuality in 42.7% of cases.",
+  "ms": 10017.4
+ },
+ "aaf1400d643b814254e725606f0d2a28a7a3f7e0de28d0c4b553e4a4ccfdeff9": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 9559.2
+ },
+ "2ac392051047f867958b017f23b5d9724ec726519a837edbad3110f1a2ad5386": {
+  "reply": "According to Table 7 in the context, SBERT-base with smart batching encodes at 2042 sentences per second on a GPU.",
+  "ms": 8444.3
+ },
+ "5768b7b477786e289f35248d23151c907989d6e3cb24638fb7cdb8506af95be3": {
+  "reply": "According to Table 4 in the context, SBERT-WikiSec-large reaches an accuracy of 0.8078 on the Wikipedia section triplets dataset. [sbert.pdf, page 6]",
+  "ms": 9809.7
+ },
+ "823162dd0c72a8ca3f696874cfed2116689d35ed0977f9e348f5bbc3aeda8b8e": {
+  "reply": "SBERT-NLI-STSb-large reaches a Spearman correlation of 86.10 ± 0.13 on the STS benchmark, as reported in [sbert.pdf, page 6] (Table 6).",
+  "ms": 9329.2
+ },
+ "83434ca8216db2c82607955a1895dc78f41ba67d0dfe81d6adc5890439267f32": {
+  "reply": "According to Table 5 in the context, InferSent-GloVe gets a score of 81.57 on the MR task in SentEval.",
+  "ms": 11542.6
+ },
+ "9c034e5cb48a873ce23be714147da0017d1b7cef961ec5d5c88a50596f794187": {
+  "reply": "According to the context, the sub-layers drawn inside an encoder block in the Transformer architecture diagram are:\n\n1. Multi-head self-attention mechanism\n2. Simple, position-wise fully connected feed-forward network\n\nThese sub-layers are described in section 3.1 Encoder and Decoder Stacks of the attention.pdf document, page 3.",
+  "ms": 7847.0
+ },
+ "157a92a0f1aee9c86197eb14863e32c061aeb9d94538038002cb436aaf449dde": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 6593.3
+ },
+ "6b09d11738f27070f5e8af32bc8e35cfafc9761cb6c5d57a0d7ee20359661d92": {
+  "reply": "The x-axis of the plot comparing DPR trained on different numbers of examples with BM25 is the number of training examples used.",
+  "ms": 12792.4
+ },
+ "2225163a209b51129c354ee841a0fe7ffb42ae63d563d7c65070e753e3061520": {
+  "reply": "According to Figure 2 in [bert.pdf, page 5] (section 3.1 Pre-training BERT), the input embeddings are the sum of the token embeddings, the segmenta- tion embeddings, and the position embeddings.",
+  "ms": 11905.4
+ },
+ "2eb06ae11ec6a3baf193c62e134de83400d0792f393cfbb318560d4e1760c493": {
+  "reply": "The retrievers compared in the plot of NQ answer recall as more documents are retrieved are RAG-Token and RAG-Sequence.",
+  "ms": 11262.7
+ },
+ "0655dd05f3e0ebbda9c3377c74e2b020878c1def77a163549a705579ad838ca9": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 10656.2
+ },
+ "91814c2f03b6f6ccfade70c57b008395654e5da17886579d735fd9cb93672fa6": {
+  "reply": "The Transformer (base model) achieves a BLEU score of 27.3 on WMT 2014 English-to-German. [attention.pdf, page 8] (Table 2)",
+  "ms": 9665.8
+ },
+ "25bf138c4d2f282658a499c6a9e8e8ad041055aa1a4198b45ba4b1873d21e8bd": {
+  "reply": "According to the context, BERT masks 15% of all WordPiece tokens in each sequence at random during pre-training.",
+  "ms": 14357.6
+ },
+ "fa208ce00f2e91afc08037fb4aa036a691695280995f684b73bcb51103d63af0": {
+  "reply": "The fill-in-the-blank style task that BERT is trained on is called \"Masked Language Model\" (MLM) and \"Next Sentence Prediction\" (NSP).",
+  "ms": 12679.4
+ },
+ "bc81f1b05f0ae4e495b5ac42dd6d728c7d2b22fd9c93c4f5637af44de729edf7": {
+  "reply": "According to the text, the selected words are not always swapped for the mask symbol because the training data generator chooses 15% of the token positions at random for prediction. If the i-th token is chosen, we replace the i-th token with (1) the [MASK] token 80% of the time, (2) a random token 10% of the time, and (3) the unchanged i-th token 10% of the time. This is to mitigate the mismatch between pre-training and fine-tuning, as the [MASK] token does not appear during fine-tuning. [bert.pdf, page 4]",
+  "ms": 11470.4
+ },
+ "89230b01c3ffe7dbf571bc91ec8c79af157b5a10837144bb495d1bb3287ed897": {
+  "reply": "According to Table 6 and section 3 of the document, the hyperparameters for BERT-Base are:\n\n* #L = 12 (number of layers)\n* #H = 768 (hidden size)\n* #A = 12 (number of attention heads)",
+  "ms": 13685.0
+ },
+ "1a1a319a63ad3c5cd52d92c4e1befd8f948475c7a40410b1bc808156c2d92493": {
+  "reply": "21M documents [rag.pdf, page 4].",
+  "ms": 11121.1
+ },
+ "6cbfdfba0a9e3d4b36eccca7096cf8e648190ec62ee8cea58d8be59dfacca5ca": {
+  "reply": "The model's world knowledge can be updated without retraining it by simply replacing its non-parametric memory.",
+  "ms": 7992.2
+ },
+ "4beee84de109dd52893fdc915ac2caa0c2383ab3567d7b0472bd6b1756765011": {
+  "reply": "According to the context, Wikipedia is split into 21,015,324 passages for DPR [dpr.pdf, page 4 (section 4.1)].",
+  "ms": 8683.5
+ },
+ "0d4768f29fc6e275d34f76b4cfde0cbad0f5a0a844fd06d2261a1b3c4eef5fd6": {
+  "reply": "According to section 3.2 Training of the context, in-batch negative training reuses the other examples in a batch as wrong answers by creating B-1 negative examples for each row of the batch, where B is the number of passages. This means that for each question, there are B-1 negative passages that are not the same passage as the question itself.",
+  "ms": 9287.5
+ },
+ "41cf01513a10c9e20c37292afb359fb6f38260739391450887c2165e63022229": {
+  "reply": "According to Figure 1 in the context, DPR outperforms BM25 in top-k accuracy, with the largest gap being 78.4% vs. 59.1% for top-20 accuracy on Natural Questions.",
+  "ms": 9514.5
+ },
+ "fce1337b319952f3c5b2f619619f60312d02292806916eb7c23765796b792feb": {
+  "reply": "According to the context, the question and passage encoders in DPR are implemented using two independent BERT (Devlin et al., 2019) networks, and the representation at the [CLS] token is taken as the output. [dpr.pdf, page 3]",
+  "ms": 9207.7
+ },
+ "89949d2896e86db0e12b79a370b9a94eedcb6b5837c6f371a12b7b32c92dc2b1": {
+  "reply": "DPR can process 995.0 questions per second. [file.pdf, page 7]",
+  "ms": 8164.2
+ },
+ "30bdcff3a144cf567cb9b94f40ad9dc3b7aa0a2cf11324f2307bc05a0cb0af57": {
+  "reply": "The default pooling strategy for SBERT is MEAN. [sbert.pdf, page 3]",
+  "ms": 8103.9
+ },
+ "f0489e5da77475bc3297b0746afceb971c43a86efa380652f281633274cdd861": {
+  "reply": "According to the context, SBERT was pretrained on the NLI datasets, and then fine-tuned on the STSb dataset. [sbert.pdf, page 5] (section 4.2 Supervised STS)",
+  "ms": 8143.8
+ },
+ "e8f607da7416f8ab5ec891e741fd3c948a3f3733ad24da875a21cda373e8e88b": {
+  "reply": "The Triplet Objective Function setup, which computes the cosine-similarity between the two sentence embeddings u and v, allows the model to produce comparable sentence vectors. [sbert.pdf, page 2]",
+  "ms": 13107.8
+ },
+ "3b42e5fd01d6b0e29371389a494eb9f4dd86e10dffe7b83b7a64fc91807492e0": {
+  "reply": "The loss function used for the regression objective function in SBERT is not explicitly stated in the provided context. However, it is mentioned that SBERT is trained on the training set of the STS benchmark dataset using the regression objective function.",
+  "ms": 8551.5
+ },
+ "6ad6510d1efdfa2eb531e55e069e09a9f9a3ad818030c0304c580fb8947e187f": {
+  "reply": "According to the context, the batch size used to fine-tune SBERT is 16. [sbert.pdf, page 4]",
+  "ms": 9278.2
+ },
+ "3650ea7797370b6d1239dfef3ed657f2cf4e613f9e81de2c268bc940e9b48706": {
+  "reply": "The toolkit used to evaluate SBERT on transfer tasks is SentEval (Conneau and Kiela, 2018).",
+  "ms": 11509.7
+ },
+ "0997a3064737f57dc80c248a4da6f148881af1b406ef6cd666176ff931790a95": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 6229.2
+ },
+ "640fbd28781f9b83e4e0c30b2f9d5edff68665e282fde95965312ceeb341d0a2": {
+  "reply": "The x-axis of the plot comparing DPR trained on different numbers of examples with BM25 represents the number of training examples used in the dense passage retriever.",
+  "ms": 23712.4
+ },
+ "e6b1dcf532f494b81c6a47ee6f929cf0746b7ce45a9cbabe6a3fb779adce7861": {
+  "reply": "According to Figure 3 (center), the retrievers compared in the plot of NQ answer recall as more documents are retrieved are RAG-Tok, RAG-Seq, and Fixed DPR BM25.",
+  "ms": 16663.9
+ },
+ "f578abf038d59a397987ce3d3ebc9d70266ee8b538101a8582f3139269f1e537": {
+  "reply": "The annotation interface for human evaluation asks the annotators to indicate which sentence is more factually true with respect to the question \"Which sentence is more factually true? View tool guide Subject : Hemingway\".",
+  "ms": 15936.0
+ },
+ "e45a7abff390fcecc6345a9b39082194de779aa878c2959f056c9c18af06079e": {
+  "reply": "According to Figure 1 in the DPR document, DPR outperforms BM25 by 9%-19% in terms of top-20 passage retrieval accuracy.",
+  "ms": 9015.8
+ },
+ "f09298c1ab724462201140749c5bba8fc5b9c510da54272e67c3da771cf8a0cb": {
+  "reply": "I don't know based on the given documents.",
+  "ms": 8411.6
  }
 }
