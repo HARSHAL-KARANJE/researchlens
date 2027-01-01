@@ -23,7 +23,7 @@ Sources:
 
 1. [Features](#features)
 2. [Project status](#project-status)
-3. [Phase 6 platform](#phase-6-platform)
+3. [Phase 7 workflow trace](#phase-7-workflow-trace) · [Phase 6 platform](#phase-6-platform)
 4. [Results](#results)
 5. [Requirements](#requirements)
 6. [Setup](#setup)
@@ -78,7 +78,31 @@ Sources:
 | **3. Agentic RAG** | Conversation memory, query decomposition, routing, corrective retrieval, all measured; tests, settings, logging | **Done** (rule-driven; tool-calling agent and LangGraph not built, see [what kind of system](evaluation/phase3_report.md#5-what-kind-of-system-this-is)) |
 | **4. Multimodal RAG** | OCR of scanned pages, tables as Markdown, figure captions and words, all measured | **Done** (OCR on by default; tables and figures are switches, see [Phase 4 results](#phase-4-multimodal-ingestion)) |
 | **5. Research mode** | Structured extraction, evidence records, entity resolution, graph (local / Neo4j), multi-hop and graph-assisted retrieval, comparisons, contradictions, gaps, verification, PDF reports | **Done** (see [Phase 5 results](#phase-5-research-mode)) |
-| **6. Production platform** | React + TypeScript frontend, JWT/OIDC auth, RBAC, PostgreSQL + SQLAlchemy + Alembic, Qdrant/FAISS, Redis cache and rate limits, Celery, SSE streaming, S3/MinIO, nginx, Docker Compose, CI/CD, Prometheus/Grafana, Langfuse, load tests | **Done** (backend verified live; the Docker stack, CI and frontend build are not yet run, see [the report](docs/PHASE_6_COMPLETION_REPORT.md#19-remaining-tasks)) |
+| **6. Production platform** | React + TypeScript frontend, JWT/OIDC auth, RBAC, PostgreSQL + SQLAlchemy + Alembic, Qdrant/FAISS, Redis cache and rate limits, Celery, SSE streaming, S3/MinIO, nginx, Docker Compose, CI/CD, Prometheus/Grafana, Langfuse, load tests | **Done** (backend verified live, CI green; the full Docker stack and the UI in a browser are not yet run, see [the report](docs/PHASE_6_COMPLETION_REPORT.md#19-remaining-tasks)) |
+| **7. Workflow trace** | A collapsible "show the workflow" panel under every answer and every document: each step, its technology, timing and findings (vector / BM25 / RRF / reranker candidates and scores, threshold, citations), a per-answer confidence signal and the labelled offline benchmark | **Built and tested** (backend tests pass; the UI is type-checked, not yet run in a browser; see [the report](docs/PHASE_7_COMPLETION_REPORT.md)) |
+
+## Phase 7 workflow trace
+
+Every answer and every uploaded document gets a panel with a down arrow. Closed, it says what
+is happening ("Processing: Re-score with a cross-encoder") or what happened ("Answer
+generated: how · 10 steps · <total time>"). Open, it lists each step: what it does, the technology,
+the time, and what it found.
+
+- **Document**: stored (local folder or S3) -> read (PyMuPDF, OCR) -> sections -> parent-child
+  chunks -> embeddings (bge-small, 384 numbers) -> vector index (FAISS files or Qdrant) ->
+  BM25 note (built at question time) -> ready. Written to the job row as it runs, so the
+  panel fills in live.
+- **Answer**: cache -> memory rewrite (follow-ups) -> document scope -> vector search ->
+  BM25 -> RRF -> cross-encoder reranking (top 5 with scores, kept or below the 0.12
+  threshold) -> passages for the model (parents) -> prompt -> LLM (time to first token,
+  tokens) -> citation check. Streamed as `workflow` events and saved with the message.
+- **Accuracy**: a per-answer *confidence signal* (reranker scores against the threshold,
+  citations kept or removed, with its rule shown) and the *offline benchmark* (Recall@3
+  0.83, MRR 0.678, 70% correct), labelled "not this answer". A single answer has no
+  measured accuracy; the panel never pretends it does.
+
+Code: `src/services/workflow.py` (the step descriptions), `Retriever.searches` (what each
+stage found), `RAGPipeline.extract(report=...)`, `frontend/src/components/Workflow.tsx`.
 
 ## Phase 6 platform
 
@@ -93,7 +117,7 @@ The RAG pipeline of Phases 1-5 is unchanged. Phase 6 puts a multi-user platform 
 | Files | Local folder, S3 or MinIO, keys under `users/{owner}/` | `src/storage` |
 | Speed and safety | Redis answer and embedding cache (per-user keys, purged on change), Redis rate limits (429 + Retry-After), CPU and LLM concurrency slots | `src/cache`, `src/services/resources.py` |
 | Background work | Celery + Redis (retries with backoff, idempotent tasks, time limits), or an in-process thread pool without Redis | `src/workers`, `src/services/ingestion.py` |
-| Streaming | Server-Sent Events: `meta`, `progress`, `evidence`, `token` (draft), `final` (citation-checked), `error`, `done`; generation stops when the browser disconnects | `api/v1/chat.py`, `src/services/qa.py` |
+| Streaming | Server-Sent Events: `meta`, `progress`, `evidence`, `workflow` (Phase 7), `token` (draft), `final` (citation-checked), `error`, `done`; generation stops when the browser disconnects | `api/v1/chat.py`, `src/services/qa.py` |
 | Operations | nginx (reverse proxy and load balancer), Dockerfiles, Docker Compose profiles, GitHub Actions CI, Prometheus metrics, Grafana dashboard, optional self-hosted Langfuse with content redacted | `deploy/`, `.github/`, `src/observability` |
 
 ```bash

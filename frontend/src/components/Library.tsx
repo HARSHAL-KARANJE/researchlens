@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { api, type Doc, type Job } from '../api'
 import type { PdfTarget } from './PdfViewer'
+import Workflow from './Workflow'
 
 const STATUS_LABEL: Record<string, string> = {
   queued: 'Queued', processing: 'Processing', ready: 'Ready', failed: 'Failed', deleting: 'Deleting',
@@ -21,6 +22,20 @@ export default function Library({ docs, reload, onOpenPdf }: {
   const [jobs, setJobs] = useState<Record<string, Job | null>>({})
   const [dragging, setDragging] = useState(false)
   const input = useRef<HTMLInputElement>(null)
+
+  // The last job of every document, once per change of status (its workflow trace)
+  const states = docs.map((d) => `${d.id}:${d.status}:${d.indexed_at ?? ''}`).join(',')
+  useEffect(() => {
+    if (!states) return
+    let stop = false
+    const ids = states.split(',').map((s) => s.split(':')[0])
+    void Promise.all(ids.map(async (id) => [id, await api.latestJob(id).catch(() => null)] as const)).then((entries) => {
+      if (!stop) setJobs((prev) => ({ ...prev, ...Object.fromEntries(entries) }))
+    })
+    return () => {
+      stop = true
+    }
+  }, [states])
 
   // Progress of documents still being processed
   const busy = docs.filter((d) => d.status === 'queued' || d.status === 'processing').map((d) => d.id).join(',')
@@ -129,8 +144,10 @@ export default function Library({ docs, reload, onOpenPdf }: {
             {docs.map((doc) => {
               const job = jobs[doc.id]
               const active = doc.status === 'queued' || doc.status === 'processing'
+              const steps = job?.trace ?? []
               return (
-                <tr key={doc.id}>
+                <Fragment key={doc.id}>
+                <tr className={steps.length || active ? 'has-workflow' : ''}>
                   <td className="filename">{doc.filename}</td>
                   <td>{doc.page_count ?? '–'}</td>
                   <td>{doc.status === 'ready' ? doc.chunk_count : '–'}</td>
@@ -151,6 +168,20 @@ export default function Library({ docs, reload, onOpenPdf }: {
                     <button className="ghost danger" disabled={doc.status === 'deleting'} onClick={() => remove(doc)}>Delete</button>
                   </td>
                 </tr>
+                {(steps.length > 0 || active) && (
+                  <tr className="workflow-row">
+                    <td colSpan={6}>
+                      <Workflow
+                        steps={steps}
+                        live={active}
+                        liveTitle="Processing"
+                        doneTitle={doc.status === 'failed' ? 'Failed: where it stopped' : 'Indexed: what this document went through'}
+                        totalMs={steps.find((s) => s.id === 'ready')?.ms ?? null}
+                      />
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
               )
             })}
           </tbody>

@@ -71,6 +71,7 @@ class JobOut(_Out):
     progress: int
     attempts: int
     error: str | None
+    trace: list | None = None
     created_at: datetime
     started_at: datetime | None
     finished_at: datetime | None

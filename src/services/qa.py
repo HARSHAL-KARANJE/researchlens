@@ -6,6 +6,8 @@
 #   token      a piece of the DRAFT answer, marked draft=true: not yet checked
 #   final      the VERIFIED answer: citations that do not point to a retrieved page are
 #              removed (the Phase 1 rule), each source page gets its supporting quote
+#   workflow   the steps done so far (src/services/workflow.py): what ran, with which
+#              technology, and what it found; sent again each time a step is added
 #   error      code + message (e.g. llm_unavailable, busy)
 #
 # The retrieval steps are the Phase 1-5 RAGPipeline code (memory rewrite, hybrid search,
@@ -35,6 +37,7 @@ from src.observability.tracing import hash_user
 from src.pipeline.rag_pipeline import CITATION, RAGPipeline, build_sources, check_citations
 from src.retrieval.bm25_store import BM25Store
 from src.retrieval.retriever import Retriever
+from src.services import workflow
 from src.utils.logger import get_logger
 from src.vectors.corpus import CorpusCache, DocRef, ScopedCorpus
 
@@ -219,6 +222,11 @@ async def answer_events(
         documents=[{"id": d.id, "filename": d.filename} for d in refs],
     )
 
+    flow: list[dict] = []
+
+    def flow_event() -> dict:
+        return event("workflow", steps=[dict(f) for f in flow])
+
     with tracer.span(
         "ask", user=hash_user(owner), documents=len(refs), history_turns=len(history), input=inp.question
     ) as root:
@@ -252,6 +260,8 @@ async def answer_events(
         key = Cache.answer_key(owner, cache_scope(owner, refs, inp.question, history, inp.k))
         cached = platform.cache.get_json("answer", key) if inp.use_cache else None
         if cached is not None:
+            flow = [workflow.answer_cache(True)] + [f for f in cached.get("workflow") or [] if f["id"] != "cache"]
+            cached = {**cached, "workflow": flow}
             message_id = await asyncio.to_thread(
                 _save_answer,
                 conversation_id,
@@ -262,19 +272,26 @@ async def answer_events(
                 retrieved=cached["retrieved"],
                 cited=cached["cited"],
                 grounded=not cached.get("refused"),
-                stats={"cached": True},
+                stats={"cached": True, "workflow": flow, "confidence": cached.get("confidence")},
             )
             metrics.ANSWERS.labels(outcome="cached").inc()
             root.update(cached=True)
             yield event(
                 "final",
                 message_id=str(message_id),
+                benchmark=workflow.BENCHMARK,
                 **{**cached, "cached": True, "stats": {"total_ms": round(1000 * (time.perf_counter() - started), 1)}},
             )
             return
 
+        cache_step = workflow.answer_cache(False)
+        if not inp.use_cache:
+            cache_step["status"] = "skipped"
+        flow.append(cache_step)
+
         # 2. Retrieve (blocking model work in a worker thread, bounded)
         yield event("progress", stage="retrieving")
+        yield flow_event()
         with tracer.span("retrieval", parent=root, as_type="retriever", backend=platform.vectors.name) as span:
 
             def retrieve():
@@ -284,6 +301,7 @@ async def answer_events(
                         "question": inp.question,
                         "chunks": [],
                         "trace": [],
+                        "searches": [],
                         "stats": {"llm_calls": 0, "retrieval_ms": 0, "rerank_ms": 0},
                     }
                 pipeline = scoped_pipeline(corpus, bm25)
@@ -310,8 +328,15 @@ async def answer_events(
             "rerank_ms": round(found["stats"]["rerank_ms"], 1),
             "llm_calls": found["stats"]["llm_calls"],
         }
+        memory_step = workflow.answer_memory(inp.question, standalone, len(history))
+        if memory_step is not None:
+            flow.append(memory_step)
+        flow.extend(workflow.answer_retrieval(found, platform))
+        yield flow_event()
 
         if not chunks:
+            flow.append(workflow.answer_refused())
+            signal = workflow.confidence([], None)
             result = {
                 "answer": REFUSAL,
                 "sources": [],
@@ -321,6 +346,8 @@ async def answer_events(
                 "standalone_question": standalone,
                 "trace": trace,
                 "verification": None,
+                "workflow": flow,
+                "confidence": signal,
             }
             message_id = await asyncio.to_thread(
                 _save_answer,
@@ -332,23 +359,28 @@ async def answer_events(
                 retrieved=[],
                 cited=False,
                 grounded=False,
-                stats=stats,
+                stats={**stats, "workflow": flow, "confidence": signal},
             )
             platform.cache.set_json("answer", key, result)
             metrics.ANSWERS.labels(outcome="refused").inc()
             stats["total_ms"] = round(1000 * (time.perf_counter() - started), 1)
-            yield event("final", message_id=str(message_id), cached=False, stats=stats, **result)
+            yield event(
+                "final", message_id=str(message_id), cached=False, stats=stats, benchmark=workflow.BENCHMARK, **result
+            )
             return
 
         yield event("evidence", standalone_question=standalone, trace=trace, passages=_evidence(chunks))
         if pipeline is not None and pipeline.compress:
             chunks = await slots.run_cpu(compress, standalone, chunks)
         prompt = build_prompt(standalone, chunks)
+        flow.append(workflow.answer_prompt(prompt, len(chunks), bool(pipeline is not None and pipeline.compress)))
+        flow.append(workflow.answer_llm(cfg.LLM_MODEL, 0, None, {}, status="running"))
 
         # 3. Generate, streaming the draft
         draft, usage, first_token = [], {}, None
         cancelled = False
         yield event("progress", stage="generating")
+        yield flow_event()
         gen_started = time.perf_counter()
         with tracer.span(
             "generation", parent=root, as_type="generation", model=cfg.LLM_MODEL, input=prompt
@@ -372,6 +404,10 @@ async def answer_events(
             except RuntimeError as e:
                 metrics.ANSWERS.labels(outcome="failed").inc()
                 gen_span.update(level="ERROR", status_message=str(e)[:200])
+                flow[-1] = workflow.answer_llm(
+                    cfg.LLM_MODEL, 1000 * (time.perf_counter() - gen_started), None, {}, "failed"
+                )
+                flow[-1]["details"]["error"] = str(e)[:300]
                 await asyncio.to_thread(
                     _save_answer,
                     conversation_id,
@@ -380,8 +416,9 @@ async def answer_events(
                     standalone_question=standalone,
                     status="failed",
                     grounded=False,
-                    stats={**stats, "error": str(e)[:300]},
+                    stats={**stats, "error": str(e)[:300], "workflow": flow},
                 )
+                yield flow_event()
                 yield event("error", code="llm_unavailable", message=str(e))
                 return
             finally:
@@ -417,9 +454,12 @@ async def answer_events(
             first_token_ms=round(1000 * (first_token or 0), 1),
             tokens=tokens,
         )
+        flow[-1] = workflow.answer_llm(cfg.LLM_MODEL, stats["generation_ms"], stats["first_token_ms"], tokens)
 
         # 4. Verify citations, attach quotes (embeds sentences: CPU, in a thread)
         yield event("progress", stage="verifying")
+        yield flow_event()
+        verify_started = time.perf_counter()
         with tracer.span("verification", parent=root, as_type="guardrail") as vspan:
             verified = await slots.run_cpu(_verify, "".join(draft).strip(), chunks)
             vspan.update(
@@ -427,8 +467,17 @@ async def answer_events(
                 removed=verified["verification"]["removed_citations"],
                 sources=len(verified["sources"]),
             )
+        flow.append(workflow.answer_verify(verified, 1000 * (time.perf_counter() - verify_started)))
+        signal = workflow.confidence(chunks, verified)
         stats["total_ms"] = round(1000 * (time.perf_counter() - started), 1)
-        result = {**verified, "refused": False, "standalone_question": standalone, "trace": trace}
+        result = {
+            **verified,
+            "refused": False,
+            "standalone_question": standalone,
+            "trace": trace,
+            "workflow": flow,
+            "confidence": signal,
+        }
         message_id = await asyncio.to_thread(
             _save_answer,
             conversation_id,
@@ -439,7 +488,7 @@ async def answer_events(
             retrieved=verified["retrieved"],
             cited=verified["cited"],
             grounded=True,
-            stats=stats,
+            stats={**stats, "workflow": flow, "confidence": signal},
         )
         platform.cache.set_json("answer", key, result)
         metrics.ANSWERS.labels(outcome="cited" if verified["cited"] else "uncited").inc()
@@ -456,7 +505,9 @@ async def answer_events(
                 }
             },
         )
-        yield event("final", message_id=str(message_id), cached=False, stats=stats, **result)
+        yield event(
+            "final", message_id=str(message_id), cached=False, stats=stats, benchmark=workflow.BENCHMARK, **result
+        )
 
 
 async def answer(platform, owner_id: uuid.UUID, inp: AskInput) -> dict:
@@ -493,5 +544,6 @@ def search(platform, owner_id: uuid.UUID, question: str, document_ids: list[uuid
         "question": found["question"],
         "trace": found["trace"],
         "stats": found["stats"],
+        "workflow": workflow.answer_retrieval(found, platform),
         "passages": [{**p, "text": c["text"]} for p, c in zip(_evidence(found["chunks"]), found["chunks"])],
     }

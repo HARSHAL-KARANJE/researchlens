@@ -30,6 +30,7 @@ from src.core.errors import AppError
 from src.db.repositories import DocumentRepository, JobRepository, utcnow
 from src.db.session import session_scope
 from src.observability import metrics
+from src.services import workflow
 from src.utils.logger import get_logger
 from src.vectors.base import ChunkRecord, chunk_id
 
@@ -124,8 +125,30 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
         job.status, job.attempts, job.stage, job.progress = "running", attempt, "parsing", 5
         job.started_at = job.started_at or utcnow()
         job.error = None
+        job.trace = []
         doc.status, doc.error = "processing", None
-        filename, object_key = doc.filename, doc.object_key
+        filename, object_key, size_bytes = doc.filename, doc.object_key, doc.size_bytes
+
+    # The workflow trace, written to the job row after every step so the UI can show it live
+    trace: list[dict] = []
+
+    def publish(new_step: dict | None = None, **fields) -> None:
+        if new_step is not None:
+            if trace and trace[-1]["id"] == new_step["id"]:
+                trace[-1] = new_step
+            else:
+                trace.append(new_step)
+        _update(job_id, trace=[dict(t) for t in trace], **fields)
+
+    def mark_failed(error: str) -> None:
+        for t in trace:
+            if t["status"] == "running":
+                t["status"] = "failed"
+                t["details"] = {**t["details"], "error": error[:300]}
+        try:
+            publish()
+        except Exception:  # noqa: BLE001 - the database may be the thing that failed
+            pass
 
     try:
         # 1. Parse + chunk (from a temporary copy: the loader names chunks after the file)
@@ -136,17 +159,27 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
             raise PermanentIngestError("The original file is missing from storage.") from e
         except Exception as e:
             raise TransientIngestError(f"Object storage unavailable: {e}") from e
+        publish(workflow.ingest_stored(platform, filename, size_bytes, None))
+        steps: list[dict] = []
         with tempfile.TemporaryDirectory(prefix="rl-ingest-") as tmp:
             path = Path(tmp) / filename
             path.write_bytes(data)
             try:
-                parents, chunks = extractor().extract(str(path))
+                parents, chunks = extractor().extract(str(path), report=steps)
             except ValueError as e:
                 raise PermanentIngestError(str(e).replace(str(path), filename)) from e
             except Exception as e:
                 raise PermanentIngestError(f"Could not read this PDF: {e}") from e
         metrics.INGEST_STAGE.labels(stage="parse_chunk").observe(time.perf_counter() - stage)
-        _update(job_id, stage="embedding", progress=20)
+        builders = {
+            "parse": workflow.ingest_parse,
+            "sections": workflow.ingest_sections,
+            "chunk": workflow.ingest_chunk,
+        }
+        for info in steps:
+            if info["step"] in builders:
+                trace.append(builders[info["step"]](info))
+        publish(workflow.ingest_embed(len(chunks), 0, None, True, EMBED_BATCH), stage="embedding", progress=20)
 
         # 2. Embed in batches, reporting progress (20% .. 85%)
         stage = time.perf_counter()
@@ -155,12 +188,17 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
         for start in range(0, len(texts), EMBED_BATCH):
             vectors.extend(embed_chunks(texts[start : start + EMBED_BATCH]))
             done = min(len(texts), start + EMBED_BATCH)
-            _update(job_id, progress=20 + int(65 * done / len(texts)))
+            running = done < len(texts)
+            elapsed = 1000 * (time.perf_counter() - stage)
+            publish(
+                workflow.ingest_embed(len(chunks), done, elapsed, running, EMBED_BATCH),
+                progress=20 + int(65 * done / len(texts)),
+            )
         metrics.INGEST_STAGE.labels(stage="embed").observe(time.perf_counter() - stage)
 
         # 3. Replace the document's vectors
         stage = time.perf_counter()
-        _update(job_id, stage="indexing", progress=90)
+        publish(workflow.ingest_index(platform, len(chunks), None, True), stage="indexing", progress=90)
         records = build_records(owner_id, document_id, version, parents, chunks, vectors)
         try:
             platform.vectors.delete_document(owner_id, document_id)
@@ -168,6 +206,8 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
         except Exception as e:
             raise TransientIngestError(f"Vector database unavailable: {e}") from e
         metrics.INGEST_STAGE.labels(stage="index").observe(time.perf_counter() - stage)
+        trace[-1] = workflow.ingest_index(platform, len(records), 1000 * (time.perf_counter() - stage), False)
+        trace.append(workflow.ingest_bm25_note())
 
         pages = {c["page"] for c in chunks}
         with session_scope() as s:
@@ -184,6 +224,8 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
             doc.page_count = doc.page_count or (max(pages) if pages else None)
             if job is not None:
                 job.status, job.stage, job.progress, job.finished_at = "succeeded", "done", 100, utcnow()
+                trace.append(workflow.ingest_ready(len(records), time.perf_counter() - started))
+                job.trace = [dict(t) for t in trace]
         platform.invalidate_owner(owner_id)
         seconds = time.perf_counter() - started
         metrics.TASKS.labels(task="ingest", status="succeeded").inc()
@@ -203,16 +245,19 @@ def run_ingest(platform, job_id: uuid.UUID, attempt: int = 1, final_attempt: boo
 
     except TransientIngestError as e:
         status = "failed" if final_attempt else "retrying"
+        mark_failed(str(e))
         _fail(job_id, document_id, str(e), status, doc_failed=final_attempt)
         metrics.TASKS.labels(task="ingest", status=status).inc()
         raise
     except PermanentIngestError as e:
+        mark_failed(e.message)
         _fail(job_id, document_id, e.message, "failed", doc_failed=True)
         metrics.TASKS.labels(task="ingest", status="failed").inc()
         return {"status": "failed", "error": e.message}
     except Exception as e:
         # Unknown error: treat as transient (retry), and as failed on the last attempt
         status = "failed" if final_attempt else "retrying"
+        mark_failed(f"{type(e).__name__}: {e}")
         _fail(job_id, document_id, f"{type(e).__name__}: {e}", status, doc_failed=final_attempt)
         metrics.TASKS.labels(task="ingest", status=status).inc()
         raise TransientIngestError(str(e)) from e

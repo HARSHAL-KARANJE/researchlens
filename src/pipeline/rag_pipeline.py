@@ -214,9 +214,22 @@ class RAGPipeline:
     # Returns (parents, chunks); a chunk's parent_id is the position of its parent in this
     # PDF's parents (from 0). Used by add_pdf and by the multi-user ingestion worker
     # (src/services/ingestion.py), so both index a PDF in exactly the same way
-    def extract(self, path: str) -> tuple[list[dict], list[dict]]:
+    #
+    # report: optional list; when given, one entry per step is appended (what was found and
+    # how long it took), for the ingestion workflow trace. It changes nothing else
+    def extract(self, path: str, report: list | None = None) -> tuple[list[dict], list[dict]]:
+        clock = time.perf_counter()
+
+        def note(step: str, **fields) -> None:
+            nonlocal clock
+            if report is not None:
+                now = time.perf_counter()
+                report.append({"step": step, "ms": round(1000 * (now - clock), 1), **fields})
+                clock = now
+
         # 1. Read (with the multimodal parts: tables, figures, OCR of scanned pages)
         items = []
+        ocr_used = self.ocr
         if self.multimodal:
             try:
                 pages, items = load_pdf_multimodal(path, self.tables, self.figures, self.ocr)
@@ -224,12 +237,23 @@ class RAGPipeline:
                 # The OCR model is missing: index without OCR rather than not at all
                 log.warning("ocr unavailable", extra={"fields": {"error": str(e)}})
                 pages, items = load_pdf_multimodal(path, self.tables, self.figures, False)
+                ocr_used = False
+            ocr_pages = sum(1 for page in pages if page["ocr"])
             # Mark only the pages that were OCR'd, so other chunks look as before
             for page in pages:
                 if not page["ocr"]:
                     del page["ocr"]
         else:
             pages = load_pdf(path)
+            ocr_used, ocr_pages = False, 0
+        note(
+            "parse",
+            pages=len(pages),
+            ocr=ocr_used,
+            ocr_pages=ocr_pages,
+            tables=sum(1 for i in items if i.get("kind") == "table"),
+            figures=sum(1 for i in items if i.get("kind") == "figure"),
+        )
 
         # 2. Split at section headings (needs the raw line breaks), then clean
         if self.sections:
@@ -242,6 +266,11 @@ class RAGPipeline:
         for page in pages:
             page["text"] = clean_text(page["text"])
         pages = [p for p in pages if p["text"]]
+        if self.sections:
+            titles = list(dict.fromkeys(p.get("section", "") for p in pages if p.get("section")))
+            note("sections", count=len(titles), titles=titles[:12])
+        else:
+            note("sections", count=0, titles=[], skipped=True)
 
         # 3. Chunk (parent-child: the children are what gets searched)
         if self.parents is not None:
@@ -257,6 +286,15 @@ class RAGPipeline:
         else:
             # Tables and figures are already cut to CHUNK_SIZE, in whole rows
             parents, chunks = [], chunk_pages(pages) + item_pages
+        note(
+            "chunk",
+            parent_child=self.parents is not None,
+            parents=len(parents),
+            children=len(chunks),
+            parent_size=cfg.PARENT_SIZE if self.parents is not None else None,
+            child_size=cfg.CHILD_SIZE if self.parents is not None else cfg.CHUNK_SIZE,
+            overlap=cfg.CHILD_OVERLAP if self.parents is not None else cfg.CHUNK_OVERLAP,
+        )
         if not chunks:
             hint = "" if self.ocr else " Is it a scanned PDF? Turn on OCR (RESEARCHLENS_OCR=true)."
             raise ValueError(f"No text found in {path}.{hint}")
@@ -453,6 +491,7 @@ class RAGPipeline:
         started = time.perf_counter()
         calls_before = llm.calls
         self.retriever.rerank_ms = 0.0
+        self.retriever.searches = []
         asked = question
         trace = []
 
@@ -513,6 +552,9 @@ class RAGPipeline:
             "question": question,
             "chunks": chunks,
             "trace": trace,
+            # What each stage of each search found (vector, BM25, RRF, reranker), for the
+            # workflow trace in the UI
+            "searches": self.retriever.searches,
             "stats": {
                 "llm_calls": llm.calls - calls_before,
                 # Everything before generation: memory, rewrites, searches, reranking

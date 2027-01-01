@@ -16,6 +16,10 @@ from src.retrieval.vector_store import VectorStore
 from config.settings import POOL, RRF_K  # noqa: E402
 
 
+# How many candidates of each stage a search report keeps (for the workflow trace)
+REPORT_TOP = 5
+
+
 # Reciprocal Rank Fusion: merges ranked lists using only the positions
 # Each list gives a chunk 1 / (60 + rank). Returns (chunk position, score), best first
 def rrf(rankings: list[list[int]], k: int = RRF_K) -> list[tuple[int, float]]:
@@ -44,6 +48,17 @@ class Retriever:
         self.parents = parents
         # Time spent in the cross-encoder, added up until reset (the pipeline resets it)
         self.rerank_ms = 0.0
+        # One report per retrieve() call: what each stage found (reset with rerank_ms).
+        # Only read by the workflow trace; it never changes what is returned
+        self.searches: list[dict] = []
+
+    # Where a chunk comes from, for a report (no text: the trace only names pages)
+    def _ref(self, position: int, score: float | None = None) -> dict:
+        chunk = self.store.chunks[position]
+        ref = {"source": chunk["source"], "page": chunk["page"], "section": chunk.get("section") or None}
+        if score is not None:
+            ref["score"] = round(float(score), 4)
+        return ref
 
     # Question in, top k matching chunks out
     #
@@ -69,9 +84,13 @@ class Retriever:
     ) -> list[dict]:
         # 0. Metadata filter: the chunk positions we may return (None = all)
         allowed = None
+        report: dict = {"query": question, "corpus_chunks": len(self.store.chunks), "searched_chunks": None}
+        self.searches.append(report)
         if sources:
             allowed = {i for i, c in enumerate(self.store.chunks) if c["source"] in sources}
+            report["searched_chunks"] = len(allowed)
             if not allowed:
+                report["kept"] = 0
                 return []
 
         # Top POOL positions of a ranked list that pass the filter
@@ -98,6 +117,9 @@ class Retriever:
         lists = [[position for position, _ in ranked[:POOL]]]
         if self.bm25 is not None:
             lists.append(keyword_list(question))
+        report["vector_top"] = [self._ref(p, s) for p, s in ranked[:REPORT_TOP]]
+        report["bm25_top"] = [self._ref(p) for p in lists[1][:REPORT_TOP]] if self.bm25 is not None else None
+        report["bm25_matches"] = len(lists[1]) if self.bm25 is not None else None
 
         for text in extra_queries or []:
             lists.append(vector_list(embed_query(text)))
@@ -118,6 +140,9 @@ class Retriever:
             fused = rrf(lists)
             order = [position for position, _ in fused]
             rrf_scores = dict(fused)
+        report["lists"] = len(lists)
+        report["fused"] = len(lists) > 1
+        report["rrf_top"] = [self._ref(p, rrf_scores[p]) for p in order[:REPORT_TOP]] if rrf_scores else None
 
         # 4. Rerank: the cross-encoder reads the ORIGINAL question with each of the
         #    top candidates and puts them in a new order
@@ -129,6 +154,12 @@ class Retriever:
             rerank_scores = dict(zip(candidates, self.reranker.score(question, texts)))
             self.rerank_ms += 1000 * (time.perf_counter() - rerank_start)
             order = sorted(candidates, key=lambda position: rerank_scores[position], reverse=True)
+            report["reranked"] = len(candidates)
+            report["min_rerank"] = min_rerank
+            report["rerank_top"] = [
+                {**self._ref(p, rerank_scores[p]), "passed": min_rerank is None or rerank_scores[p] >= min_rerank}
+                for p in order[:REPORT_TOP]
+            ]
 
         # 5. Take the first k chunks that are relevant enough
         results = []
@@ -164,6 +195,8 @@ class Retriever:
             if len(results) == k:
                 break
 
+        report["kept"] = len(results)
+        report["parents"] = self.parents is not None
         return results
 
 

@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { api, streamChat, type Conversation, type Doc, type FinalEvent, type Message, type Passage, type Source } from '../api'
+import {
+  api, streamChat, type Confidence, type Conversation, type Doc, type FinalEvent, type Message, type Passage, type Source,
+  type WorkflowStep,
+} from '../api'
 import type { PdfTarget } from './PdfViewer'
+import Workflow, { Accuracy } from './Workflow'
 
 const CITATION = /\[([^[\]]+?),\s*page\s*(\d+)\]/gi
 
@@ -11,6 +15,7 @@ interface Turn {
   final: FinalEvent | null
   stage: string | null
   evidence: Passage[]
+  workflow: WorkflowStep[]
   standalone?: string
   error?: string
   cancelled?: boolean
@@ -21,14 +26,18 @@ function fromMessages(messages: Message[]): Turn[] {
   const turns: Turn[] = []
   for (const m of messages) {
     if (m.role === 'user') {
-      turns.push({ id: m.id, question: m.content, draft: '', final: null, stage: null, evidence: [] })
+      turns.push({ id: m.id, question: m.content, draft: '', final: null, stage: null, evidence: [], workflow: [] })
     } else if (turns.length) {
       const t = turns[turns.length - 1]
+      // The trace is saved with the answer (stats.workflow), so it can be shown again later
+      const saved = m.stats?.workflow
+      t.workflow = Array.isArray(saved) ? (saved as WorkflowStep[]) : []
       if (m.status === 'complete') {
         t.final = {
           message_id: m.id, answer: m.content, sources: m.sources ?? [], retrieved: m.retrieved ?? [],
           cited: Boolean(m.cited), refused: !m.grounded, cached: false, verification: null, stats: m.stats ?? {},
           standalone_question: m.standalone_question ?? undefined,
+          workflow: t.workflow, confidence: (m.stats?.confidence as Confidence | undefined) ?? null,
         }
       } else {
         t.draft = m.content
@@ -73,7 +82,7 @@ export default function Chat({ docs, onOpenPdf }: { docs: Doc[]; onOpenPdf: (t: 
     const text = question.trim()
     if (!text || streaming) return
     const id = crypto.randomUUID()
-    setTurns((all) => [...all, { id, question: text, draft: '', final: null, stage: 'starting', evidence: [] }])
+    setTurns((all) => [...all, { id, question: text, draft: '', final: null, stage: 'starting', evidence: [], workflow: [] }])
     setQuestion('')
     setError(null)
     setStreaming(true)
@@ -89,7 +98,8 @@ export default function Chat({ docs, onOpenPdf }: { docs: Doc[]; onOpenPdf: (t: 
           progress: (d) => update(id, () => ({ stage: d.stage })),
           evidence: (d) => update(id, () => ({ evidence: d.passages, standalone: d.standalone_question })),
           token: (d) => update(id, (t) => ({ draft: t.draft + d.text })),
-          final: (d) => update(id, () => ({ final: d, stage: null })),
+          workflow: (d) => update(id, () => ({ workflow: d.steps })),
+          final: (d) => update(id, () => ({ final: d, stage: null, workflow: d.workflow ?? [] })),
           error: (d) => update(id, () => ({ error: d.message, stage: null })),
         },
         controller.signal,
@@ -183,6 +193,17 @@ export default function Chat({ docs, onOpenPdf }: { docs: Doc[]; onOpenPdf: (t: 
                   <p>{t.draft}</p>
                 </div>
               ) : null}
+              {(t.stage || t.workflow.length > 0) && (
+                <Workflow
+                  steps={t.workflow}
+                  live={Boolean(t.stage)}
+                  liveTitle="Processing"
+                  doneTitle={t.final ? (t.final.refused ? 'Refused: how it was decided' : 'Answer generated: how') : 'Stopped'}
+                  totalMs={typeof t.final?.stats?.total_ms === 'number' ? t.final.stats.total_ms : null}
+                >
+                  {t.final && <Accuracy confidence={t.final.confidence} benchmark={t.final.benchmark} />}
+                </Workflow>
+              )}
               {t.cancelled && <p className="notice small">Stopped. This partial answer was not verified.</p>}
               {t.error && <p className="error small">{t.error}</p>}
               {!t.final && t.evidence.length > 0 && (
